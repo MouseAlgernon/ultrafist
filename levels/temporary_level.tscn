@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://dp7sxe5xl5shk"]
+
+[ext_resource type="Texture2D" uid="uid://c2pk8b2dbhixp" path="res://levels/checkboard.png" id="1_uihgt"]
+[ext_resource type="PackedScene" uid="uid://mts4iwi06jf2" path="res://Entitys/Player.tscn" id="2_tdnet"]
+[ext_resource type="PackedScene" uid="uid://dmjf7ltmxenyb" path="res://Entitys/ennemy.tscn" id="3_8i18j"]
+[ext_resource type="PackedScene" uid="uid://blmuafxu7xmm5" path="res://Entitys/ennemy_turret.tscn" id="4_thn1a"]
+[ext_resource type="PackedScene" uid="uid://brdpu2vglshtc" path="res://Entitys/ennemy_runner.tscn" id="5_0b8r2"]
+
+[sub_resource type="Environment" id="Environment_pev5d"]
+background_mode = 1
+background_color = Color(0, 0.807843, 1, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.815625, 0.702063, 0.54125, 1)
+ambient_light_sky_contribution = 0.31
+tonemap_mode = 2
+tonemap_exposure = 1.05
+tonemap_white = 0.95
+ssao_intensity = 1.0
+glow_normalized = true
+glow_intensity = 0.2
+fog_enabled = true
+fog_light_color = Color(0, 0.478431, 0.764706, 1)
+fog_density = 0.002
+fog_height = 0.52
+fog_height_density = 0.1319
+volumetric_fog_density = 0.1525
+volumetric_fog_albedo = Color(0.203922, 0.203922, 1, 1)
+volumetric_fog_emission = Color(0.0431373, 0.0431373, 0.0431373, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ooyhk"]
+albedo_color = Color(1, 0.717647, 0.188235, 1)
+albedo_texture = ExtResource("1_uihgt")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pixig"]
+albedo_color = Color(0.286275, 0.682353, 0.427451, 1)
+albedo_texture = ExtResource("1_uihgt")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7l0sc"]
+albedo_color = Color(0.286275, 0.682353, 0.427451, 1)
+albedo_texture = ExtResource("1_uihgt")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+
+[node name="TemporaryLevel" type="Node3D" unique_id=1990066259]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=517525407]
+environment = SubResource("Environment_pev5d")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1983773634]
+transform = Transform3D(0.29240134, 0.20202059, 0.9347135, -0.64381796, 0.76432157, 0.036208387, -0.7071068, -0.6123726, 0.35355312, 10.193125, 4.794589, 6.111726)
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
+
+[node name="Bridge2" type="CSGBox3D" parent="." unique_id=1914156870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.5)
+use_collision = true
+size = Vector3(4, 1, 3)
+material = SubResource("StandardMaterial3D_ooyhk")
+
+[node name="Bridge5" type="CSGBox3D" parent="." unique_id=1590498086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14.5)
+use_collision = true
+size = Vector3(4, 1, 3)
+material = SubResource("StandardMaterial3D_ooyhk")
+
+[node name="Bridge6" type="CSGBox3D" parent="." unique_id=766509143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18.5)
+use_collision = true
+size = Vector3(4, 1, 3)
+material = SubResource("StandardMaterial3D_ooyhk")
+
+[node name="Platform6" type="CSGBox3D" parent="." unique_id=980842127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+use_collision = true
+size = Vector3(17, 11, 15)
+material = SubResource("StandardMaterial3D_pixig")
+
+[node name="Platform7" type="CSGBox3D" parent="." unique_id=1243847483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 26)
+use_collision = true
+size = Vector3(9, 11, 9)
+material = SubResource("StandardMaterial3D_7l0sc")
+
+[node name="CharacterBody3D" parent="." unique_id=1048860239 instance=ExtResource("2_tdnet")]
+transform = Transform3D(0.55844796, 0, 0.82953954, 0, 1, 0, -0.82953954, 0, 0.55844796, -0.4438591, 0.8521731, -0.29552078)
+
+[node name="ennemy" parent="." unique_id=1695463619 instance=ExtResource("3_8i18j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4032483, 1.5, -0.5308466)
+
+[node name="ennemy_turret" parent="." unique_id=524680545 instance=ExtResource("4_thn1a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22086525, 1.5, 26.241484)
+
+[node name="ennemy_eunner" parent="." unique_id=1497802589 instance=ExtResource("5_0b8r2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.448367, 1.5000005, -6.0191956)

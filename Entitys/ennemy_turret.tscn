@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://blmuafxu7xmm5"]
+
+[ext_resource type="Script" uid="uid://cj3np3up7j0wi" path="res://Entitys/ennemy_turret.gd" id="1_5uxub"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n1uqt"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_n1uqt"]
+
+[node name="ennemy_turret" type="CharacterBody3D" unique_id=1695463619]
+script = ExtResource("1_5uxub")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1298001510]
+shape = SubResource("CapsuleShape3D_n1uqt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1366450110]
+mesh = SubResource("CapsuleMesh_n1uqt")

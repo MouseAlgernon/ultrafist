@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://bwb8j2ho7hwji"]
+
+[ext_resource type="Script" uid="uid://c87pmxq6r641k" path="res://запеканка.gd" id="1_qvh5s"]
+[ext_resource type="Texture2D" uid="uid://c2pk8b2dbhixp" path="res://levels/checkboard.png" id="2_atq7r"]
+[ext_resource type="PackedScene" uid="uid://mts4iwi06jf2" path="res://Entitys/Player.tscn" id="3_xh3pv"]
+[ext_resource type="PackedScene" uid="uid://brdpu2vglshtc" path="res://Entitys/ennemy_runner.tscn" id="4_mx1q6"]
+[ext_resource type="PackedScene" uid="uid://blmuafxu7xmm5" path="res://Entitys/ennemy_turret.tscn" id="5_jfiqi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xnp3"]
+albedo_color = Color(1, 0.717647, 0.188235, 1)
+albedo_texture = ExtResource("2_atq7r")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_wy4ga"]
+data = PackedVector3Array(-0.5, -8.5, 20.5, -0.5, -8.5, -20.5, -0.5, 8.5, -20.5, 0.5, -8.5, -20.5, -0.5, -8.5, -20.5, -0.5, -8.5, 20.5, -0.5, 8.5, -20.5, -0.5, -8.5, -20.5, 0.5, -8.5, -20.5, -0.5, 8.5, -20.5, -0.5, 8.5, 20.5, -0.5, -8.5, 20.5, -0.5, -8.5, 20.5, -0.5, 8.5, 20.5, 0.5, 8.5, 20.5, 0.5, 8.5, 20.5, -0.5, 8.5, 20.5, -0.5, 8.5, -20.5, -0.5, -8.5, 20.5, 0.5, -8.5, 20.5, 0.5, -8.5, -20.5, 0.5, 8.5, 20.5, 0.5, -8.5, 20.5, -0.5, -8.5, 20.5, 0.5, -8.5, -20.5, 0.5, -8.5, 20.5, 0.5, 8.5, 20.5, 0.5, -8.5, -20.5, 0.5, 8.5, -20.5, -0.5, 8.5, -20.5, -0.5, 8.5, -20.5, 0.5, 8.5, -20.5, 0.5, 8.5, 20.5, 0.5, 8.5, 20.5, 0.5, 8.5, -20.5, 0.5, -8.5, -20.5)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_050r0"]
+data = PackedVector3Array(-0.5, -8.5, 20.5, -0.5, -8.5, -20.5, -0.5, 8.5, -20.5, 0.5, -8.5, -20.5, -0.5, -8.5, -20.5, -0.5, -8.5, 20.5, -0.5, 8.5, -20.5, -0.5, -8.5, -20.5, 0.5, -8.5, -20.5, -0.5, 8.5, -20.5, -0.5, 8.5, 20.5, -0.5, -8.5, 20.5, -0.5, -8.5, 20.5, -0.5, 8.5, 20.5, 0.5, 8.5, 20.5, 0.5, 8.5, 20.5, -0.5, 8.5, 20.5, -0.5, 8.5, -20.5, -0.5, -8.5, 20.5, 0.5, -8.5, 20.5, 0.5, -8.5, -20.5, 0.5, 8.5, 20.5, 0.5, -8.5, 20.5, -0.5, -8.5, 20.5, 0.5, -8.5, -20.5, 0.5, -8.5, 20.5, 0.5, 8.5, 20.5, 0.5, -8.5, -20.5, 0.5, 8.5, -20.5, -0.5, 8.5, -20.5, -0.5, 8.5, -20.5, 0.5, 8.5, -20.5, 0.5, 8.5, 20.5, 0.5, 8.5, 20.5, 0.5, 8.5, -20.5, 0.5, -8.5, -20.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgkts"]
+albedo_color = Color(1, 0.717647, 0.188235, 1)
+albedo_texture = ExtResource("2_atq7r")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+
+[sub_resource type="Environment" id="Environment_n1uqt"]
+background_mode = 1
+background_color = Color(0.101960786, 0.050980393, 0.050980393, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6039216, 0.6431373, 0.72156864, 1)
+ambient_light_energy = 0.75
+fog_enabled = true
+fog_light_color = Color(0.101960786, 0.050980393, 0.050980393, 1)
+fog_density = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wy4ga"]
+albedo_color = Color(1, 0.717647, 0.188235, 1)
+albedo_texture = ExtResource("2_atq7r")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_n1uqt"]
+size = Vector3(20, 20, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_050r0"]
+albedo_color = Color(1, 0.717647, 0.188235, 1)
+albedo_texture = ExtResource("2_atq7r")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u5kd5"]
+albedo_color = Color(1, 0.717647, 0.188235, 1)
+albedo_texture = ExtResource("2_atq7r")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+
+[node name="test_arena" type="Node3D" unique_id=64938451]
+script = ExtResource("1_qvh5s")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=572093401]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -0.14437485, 9.000008, -19.908901)
+use_collision = true
+size = Vector3(1, 17, 41)
+material = SubResource("StandardMaterial3D_7xnp3")
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="." unique_id=1309504140]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -0.14437485, 9.000008, -19.908901)
+shape = SubResource("ConcavePolygonShape3D_wy4ga")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=751166829]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.11773682, 9.000004, 19.973362)
+use_collision = true
+size = Vector3(1, 17, 41)
+material = SubResource("StandardMaterial3D_7xnp3")
+
+[node name="CSGBakedCollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1569457583]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.11773682, 9.000004, 19.973362)
+shape = SubResource("ConcavePolygonShape3D_050r0")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1275978926]
+material_override = SubResource("StandardMaterial3D_hgkts")
+use_collision = true
+size = Vector3(40, 1, 40)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D" unique_id=427548369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17, 0)
+material_override = SubResource("StandardMaterial3D_hgkts")
+use_collision = true
+size = Vector3(40, 1, 40)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="CSGBox3D" unique_id=1070565682]
+environment = SubResource("Environment_n1uqt")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=2105213261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.058868, 9.000002, -0.0133190155)
+use_collision = true
+size = Vector3(1, 17, 41)
+material = SubResource("StandardMaterial3D_7xnp3")
+
+[node name="CharacterBody3D" parent="." unique_id=1048860239 instance=ExtResource("3_xh3pv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.007488, 3.2451215, 8.303207)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1287621560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.882263, 9.000004, -0.026638031)
+use_collision = true
+size = Vector3(1, 17, 41)
+material = SubResource("StandardMaterial3D_7xnp3")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1502313114]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 13, 8.665491, 16)
+spot_range = 24.652027
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SpotLight3D" unique_id=1422722116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 32.690525, -6.387683)
+shadow_enabled = true
+omni_range = 78.943634
+
+[node name="CSGBox3D" type="CSGBox3D" parent="SpotLight3D/OmniLight3D" unique_id=1997095824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -1.5, 1.71982)
+use_collision = true
+size = Vector3(1, 10, 7)
+material = SubResource("StandardMaterial3D_wy4ga")
+
+[node name="ennemy_eunner" parent="." unique_id=1695463619 instance=ExtResource("4_mx1q6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.186451, 2.8422527, 1.8025403)
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=1059442244]
+transform = Transform3D(-0.70710665, -0.7071067, -8.429369e-08, -0.7071067, 0.70710677, -8.4293696e-08, 1.1920928e-07, 0, -0.9999999, 4.0818534, -0.003191471, -11.379362)
+mesh = SubResource("PrismMesh_n1uqt")
+material = SubResource("StandardMaterial3D_050r0")
+
+[node name="ennemy_turret" parent="." unique_id=1876449795 instance=ExtResource("5_jfiqi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0975132, 1.4999962, -15.373098)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ennemy_turret" unique_id=1476243826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 30)
+material = SubResource("StandardMaterial3D_u5kd5")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ennemy_turret/CSGBox3D" unique_id=773555623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.4438648)
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_u5kd5")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="ennemy_turret/CSGBox3D" unique_id=686225243]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 6, 0.84553075, 1.9999981)
+size = Vector3(1, 4, 1)
+material = SubResource("StandardMaterial3D_u5kd5")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ennemy_turret/CSGBox3D/CSGBox3D2" unique_id=1698609435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.4438648)
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_u5kd5")

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://mts4iwi06jf2"]
+
+[ext_resource type="Script" uid="uid://bl14id18wyco6" path="res://Entitys/player.gd" id="1_kpjcp"]
+[ext_resource type="PackedScene" uid="uid://66jsj4dxw2fh" path="res://Asset/fists_2025__first_person_animations.glb" id="1_xhfnw"]
+[ext_resource type="PackedScene" uid="uid://crmso8uc1dnod" path="res://pause_menu.tscn" id="3_kne1u"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n1uqt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n1uqt"]
+size = Vector3(0.8758545, 2.9663696, 0.5709839)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p758o"]
+size = Vector3(1, 1.3522949, 1)
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1048860239 groups=["player"]]
+script = ExtResource("1_kpjcp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=739211179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_n1uqt")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1423988135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5987768, 0)
+
+[node name="Sketchfab_Scene" parent="Camera3D" unique_id=26388261 instance=ExtResource("1_xhfnw")]
+transform = Transform3D(-2.585, 0, 3.9032415e-07, 0, 2.585, 0, -3.9032415e-07, 0, -2.585, 0, -3.964507, 0.45107597)
+
+[node name="Object_9" parent="Camera3D/Sketchfab_Scene/Sketchfab_model/fists_anim_fbx/Object_2/RootNode/rig/Object_6/Skeleton3D" parent_id_path=PackedInt32Array(26388261, 160407480) index="1" unique_id=1843556807]
+cast_shadow = 0
+
+[node name="ShieldArea" type="Area3D" parent="Camera3D" unique_id=713315280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.144032)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/ShieldArea" unique_id=1102823099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0071411133, -0.7477112, -0.6129679)
+shape = SubResource("BoxShape3D_n1uqt")
+
+[node name="AttackArea" type="Area3D" parent="Camera3D" unique_id=614505418]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/AttackArea" unique_id=2127230976]
+transform = Transform3D(2.2, 0, 0, 0, 1.6, 0, 0, 0, 3, 0, -0.17614746, -1.3729609)
+shape = SubResource("BoxShape3D_p758o")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=764056548]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=705186709]
+offset_left = 59.0
+offset_top = 501.0
+offset_right = 339.0
+offset_bottom = 573.0
+text = "ось такая хуйня малята"
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1055048620 instance=ExtResource("3_kne1u")]
+
+[editable path="Camera3D/Sketchfab_Scene"]

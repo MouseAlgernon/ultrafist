@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://3j6kpcuifsf7"]
+
+[ext_resource type="PackedScene" uid="uid://cexmab3mm00h4" path="res://Asset/projectile_model.glb" id="1_a4lbe"]
+[ext_resource type="Script" uid="uid://jjcweov3w3fk" path="res://Entitys/enemy_bullet.gd" id="1_fd74q"]
+[ext_resource type="Shader" uid="uid://co5jxefsyvjbo" path="res://Asset/projectile.gdshader" id="2_fd74q"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p758o"]
+render_priority = 0
+shader = ExtResource("2_fd74q")
+shader_parameter/tail_color = Color(1, 1, 1, 1)
+shader_parameter/head_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_n1uqt"]
+radius = 0.1844815
+
+[node name="EnemyBullet" type="Area3D" unique_id=217026318]
+script = ExtResource("1_fd74q")
+
+[node name="projectile_model" parent="." unique_id=1872111947 instance=ExtResource("1_a4lbe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Projectile" parent="projectile_model" index="0" unique_id=386028244]
+surface_material_override/0 = SubResource("ShaderMaterial_p758o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="projectile_model" unique_id=2106219246]
+shape = SubResource("SphereShape3D_n1uqt")
+
+[editable path="projectile_model"]

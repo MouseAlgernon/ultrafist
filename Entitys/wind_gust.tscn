@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://ck7wiuj1sl53s"]
+
+[ext_resource type="Script" uid="uid://cp5uduhim1723" path="res://Entitys/wind_gust.gd" id="1_nsatl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n7tot"]
+size = Vector3(6, 2.6, 3.8)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_n1uqt"]
+lifetime_randomness = 0.1
+emission_shape = 3
+emission_box_extents = Vector3(1.75, 1.5, 2)
+spread = 5.0
+initial_velocity_min = 18.0
+initial_velocity_max = 25.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cm0ho"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.67058825, 1, 1, 0.7176471)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p84b8"]
+material = SubResource("StandardMaterial3D_cm0ho")
+size = Vector3(1.12, 0.04, 0.04)
+
+[node name="WindGust" type="Area3D" unique_id=1601862540]
+transform = Transform3D(-4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 3.821371e-15, 0, 8.742278e-08, -1, 0, 0, 0)
+script = ExtResource("1_nsatl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=138703247]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -3.2)
+shape = SubResource("BoxShape3D_n7tot")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=213924657]
+transform = Transform3D(-1.5298986e-07, 0, 1.5, 0, 2.5, 0, -3.5, 0, -6.556708e-08, 0, 0, 0)
+emitting = false
+amount = 35
+lifetime = 0.25
+one_shot = true
+explosiveness = 0.9
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_n1uqt")
+draw_pass_1 = SubResource("BoxMesh_p84b8")

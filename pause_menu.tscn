@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://crmso8uc1dnod"]
+
+[ext_resource type="Script" uid="uid://cko5twx0gp6yu" path="res://pause_menu.gd" id="1_hdmo1"]
+
+[node name="PauseMenu" type="Control" unique_id=1055048620]
+process_mode = 2
+layout_mode = 3
+anchor_right = 0.41900003
+anchor_bottom = 0.26700002
+offset_left = 354.0
+offset_top = 108.00003
+offset_right = -88.68805
+offset_bottom = -25.015976
+script = ExtResource("1_hdmo1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1131638162]
+layout_mode = 0
+offset_left = -18.999989
+offset_top = 92.99997
+offset_right = 481.0
+offset_bottom = 325.99997
+
+[node name="ResumeButton" type="Button" parent="VBoxContainer" unique_id=1049951670]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "resume"
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer" unique_id=1172308462]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "settings"
+
+[node name="RestartButton" type="Button" parent="VBoxContainer" unique_id=1595481648]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "restart lvl
+"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=162081536]
+layout_mode = 2
+text = "Exit"
+
+[node name="BalanceButton" type="Button" parent="VBoxContainer" unique_id=534611762]
+layout_mode = 2
