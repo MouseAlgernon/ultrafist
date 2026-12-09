@@ -9,6 +9,7 @@ var shooter: Node3D = null														# кто выпустил этот сн�
 enum State { FLYING, CAUGHT, RELEASED, PARRIED }
 var state = State.FLYING
 
+
 @onready var mesh: MeshInstance3D = get_node_or_null("projectile_model/Projectile")
 var current_shield: Area3D = null
 
@@ -35,7 +36,6 @@ func _physics_process(delta: float) -> void:
 			release_from_shield()
 		return
 
-	# Самонаведение на врага-стрелка после парирования!
 	if state == State.PARRIED and is_instance_valid(shooter):
 		var target_pos = shooter.global_position + Vector3.UP * 1.0
 		direction = (target_pos - global_position).normalized()
@@ -43,7 +43,8 @@ func _physics_process(delta: float) -> void:
 	var next_pos = global_position + direction * speed * delta
 	var space = get_world_3d().direct_space_state
 	var query = PhysicsRayQueryParameters3D.create(global_position, next_pos)
-	query.collision_mask = 0xFFFFFFFF
+	query.collision_mask = 1
+	query.exclude = [self]
 	query.collide_with_areas = (state == State.FLYING)
 	query.collide_with_bodies = true
 	query.hit_from_inside = false
@@ -70,6 +71,7 @@ func _physics_process(delta: float) -> void:
 	global_position = next_pos
 	if direction.length() > 0.01:
 		look_at(global_position + direction, Vector3.UP)
+
 
 func catch_on_shield(shield: Area3D) -> void:
 	state = State.CAUGHT

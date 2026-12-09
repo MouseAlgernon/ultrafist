@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dyln3p11evflq"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n1uqt"]
+radial_segments = 10
+
+[sub_resource type="PrismMesh" id="PrismMesh_q1fxv"]
+
+[node name="Node3D" type="Node3D" unique_id=2010544329]
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=503955822]
+transform = Transform3D(1, 0, 0, 0, 0.01, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_n1uqt")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="CSGMesh3D" unique_id=1175083702]
+transform = Transform3D(-1.0927847e-08, 0.375, 1.4424758e-09, 0, -1.639177e-06, 3.3, 0.25, 1.639177e-08, 6.305262e-17, -0.23, 0, 0)
+operation = 2
+mesh = SubResource("PrismMesh_q1fxv")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="CSGMesh3D" unique_id=1772055058]
+transform = Transform3D(1.0927847e-08, -0.375, 2.8705267e-07, 9.553427e-16, 1.6063937e-06, -3.3000004, 0.25, 1.639177e-08, 6.305263e-17, 0.23, 0, 0)
+operation = 2
+mesh = SubResource("PrismMesh_q1fxv")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="CSGMesh3D" unique_id=656942055]
+transform = Transform3D(0.22657695, 0.15848185, 6.0961663e-10, 0, -1.6391772e-06, 3.3000004, 0.10565457, -0.33986545, -1.3073271e-09, -0.0972022, 0, 0.2084508)
+operation = 2
+mesh = SubResource("PrismMesh_q1fxv")
+
+[node name="CSGMesh3D5" type="CSGMesh3D" parent="CSGMesh3D" unique_id=1207098511]
+transform = Transform3D(0.22657694, -0.15848182, 1.2131369e-07, 9.553374e-16, 1.6063937e-06, -3.3000004, 0.10565455, 0.33986545, -2.601581e-07, 0.0972022, 0, -0.2084508)
+operation = 2
+mesh = SubResource("PrismMesh_q1fxv")
+
+[node name="CSGMesh3D6" type="CSGMesh3D" parent="CSGMesh3D" unique_id=371340355]
+transform = Transform3D(0.20589964, -0.21268995, -8.168246e-10, 3.9089774e-14, -1.6391772e-06, 3.3000007, -0.14179328, -0.3088495, -1.188094e-09, 0.13044985, 0, 0.18942767)
+operation = 2
+mesh = SubResource("PrismMesh_q1fxv")
+
+[node name="CSGMesh3D7" type="CSGMesh3D" parent="CSGMesh3D" unique_id=1104863398]
+transform = Transform3D(0.20589961, 0.21268998, -1.6280862e-07, 9.553375e-16, 1.6063938e-06, -3.3000007, -0.14179328, 0.30884945, -2.3641614e-07, -0.13044985, 0, -0.18942767)
+operation = 2
+mesh = SubResource("PrismMesh_q1fxv")

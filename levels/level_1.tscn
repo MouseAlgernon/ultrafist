@@ -1,0 +1,232 @@
+[gd_scene format=3 uid="uid://b5p2fn2wcfy2s"]
+
+[ext_resource type="Texture2D" uid="uid://c2pk8b2dbhixp" path="res://levels/checkboard.png" id="1_jirdo"]
+[ext_resource type="Script" uid="uid://ht5h768j6mi8" path="res://level_1_tutorial.gd" id="1_n46q3"]
+[ext_resource type="PackedScene" uid="uid://bfo6q7nlhgvax" path="res://projector_window.tscn" id="2_bt44k"]
+[ext_resource type="PackedScene" uid="uid://ddag56cl0yppe" path="res://Projector.tscn" id="3_3sk1a"]
+[ext_resource type="PackedScene" uid="uid://mts4iwi06jf2" path="res://Entitys/Player.tscn" id="4_btoec"]
+[ext_resource type="PackedScene" uid="uid://cppussh1h74db" path="res://LAMP_IDICATOR.tscn" id="4_gwceb"]
+[ext_resource type="PackedScene" uid="uid://gwe28c1rgykh" path="res://level_exit.tscn" id="5_gwceb"]
+[ext_resource type="Texture2D" uid="uid://ceg2r2ivd68hi" path="res://Asset/sniper-297661_1280.webp" id="7_gwceb"]
+[ext_resource type="PackedScene" uid="uid://dyln3p11evflq" path="res://КАТУШКА.tscn" id="9_08mmt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kx6l7"]
+albedo_color = Color(0.85882354, 1, 1, 1)
+albedo_texture = ExtResource("1_jirdo")
+uv1_triplanar = true
+
+[sub_resource type="Environment" id="Environment_n46q3"]
+background_mode = 1
+background_color = Color(0.101960786, 0.050980393, 0.050980393, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6039216, 0.6431373, 0.72156864, 1)
+ambient_light_energy = 0.75
+fog_enabled = true
+fog_light_color = Color(0.101960786, 0.050980393, 0.050980393, 1)
+fog_density = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3sk1a"]
+albedo_color = Color(1, 0.2509804, 0.50980395, 1)
+albedo_texture = ExtResource("1_jirdo")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n1uqt"]
+size = Vector3(9, 5, 14)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_n1uqt"]
+height = 1.275
+
+[sub_resource type="QuadMesh" id="QuadMesh_n1uqt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p758o"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("7_gwceb")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gwceb"]
+albedo_color = Color(1, 1, 0, 1)
+albedo_texture = ExtResource("1_jirdo")
+emission_on_uv2 = true
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_epyrb"]
+
+[node name="level_1" type="Node3D" unique_id=1742634513 node_paths=PackedStringArray("projector_screen", "room_lamps", "lamp_meshes", "dummy_spawns_3", "firing_squad_spawns", "firing_squad_zone", "bullet_spawn_point", "exit_portal", "exit_target_pos")]
+script = ExtResource("1_n46q3")
+projector_screen = NodePath("ProjectorWindow")
+room_lamps = [NodePath("OmniLight3D"), NodePath("OmniLight3D2"), NodePath("OmniLight3D3"), NodePath("OmniLight3D4"), NodePath("OmniLight3D5"), NodePath("OmniLight3D6"), NodePath("OmniLight3D7")]
+lamp_meshes = [NodePath("MeshInstance3D"), NodePath("level geometry/CSGMesh3D"), NodePath("level geometry/CSGMesh3D2"), NodePath("level geometry/CSGMesh3D3"), NodePath("level geometry/CSGMesh3D4"), NodePath("level geometry/CSGMesh3D5"), NodePath("level geometry/CSGMesh3D7"), NodePath("level geometry/CSGMesh3D8"), NodePath("level geometry/CSGMesh3D9")]
+dummy_spawns_3 = [NodePath("Marker3D"), NodePath("Marker3D2"), NodePath("Marker3D3")]
+firing_squad_spawns = [NodePath("Fina;"), NodePath("Fina;2"), NodePath("Fina;3"), NodePath("Fina;4"), NodePath("Fina;5"), NodePath("Fina;6")]
+firing_squad_zone = NodePath("Area3D2")
+bullet_spawn_point = NodePath("level geometry/CSGBox3D/CSGBox3D/Marker3D")
+exit_portal = NodePath("levelExir")
+exit_target_pos = NodePath("Area3D")
+
+[node name="geometry2" parent="." unique_id=154899379 instance=ExtResource("3_3sk1a")]
+transform = Transform3D(1.364225e-07, 0, -0.90000004, 0, 0.9, 0, 0.90000004, 0, 1.364225e-07, 10.035697, 2.5, 1.5095526)
+
+[node name="level geometry2" type="CSGCombiner3D" parent="." unique_id=793789405]
+transform = Transform3D(-0.9998477, 0, 0.017452318, 0, 1, 0, -0.017452318, 0, -0.9998477, -1, 0, 3)
+material_override = SubResource("StandardMaterial3D_kx6l7")
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry2" unique_id=1478549432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3, 2)
+size = Vector3(11, 7, 15)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry2/CSGBox3D" unique_id=365297531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5378399, 0, 0)
+operation = 2
+size = Vector3(10.075684, 5, 13)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2044524961]
+environment = SubResource("Environment_n46q3")
+
+[node name="level geometry" type="CSGCombiner3D" parent="." unique_id=1064553749]
+material_override = SubResource("StandardMaterial3D_kx6l7")
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry" unique_id=507059598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3, 2)
+size = Vector3(11, 7, 15)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="level geometry/CSGBox3D" unique_id=1906865330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.462207, 0.5, -0.5)
+operation = 2
+size = Vector3(0.1, 3, 4)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="level geometry/CSGBox3D" unique_id=779125776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -1, -0.5)
+operation = 2
+size = Vector3(1, 2, 4)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry/CSGBox3D" unique_id=1258522336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2631836)
+operation = 2
+size = Vector3(9, 5, 13.526367)
+
+[node name="Marker3D" type="Marker3D" parent="level geometry/CSGBox3D/CSGBox3D" unique_id=1547892769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -6)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="level geometry/CSGBox3D" unique_id=2095057616]
+transform = Transform3D(0.9998477, 0, -0.01745223, 0, 1, 0, 0.01745223, 0, 0.9998477, 4.700001, 0, -0.49999988)
+material_override = SubResource("StandardMaterial3D_3sk1a")
+operation = 2
+size = Vector3(1.4, 1, 1)
+
+[node name="CSGMesh3D" parent="level geometry" unique_id=993205955 instance=ExtResource("4_gwceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.449502, 96.52578, 5.394858)
+
+[node name="CSGMesh3D2" parent="level geometry" unique_id=1496582213 instance=ExtResource("4_gwceb")]
+transform = Transform3D(-0.1, -8.742278e-09, 0, 8.742278e-09, -0.1, 0, 0, 0, 0.1, 1, 5.458227, -4)
+
+[node name="CSGMesh3D3" parent="level geometry" unique_id=1001458831 instance=ExtResource("4_gwceb")]
+transform = Transform3D(-0.1, -8.742278e-09, 0, 8.742278e-09, -0.1, 0, 0, 0, 0.1, 9, 5.458227, -4)
+
+[node name="CSGMesh3D4" parent="level geometry" unique_id=1303251226 instance=ExtResource("4_gwceb")]
+transform = Transform3D(-0.1, -8.742278e-09, 0, 8.742278e-09, -0.1, 0, 0, 0, 0.1, 9, 5.458227, 8)
+
+[node name="CSGMesh3D7" parent="level geometry" unique_id=1142427991 instance=ExtResource("4_gwceb")]
+transform = Transform3D(-0.1, -8.742278e-09, 0, 8.742278e-09, -0.1, 0, 0, 0, 0.1, -10, 5.458227, 6)
+
+[node name="CSGMesh3D8" parent="level geometry" unique_id=1302515929 instance=ExtResource("4_gwceb")]
+transform = Transform3D(-0.1, -8.742278e-09, 0, 8.742278e-09, -0.1, 0, 0, 0, 0.1, -10, 5.458227, -4)
+
+[node name="CSGMesh3D9" parent="level geometry" unique_id=1495500906 instance=ExtResource("4_gwceb")]
+transform = Transform3D(-0.1, -8.742278e-09, 0, 8.742278e-09, -0.1, 0, 0, 0, 0.1, -10, 5.458227, 1)
+
+[node name="CSGMesh3D5" parent="level geometry" unique_id=310573519 instance=ExtResource("4_gwceb")]
+transform = Transform3D(-0.1, -8.742278e-09, 0, 8.742278e-09, -0.1, 0, 0, 0, 0.1, 1, 5.458227, 8)
+
+[node name="ProjectorWindow" parent="." unique_id=1650688331 instance=ExtResource("2_bt44k")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 0.5, 3.037, 1.492)
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=225751971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 6)
+
+[node name="Marker3D2" type="Marker3D" parent="." unique_id=1447315411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 6)
+
+[node name="Marker3D3" type="Marker3D" parent="." unique_id=1727041578]
+transform = Transform3D(0.99999946, -0.0011592128, 0.00024410614, 0.0011588344, 0.9999983, 0.0015382165, -0.00024589716, -0.0015379312, 0.99999887, 7, 1, 6)
+
+[node name="CharacterBody3D" parent="." unique_id=1048860239 instance=ExtResource("4_btoec")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 1, 1.5)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1610081564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.2706861, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=770857963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, 2.5)
+shape = SubResource("BoxShape3D_n1uqt")
+
+[node name="levelExir" parent="." unique_id=746149896 instance=ExtResource("5_gwceb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, 3)
+next_level_path = "uid://bwb8j2ho7hwji"
+loading_title = "AREANA // OVERDRIVE"
+
+[node name="Fina;" type="Marker3D" parent="." unique_id=1627459252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, 0)
+
+[node name="Fina;2" type="Marker3D" parent="." unique_id=998713047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, 1)
+
+[node name="Fina;3" type="Marker3D" parent="." unique_id=704529034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, 2)
+
+[node name="Fina;4" type="Marker3D" parent="." unique_id=32247407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, 3)
+
+[node name="Fina;5" type="Marker3D" parent="." unique_id=1176249969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, 4)
+
+[node name="Fina;6" type="Marker3D" parent="." unique_id=1739896637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, -1)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=746381282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 5.3, -4)
+light_energy = 0.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=128126662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 5.3, -4)
+light_energy = 0.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1628364063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 5.3, 8)
+light_energy = 0.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=1744252255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 5.3, 8)
+light_energy = 0.0
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="." unique_id=848498799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.984345, 5.2, 6)
+light_energy = 0.0
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="." unique_id=1397758880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.984345, 5.2, 1)
+light_energy = 0.0
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="." unique_id=1552535051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.984345, 5.2, -4)
+light_energy = 0.0
+
+[node name="Area3D2" type="Area3D" parent="." unique_id=1295648692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 1.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2" unique_id=1188433479]
+shape = SubResource("CylinderShape3D_n1uqt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D2/CollisionShape3D" unique_id=1207105997]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.47304082, 0)
+mesh = SubResource("QuadMesh_n1uqt")
+surface_material_override/0 = SubResource("StandardMaterial3D_p758o")
+
+[node name="Node3D" parent="." unique_id=2010544329 instance=ExtResource("9_08mmt")]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.86602545, 0, -0.86602545, 0.5, -10, 0.9, 7.1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=982699550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, -3.7368164)
+material_override = SubResource("StandardMaterial3D_gwceb")
+mesh = SubResource("SphereMesh_epyrb")

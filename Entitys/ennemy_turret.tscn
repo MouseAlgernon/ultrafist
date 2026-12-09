@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://blmuafxu7xmm5"]
 
 [ext_resource type="Script" uid="uid://cj3np3up7j0wi" path="res://Entitys/ennemy_turret.gd" id="1_5uxub"]
+[ext_resource type="PackedScene" uid="uid://dv1waq1raejd" path="res://Asset/ennemy/ennemy_model.glb" id="2_7mvh0"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n1uqt"]
+height = 2.7338867
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_n1uqt"]
 
@@ -10,7 +12,11 @@
 script = ExtResource("1_5uxub")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1298001510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3669434, 0)
 shape = SubResource("CapsuleShape3D_n1uqt")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1366450110]
+visible = false
 mesh = SubResource("CapsuleMesh_n1uqt")
+
+[node name="ennemy_model" parent="." unique_id=256294886 instance=ExtResource("2_7mvh0")]

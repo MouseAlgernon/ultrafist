@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bfo6q7nlhgvax"]
+
+[ext_resource type="Script" uid="uid://byrng2jyc41my" path="res://projector_window.gd" id="1_script"]
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_x3cui"]
+file = "res://Asset/sticker.ogv"
+
+[sub_resource type="QuadMesh" id="QuadMesh_panel"]
+size = Vector2(2, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_panel"]
+size = Vector3(2, 2.5, 0.1)
+
+[node name="ProjectorWindow" type="Node3D" unique_id=1650688331]
+script = ExtResource("1_script")
+
+[node name="VideoViewport" type="SubViewport" parent="." unique_id=983984104]
+disable_3d = true
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="VideoViewport" unique_id=520105146]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = SubResource("VideoStreamTheora_x3cui")
+expand = true
+
+[node name="LeftHinge" type="Node3D" parent="." unique_id=1257858276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="LeftPanel" type="MeshInstance3D" parent="LeftHinge" unique_id=95717092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+mesh = SubResource("QuadMesh_panel")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="LeftHinge/LeftPanel" unique_id=980524671]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftHinge/LeftPanel/StaticBody3D" unique_id=2110268507]
+shape = SubResource("BoxShape3D_panel")
+
+[node name="RightHinge" type="Node3D" parent="." unique_id=1841138903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="RightPanel" type="MeshInstance3D" parent="RightHinge" unique_id=783056260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+mesh = SubResource("QuadMesh_panel")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="RightHinge/RightPanel" unique_id=2008872600]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightHinge/RightPanel/StaticBody3D" unique_id=155684754]
+shape = SubResource("BoxShape3D_panel")

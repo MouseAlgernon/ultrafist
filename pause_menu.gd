@@ -1,6 +1,6 @@
 extends Control
 
-const SETTINGS_SCENE = preload("res://setting_menu.tscn")						# укажите точный путь к сцене настроек
+const SETTINGS_SCENE = preload("res://settings_menu.tscn")						# укажите точный путь к сцене настроек
 
 @onready var main_box: VBoxContainer =$VBoxContainer
 @onready var resume_btn: Button = get_node_or_null("VBoxContainer/ResumeButton")
@@ -18,7 +18,8 @@ func _ready() -> void:
 	if exit_btn: exit_btn.pressed.connect(_on_quit_pressed)
 	if balance_btn: balance_btn.pressed.connect(_on_settings_pressed)
 
-func toggle_pause() -> void:													# пауза
+func toggle_pause() -> void:
+	Engine.time_scale = 1.0														# снимаем любой хитстоп при открытии/закрытии паузы!
 	var is_paused = not get_tree().paused
 	get_tree().paused = is_paused
 	visible = is_paused
@@ -26,7 +27,9 @@ func toggle_pause() -> void:													# пауза
 		main_box.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if is_paused else Input.MOUSE_MODE_CAPTURED
 
-func _on_restart_pressed() -> void:												# рестарт уровня
+
+func _on_restart_pressed() -> void:
+	Engine.time_scale = 1.0														# сбрасываем хитстоп перед рестартом!
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_tree().reload_current_scene()
@@ -39,9 +42,10 @@ func _on_settings_pressed() -> void:											# открыть сцену на�
 		main_box.show()
 	)
 
-func _on_quit_pressed() -> void:												# выход в главное меню с сохранением
+func _on_quit_pressed() -> void:
+	Engine.time_scale = 1.0														# сбрасываем хитстоп перед выходом в меню!
 	var cfg = ConfigFile.new()
 	cfg.set_value("Settings", "sensitivity", Balance.mouse_sensitivity)
 	cfg.save("user://savegame.cfg")
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://main_menu.tscn")						# укажите путь к вашему главному меню
+	get_tree().change_scene_to_file("res://main_menu.tscn")

@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://brdpu2vglshtc"]
 
 [ext_resource type="Script" uid="uid://nnggvr6lgy1y" path="res://Entitys/ennemy_eunner.gd" id="1_uwt5c"]
+[ext_resource type="PackedScene" uid="uid://dv1waq1raejd" path="res://Asset/ennemy/ennemy_model.glb" id="2_uhccv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n1uqt"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_n1uqt"]
+height = 2.6064453
 
 [node name="ennemy_eunner" type="CharacterBody3D" unique_id=1695463619]
 script = ExtResource("1_uwt5c")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1298001510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3265136, 0)
 shape = SubResource("CapsuleShape3D_n1uqt")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1366450110]
-mesh = SubResource("CapsuleMesh_n1uqt")
+[node name="ennemy_model" parent="." unique_id=256294886 instance=ExtResource("2_uhccv")]
+transform = Transform3D(-0.9857036, 0.0002940692, 0.16848907, 0, 0.99999845, -0.0017453283, -0.16848935, -0.0017203762, -0.9857019, -0.14437103, -1, 0.022051513)

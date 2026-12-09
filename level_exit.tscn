@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://gwe28c1rgykh"]
+
+[ext_resource type="Script" uid="uid://c4uqb7mvqhip8" path="res://level_exit.gd" id="1_iefsf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n1uqt"]
+size = Vector3(3, 3, 3)
+
+[node name="levelExir" type="Area3D" unique_id=746149896]
+script = ExtResource("1_iefsf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=665631277]
+shape = SubResource("BoxShape3D_n1uqt")

@@ -16,6 +16,8 @@ var is_blocking = false
 var is_ulting = false
 var punch_timer = 0.0
 var was_on_floor = true
+var shake_strength: float = 0.0
+var shake_decay: float = 2.5
 
 # СОСТОЯНИЯ ЩИТА И ЗДОРОВЬЯ
 var hp: int = 100
@@ -23,6 +25,7 @@ var shield_pressure: float = 0.0
 var parry_timer: float = 0.0
 var shield_broken: bool = false
 var caught_bullets: Array = []
+
 
 # УЗЛЫ ИНТЕРФЕЙСА
 var hp_bar: ProgressBar
@@ -32,6 +35,8 @@ var hp_label: Label
 var flash_rect: ColorRect
 
 func _ready() -> void:
+	add_to_group("player")
+	Engine.time_scale = 1.0														# гарантия, что время не застрянет после рестарта!
 	hp = Balance.player_max_hp
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	anim.animation_finished.connect(_on_animation_finished)
@@ -42,11 +47,11 @@ func _ready() -> void:
 		pause_menu.hide()
 	setup_ultrakill_hud()
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+func _input(event: InputEvent) -> void:											# пауза по Tab (вместо Esc)
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
 		if pause_menu and pause_menu.has_method("toggle_pause"):
 			pause_menu.toggle_pause()
-			get_viewport().set_input_as_handled()
+			get_viewport().set_input_as_handled()	
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -74,6 +79,7 @@ func start_block() -> void:
 	parry_timer = Balance.parry_window
 	anim.play("rig|Block_Start", 0.0, 8.0)
 	anim.seek(0.08, true)
+	add_camera_shake(Balance.shake_block)										# легкая тряска при поднятии блока
 	if shield_shape:
 		shield_shape.disabled = false
 
@@ -84,7 +90,7 @@ func stop_block() -> void:
 	anim.play("rig|Block_Stop", 0.0, 5.0)
 	release_caught_bullets()
 
-func play_punch() -> void:
+func play_punch() -> void:														# серия ударов с фиксацией на пике выпада
 	is_punching = true
 	punch_timer = Balance.punch_delay
 	
@@ -93,14 +99,24 @@ func play_punch() -> void:
 	anim.seek(0.12, true)
 	
 	punch_right = not punch_right
-	check_hit()
+	
+	# Ждем 0.05 сек, пока кулак долетит до максимальной амплитуды, и проверяем попадание
+	await get_tree().create_timer(0.05).timeout
+	if is_punching and not is_blocking and not is_ulting:
+		check_hit()
 
-func check_hit() -> void:
+func check_hit() -> void:														# удар на пике амплитуды
 	if not attack_area:
 		return
+	var hit_anyone = false
 	for body in attack_area.get_overlapping_bodies():
 		if body != self and body.has_method("take_damage"):
 			body.take_damage(Balance.punch_damage)
+			hit_anyone = true
+			
+	if hit_anyone:
+		add_camera_shake(Balance.shake_punch_hit)
+		trigger_hitstop(Balance.hitstop_duration)	
 
 func _on_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "rig|Punch_R" or anim_name == "rig|Punch_L":
@@ -117,6 +133,14 @@ func _on_animation_finished(anim_name: StringName) -> void:
 		is_ulting = false
 
 func _physics_process(delta: float) -> void:
+	# Используем фиксированный шаг 0.016, чтобы тряска жила даже при Engine.time_scale = 0.0!
+	if shake_strength > 0.0:
+		shake_strength = move_toward(shake_strength, 0.0, shake_decay * 0.016)
+		$Camera3D.h_offset = randf_range(-shake_strength, shake_strength)
+		$Camera3D.v_offset = randf_range(-shake_strength, shake_strength)
+	else:
+		$Camera3D.h_offset = 0.0
+		$Camera3D.v_offset = 0.0
 	if punch_timer > 0.0:
 		punch_timer -= delta
 	if parry_timer > 0.0:
@@ -191,11 +215,15 @@ func on_shield_hit_bullet(bullet: Node3D, shield: Area3D) -> void:
 	if parry_timer > 0.0:
 		bullet.parry(-$Camera3D.global_transform.basis.z.normalized())
 		update_hud(Color(1.0, 0.9, 0.2, 0.25))
+		add_camera_shake(Balance.shake_punch_hit * 1.3)							# мощная тряска при идеальном парировании
+		trigger_hitstop(Balance.hitstop_duration * 1.5)							# чуть более долгий хитстоп при парировании
 		return
 
+	add_camera_shake(Balance.shake_block)										# тряска от попадания пули в щит
 	shield_pressure += bullet.pressure_cost
 	if shield_pressure > Balance.shield_max_pressure:
 		shield_broken = true
+		add_camera_shake(Balance.shake_damage)									# сильная тряска при пробитии щита!
 		bullet.release_from_shield()
 		stop_block()
 	else:
@@ -272,14 +300,24 @@ func setup_ultrakill_hud() -> void:
 	hp_label.text = "+ " + str(hp)
 	hp_label.add_theme_font_size_override("font_size", 32)
 	panel.add_child(hp_label)
+	
 
 func take_damage(amount: int) -> void:
 	if is_blocking:
 		amount = int(amount * Balance.block_melee_mult)
+		add_camera_shake(Balance.shake_block)
+	else:
+		add_camera_shake(Balance.shake_damage)									# сильная тряска при получении урона
 	hp = clamp(hp - amount, 0, Balance.player_max_hp)
 	update_hud(Color(1.0, 0.0, 0.0, 0.35))
 	if hp <= 0:
+		var level := get_tree().current_scene
+		if level and level.has_method("on_player_died"):
+			level.on_player_died()
+			return
 		get_tree().reload_current_scene()
+
+
 
 func heal(amount: int) -> void:
 	if hp >= Balance.player_max_hp:
@@ -301,3 +339,33 @@ func update_hud(flash_col: Color) -> void:
 		flash_rect.color = flash_col
 		var f_tween = create_tween()
 		f_tween.tween_property(flash_rect, "color:a", 0.0, 0.25)
+		
+func add_camera_shake(amount: float) -> void:									# запуск тряски
+	shake_strength = max(shake_strength, amount)
+
+func trigger_hitstop(duration: float) -> void:
+	if Engine.time_scale == 0.0:
+		return
+		
+	Engine.time_scale = 0.0
+	if anim and is_punching:
+		anim.pause()
+		
+	await get_tree().create_timer(duration, true, false, true).timeout
+	
+	# Если игрок еще на сцене — всегда возвращаем нормальный ход времени
+	if is_inside_tree():
+		Engine.time_scale = 1.0
+		if anim and is_punching:
+			anim.play()
+func revive() -> void:
+	hp = Balance.player_max_hp if Balance.player_max_hp > 0 else 100
+	velocity = Vector3.ZERO
+	shield_pressure = 0.0
+	shield_broken = false
+	if hp_bar:
+		hp_bar.value = hp
+	if hp_label:
+		hp_label.text = str(hp)
+	if has_method("update_hud"):
+		update_hud(Color(0.2, 1.0, 0.4, 0.2))

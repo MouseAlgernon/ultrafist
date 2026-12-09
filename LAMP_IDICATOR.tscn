@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cppussh1h74db"]
+
+[ext_resource type="Texture2D" uid="uid://c2pk8b2dbhixp" path="res://levels/checkboard.png" id="1_6jm43"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_n1uqt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w6v1i"]
+albedo_color = Color(1, 0.717647, 0.188235, 1)
+albedo_texture = ExtResource("1_6jm43")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_epyrb"]
+material = SubResource("StandardMaterial3D_w6v1i")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oedyj"]
+albedo_color = Color(1, 0.7176471, 0.1882353, 1)
+albedo_texture = ExtResource("1_6jm43")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+
+[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_n7tot"]
+material = SubResource("StandardMaterial3D_oedyj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" unique_id=1001458831]
+mesh = SubResource("ArrayMesh_n1uqt")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=993205955]
+mesh = SubResource("BoxMesh_epyrb")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="CSGMesh3D" unique_id=1928240497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transparency = 0.5
+mesh = SubResource("TubeTrailMesh_n7tot")

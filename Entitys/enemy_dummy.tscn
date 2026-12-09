@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b8wumjboyyll6"]
+
+[ext_resource type="Script" uid="uid://pw8pcfqrljj3" path="res://Entitys/enemy_dummy.gd" id="1_jnamf"]
+[ext_resource type="PackedScene" uid="uid://dmjf7ltmxenyb" path="res://Entitys/ennemy.tscn" id="1_ysfc3"]
+[ext_resource type="PackedScene" uid="uid://3j6kpcuifsf7" path="res://Entitys/enemy_bullet.tscn" id="3_tn6rw"]
+
+[node name="dummy" unique_id=1695463619 instance=ExtResource("1_ysfc3")]
+script = ExtResource("1_jnamf")
+hologram_color = Color(0.15, 0.75, 1, 0.55)
+enemy_type = 0
+can_move = true
+can_melee = true
+can_shoot = false
+melee_range = 1.9
+shoot_range = 18.0
+melee_cooldown = 1.0
+shoot_cooldown = 1.5
+bullet_scene = ExtResource("3_tn6rw")

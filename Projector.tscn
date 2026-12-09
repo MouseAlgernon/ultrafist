@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://ddag56cl0yppe"]
+
+[ext_resource type="Texture2D" uid="uid://c2pk8b2dbhixp" path="res://levels/checkboard.png" id="1_qjsv5"]
+[ext_resource type="PackedScene" uid="uid://dyln3p11evflq" path="res://КАТУШКА.tscn" id="2_6pehk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qjsv5"]
+albedo_color = Color(0.85882354, 0.30980393, 0.43137255, 1)
+albedo_texture = ExtResource("1_qjsv5")
+uv1_triplanar = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p758o"]
+radial_segments = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6jifv"]
+albedo_color = Color(0.0035191667, 0.0035191681, 0.0035191672, 1)
+albedo_texture = ExtResource("1_qjsv5")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4dbym"]
+top_radius = 0.2
+bottom_radius = 0.7
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p758o"]
+transparency = 1
+albedo_color = Color(1, 1, 0.78431374, 0.13333334)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n1uqt"]
+top_radius = 0.0
+radial_segments = 5
+
+[node name="geometry2" type="CSGCombiner3D" unique_id=154899379]
+material_override = SubResource("StandardMaterial3D_qjsv5")
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1734357779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25000003, 0)
+size = Vector3(1, 0.3, 1)
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="CSGBox3D" unique_id=1492219598]
+transform = Transform3D(0.1, 0, 0, 0, 0.05, 0, 0, 0, 0.1, -0.4, -0.19999999, 0.4)
+mesh = SubResource("CylinderMesh_p758o")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="CSGBox3D" unique_id=1893464431]
+transform = Transform3D(0.1, 0, 0, 0, 0.05, 0, 0, 0, 0.1, 0.4, -0.19999999, 0.4)
+mesh = SubResource("CylinderMesh_p758o")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="CSGBox3D" unique_id=1040294400]
+transform = Transform3D(0.1, 0, 0, 0, 0.05, 0, 0, 0, 0.1, 0.4, -0.19999999, -0.4)
+mesh = SubResource("CylinderMesh_p758o")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="CSGBox3D" unique_id=1817448076]
+transform = Transform3D(0.1, 0, 0, 0, 0.05, 0, 0, 0, 0.1, -0.4, -0.19999999, -0.4)
+mesh = SubResource("CylinderMesh_p758o")
+
+[node name="обьектив" type="CSGMesh3D" parent="CSGBox3D" unique_id=1897323724]
+transform = Transform3D(0.13, 0, 0, 0, -3.0597975e-09, 0.13000001, 0, -0.07, -5.6824807e-09, 0, 0, 0.44872987)
+material_override = SubResource("StandardMaterial3D_6jifv")
+operation = 2
+mesh = SubResource("CylinderMesh_4dbym")
+material = SubResource("StandardMaterial3D_6jifv")
+
+[node name="Node3D" parent="CSGBox3D" unique_id=2010544329 instance=ExtResource("2_6pehk")]
+transform = Transform3D(-2.6498622e-08, 0.60621774, -0.35, -0.70000005, -3.0597974e-08, 2.4869e-15, -1.5298987e-08, 0.35, 0.60621774, 0.27906373, 0.24999997, 0.1532956)
+
+[node name="Node3D2" parent="CSGBox3D" unique_id=1586522955 instance=ExtResource("2_6pehk")]
+transform = Transform3D(-2.6498622e-08, 0.60621774, -0.35, -0.70000005, -3.0597974e-08, 2.4869e-15, -1.5298987e-08, 0.35, 0.60621774, 0.17906374, 0.24999997, 0.1532956)
+
+[node name="Node3D3" parent="CSGBox3D" unique_id=738605048 instance=ExtResource("2_6pehk")]
+transform = Transform3D(-1.5298987e-08, 0.34999996, 0.60621774, -0.70000005, -3.0597974e-08, 1.7432227e-15, 2.6498627e-08, -0.60621774, 0.34999996, -0.17093627, 0.24999997, -0.096704386)
+
+[node name="Node3D4" parent="CSGBox3D" unique_id=1709194226 instance=ExtResource("2_6pehk")]
+transform = Transform3D(-1.5298987e-08, 0.34999996, 0.60621774, -0.70000005, -3.0597974e-08, 1.7432227e-15, 2.6498627e-08, -0.60621774, 0.34999996, -0.17093627, 0.24999997, 0.0032956004)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=244617469]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0.25445402, 0.5)
+light_color = Color(1, 1, 0.6784314, 1)
+light_energy = 5.0
+spot_range = 11.0
+spot_angle = 22.728552
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="SpotLight3D" unique_id=116524442]
+transform = Transform3D(15, 0, 0, 0, -4.371139e-07, -15, 0, 10, -6.556708e-07, 0, 9.23872e-07, -9.9)
+material_override = SubResource("StandardMaterial3D_p758o")
+mesh = SubResource("CylinderMesh_n1uqt")

@@ -49,6 +49,12 @@ var boss_tail_color: Color = Color(0.65, 0.0, 1.0)								# фиолетовый
 var parry_head_color: Color = Color("ffffffff")
 var parry_tail_color: Color = Color("000000ff")
 
+# --- GAME FEEL (ТРЯСКА И ХИТСТОП) ---
+var shake_block: float = 0.08													# слабая тряска при блоке
+var shake_punch_hit: float = 0.22												# жесткая тряска при попадании ударом
+var shake_damage: float = 0.35													# тряска при получении урона
+var hitstop_duration: float = 0.2												# микро-пауза при попадании по врагу (сек)
+
 
 # --- РАЗГОН ДО 110% ---
 var overdrive_max: float = 110.0
