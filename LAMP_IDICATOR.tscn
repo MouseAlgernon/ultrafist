@@ -13,14 +13,21 @@ uv1_triplanar_sharpness = 4.0
 [sub_resource type="BoxMesh" id="BoxMesh_epyrb"]
 material = SubResource("StandardMaterial3D_w6v1i")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oedyj"]
-albedo_color = Color(1, 0.7176471, 0.1882353, 1)
-albedo_texture = ExtResource("1_6jm43")
-uv1_triplanar = true
-uv1_triplanar_sharpness = 4.0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vu6uh"]
+resource_name = "Material.001"
+cull_mode = 2
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.9607843, 0.8, 1)
+emission_energy_multiplier = 5.0
+texture_repeat = false
 
 [sub_resource type="TubeTrailMesh" id="TubeTrailMesh_n7tot"]
-material = SubResource("StandardMaterial3D_oedyj")
+material = SubResource("StandardMaterial3D_vu6uh")
+sections = 2
+section_length = 0.53
+section_rings = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" unique_id=1001458831]
 mesh = SubResource("ArrayMesh_n1uqt")

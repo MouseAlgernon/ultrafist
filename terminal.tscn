@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://rqg5n0r648g7"]
+
+[ext_resource type="Script" uid="uid://b12gi5vshxb1m" path="res://vending_machine.gd" id="1_7d6gb"]
+[ext_resource type="Texture2D" uid="uid://cfkqcfi3wl1ft" path="res://Asset/128x128/Texture_128x128_2.png" id="2_7d6gb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p758o"]
+size = Vector3(0.89833987, 0.7443115, 0.010839844)
+
+[sub_resource type="QuadMesh" id="QuadMesh_n1uqt"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_q1fxv"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n1uqt"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_q1fxv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7d6gb"]
+albedo_color = Color(0.85882354, 1, 1, 1)
+albedo_texture = ExtResource("2_7d6gb")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_n1uqt"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_4dbym"]
+left_to_right = 1.0
+size = Vector3(0.9, 1, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_n1uqt"]
+left_to_right = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_epyrb"]
+size = Vector3(1, 1, 1.2)
+
+[node name="VendingMachine" type="Node3D" unique_id=1865873517]
+script = ExtResource("1_7d6gb")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=2007263657]
+size = Vector2i(840, 600)
+
+[node name="ScreenUI" type="Control" parent="SubViewport" unique_id=238064294]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScreenArea" type="Area3D" parent="." unique_id=1593096222]
+transform = Transform3D(1, 0, 0, 0, 1, -2.9802322e-08, 0, 0, 0.99999994, 0, 0.99999994, 0.9999999)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ScreenArea" unique_id=1871484453]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.6498462, 0, -0.34202012, 1.7854699, -0.000830099, -0.14872158, -0.7782849)
+shape = SubResource("BoxShape3D_p758o")
+
+[node name="ScreenMesh" type="MeshInstance3D" parent="." unique_id=1599381403]
+transform = Transform3D(0.9, 0, 0, 0, 0.6046763, 0.3046742, 0, -0.22008416, 0.8370856, 0, 0.9, 0.20419598)
+mesh = SubResource("QuadMesh_n1uqt")
+surface_material_override/0 = SubResource("StandardMaterial3D_n1uqt")
+
+[node name="model" type="CSGCombiner3D" parent="." unique_id=1283132763]
+material_override = SubResource("StandardMaterial3D_7d6gb")
+use_collision = true
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="model" unique_id=622554559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_n1uqt")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="model/CSGMesh3D" unique_id=1760316572]
+transform = Transform3D(-4.371139e-08, 0, 0.9, -8.742278e-08, -1, -3.439234e-15, 1, -8.742278e-08, 3.934025e-08, 0, 0.19999999, 0.20000005)
+operation = 2
+mesh = SubResource("PrismMesh_4dbym")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="model" unique_id=2061677496]
+transform = Transform3D(-4.371139e-08, 0, 0.9, 0, 1, 0, -1, 0, -3.934025e-08, 0, 1, -0.2)
+mesh = SubResource("PrismMesh_n1uqt")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="model/CSGMesh3D2" unique_id=404274373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 3.885457e-08)
+operation = 2
+mesh = SubResource("BoxMesh_epyrb")

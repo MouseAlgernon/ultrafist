@@ -10,6 +10,8 @@ const WIND_SCENE = preload("res://Entitys/wind_gust.tscn")
 @onready var pause_menu: Control = get_node_or_null("CanvasLayer/PauseMenu")
 
 # СОСТОЯНИЯ БОЯ И ДВИЖЕНИЯ
+var punch_roll_offset: float = 0.0
+var punch_yaw_offset: float = 0.0
 var punch_right = true
 var is_punching = false
 var is_blocking = false
@@ -18,6 +20,15 @@ var punch_timer = 0.0
 var was_on_floor = true
 var shake_strength: float = 0.0
 var shake_decay: float = 2.5
+var is_sliding: bool = false
+var slide_velocity: Vector3 = Vector3.ZERO
+var is_slamming: bool = false
+var slam_direction: Vector3 = Vector3.DOWN
+var default_cam_y: float = 0.0
+var bob_timer: float = 0.0
+var coyote_timer: float = 0.0
+
+
 
 # СОСТОЯНИЯ ЩИТА И ЗДОРОВЬЯ
 var hp: int = 100
@@ -35,6 +46,7 @@ var hp_label: Label
 var flash_rect: ColorRect
 
 func _ready() -> void:
+	default_cam_y = $Camera3D.position.y
 	add_to_group("player")
 	Engine.time_scale = 1.0														# гарантия, что время не застрянет после рестарта!
 	hp = Balance.player_max_hp
@@ -90,20 +102,56 @@ func stop_block() -> void:
 	anim.play("rig|Block_Stop", 0.0, 5.0)
 	release_caught_bullets()
 
-func play_punch() -> void:														# серия ударов с фиксацией на пике выпада
+func play_punch() -> void:
 	is_punching = true
 	punch_timer = Balance.punch_delay
-	
+
+	# Мягкий наклон на 4.5° и легкий доворот на 1.8° от бьющей руки
+	var dir_sign: float = 1.0 if punch_right else -1.0
+	punch_roll_offset = 4.5 * dir_sign
+	punch_yaw_offset = 1.8 * dir_sign
+
 	var anim_name = "rig|Punch_R" if punch_right else "rig|Punch_L"
 	anim.play(anim_name, 0.0, Balance.punch_anim_speed)
 	anim.seek(0.12, true)
-	
+
 	punch_right = not punch_right
-	
-	# Ждем 0.05 сек, пока кулак долетит до максимальной амплитуды, и проверяем попадание
+
 	await get_tree().create_timer(0.05).timeout
 	if is_punching and not is_blocking and not is_ulting:
 		check_hit()
+
+		
+func handle_step_up(direction: Vector3) -> void:
+	if direction == Vector3.ZERO or is_slamming or velocity.y > 1.0:
+		return
+
+	var step_dir := direction.normalized()
+	var max_step_height: float = 1.05
+	var step_forward: float = 0.25
+
+	# 1. Проверяем, упирается ли реальная капсула игрока в препятствие впереди
+	if not test_move(global_transform, step_dir * step_forward):
+		return
+
+	# 2. Проверяем, свободно ли место на высоте 1.05 м над текущей позицией
+	var up_transform := global_transform
+	up_transform.origin.y += max_step_height
+	if test_move(up_transform, step_dir * step_forward):
+		return
+
+	# 3. Опускаем тестовую капсулу вниз на ступеньку, чтобы узнать точную высоту подъема
+	var forward_transform := up_transform
+	forward_transform.origin += step_dir * step_forward
+	var collision := KinematicCollision3D.new()
+	if test_move(forward_transform, Vector3.DOWN * max_step_height, collision):
+		var step_h: float = max_step_height - collision.get_travel().length()
+		if step_h > 0.02 and step_h <= max_step_height:
+			global_position.y += step_h + 0.04
+			global_position += step_dir * 0.12
+			velocity.y = 0.0
+
+
 
 func check_hit() -> void:														# удар на пике амплитуды
 	if not attack_area:
@@ -133,7 +181,6 @@ func _on_animation_finished(anim_name: StringName) -> void:
 		is_ulting = false
 
 func _physics_process(delta: float) -> void:
-	# Используем фиксированный шаг 0.016, чтобы тряска жила даже при Engine.time_scale = 0.0!
 	if shake_strength > 0.0:
 		shake_strength = move_toward(shake_strength, 0.0, shake_decay * 0.016)
 		$Camera3D.h_offset = randf_range(-shake_strength, shake_strength)
@@ -141,10 +188,26 @@ func _physics_process(delta: float) -> void:
 	else:
 		$Camera3D.h_offset = 0.0
 		$Camera3D.v_offset = 0.0
+
 	if punch_timer > 0.0:
 		punch_timer -= delta
 	if parry_timer > 0.0:
 		parry_timer -= delta
+
+	# Плавный возврат камеры после импульса тяжелого удара
+	punch_roll_offset = lerp(punch_roll_offset, 0.0, 9.0 * delta)
+	punch_yaw_offset = lerp(punch_yaw_offset, 0.0, 9.0 * delta)
+
+	if InputMap.has_action("Ab_slide") and Input.is_action_just_pressed("Ab_slide"):
+		start_slide_or_slam()
+
+	if is_slamming:
+		velocity = slam_direction * Balance.slam_dive_speed
+		move_and_slide()
+		if is_on_floor():
+			velocity = Vector3.ZERO
+			trigger_slam_impact()
+		return
 
 	if not is_blocking and shield_pressure > 0.0:
 		shield_pressure = move_toward(shield_pressure, 0.0, Balance.shield_recovery_rate * delta)
@@ -165,27 +228,61 @@ func _physics_process(delta: float) -> void:
 			stop_block()
 
 		if not is_blocking and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			if punch_timer <= 0.0:
+			if punch_timer <= 0.0 and not is_looking_at_terminal():
 				play_punch()
+
+
+				
 
 	var inputDirection2D = Input.get_vector("Mv_left", "Mv_right", "Mv_forward", "Mv_backward")
 	var inputDirection3D = Vector3(inputDirection2D.x, 0.0, inputDirection2D.y)
 	var direction = (transform.basis * inputDirection3D).normalized()
-	
 	var is_sprinting = Input.is_action_pressed("Md_run") and direction != Vector3.ZERO
+
+	# Наклон камеры (стрейф + 10° от удара) и легкий доворот по Y от удара
+	var target_tilt: float = -inputDirection2D.x * Balance.cam_tilt_angle + punch_roll_offset
+	$Camera3D.rotation_degrees.z = lerp($Camera3D.rotation_degrees.z, target_tilt, Balance.cam_tilt_speed * delta)
+	$Camera3D.rotation_degrees.y = punch_yaw_offset
+
+	# Покачивание камеры при ходьбе/беге на полу
+	var base_cam_y: float = default_cam_y - 0.75 if is_sliding else default_cam_y
+	if is_on_floor() and direction != Vector3.ZERO and not is_sliding and not is_slamming:
+		var bob_mult: float = 1.35 if is_sprinting else 1.0
+		bob_timer += delta * Balance.cam_bob_freq * bob_mult
+		var bob_offset: float = sin(bob_timer) * Balance.cam_bob_amp * bob_mult
+		$Camera3D.position.y = lerp($Camera3D.position.y, base_cam_y + bob_offset, 14.0 * delta)
+	else:
+		bob_timer = 0.0
+		$Camera3D.position.y = move_toward($Camera3D.position.y, base_cam_y, 8.0 * delta)
+
 	var current_speed = Balance.player_sprint_speed if is_sprinting else Balance.player_walk_speed
 
-	velocity.x = direction.x * current_speed
-	velocity.z = direction.z * current_speed
+	if is_sliding:
+		velocity.x = slide_velocity.x
+		velocity.z = slide_velocity.z
+		slide_velocity = slide_velocity.move_toward(Vector3.ZERO, Balance.slide_friction * delta)
+		if slide_velocity.length() <= Balance.player_walk_speed:
+			is_sliding = false
+	else:
+		velocity.x = direction.x * current_speed
+		velocity.z = direction.z * current_speed
+
+	if is_on_floor():
+		coyote_timer = Balance.coyote_time
+	else:
+		coyote_timer = max(0.0, coyote_timer - delta)
 
 	velocity.y -= Balance.player_gravity * delta
-	if Input.is_action_just_pressed("Ab_jump") and is_on_floor():
+	if Input.is_action_just_pressed("Ab_jump") and coyote_timer > 0.0:
+		coyote_timer = 0.0
+		is_sliding = false
 		velocity.y = Balance.player_jump_force
 	elif Input.is_action_just_released("Ab_jump") and velocity.y > 0:
 		velocity.y = -1
-	
+
+	handle_step_up(direction)
 	move_and_slide()
-	
+
 	var on_floor = is_on_floor()
 	if not is_punching and not is_blocking and not is_ulting:
 		if anim.current_animation == "rig|Block_Stop" and anim.is_playing():
@@ -197,18 +294,44 @@ func _physics_process(delta: float) -> void:
 			if not was_on_floor:
 				anim.play("rig|Equip", 0.05, 2.5)
 			elif anim.current_animation != "rig|Equip" or not anim.is_playing():
-				if is_sprinting and anim.current_animation != "rig|Sprint_Type_2":
-					anim.play("rig|Sprint_Type_2", 0.12)
-				elif not is_sprinting and anim.current_animation != "rig|Idle":
+				if (is_sprinting or is_sliding):
+					if anim.current_animation != "rig|Sprint_Type_2":
+						anim.play("rig|Sprint_Type_2", 0.12)
+				elif direction != Vector3.ZERO:
+					var walk_anim := "rig|Walk" if anim.has_animation("rig|Walk") else "rig|Idle"
+					if anim.current_animation != walk_anim:
+						anim.play(walk_anim, 0.15)
+				elif anim.current_animation != "rig|Idle":
 					anim.play("rig|Idle", 0.15)
-						
+
 	was_on_floor = on_floor
+
+
+
+
+
 
 func spawn_wind_gust() -> void:
 	var gust = WIND_SCENE.instantiate()
+	if Balance.ult_mode == 1:
+		gust.is_jump_mode = true
 	get_tree().current_scene.add_child(gust)
 	gust.global_transform = $Camera3D.global_transform
 	gust.position -= $Camera3D.global_transform.basis.z * 1.2
+
+	if Balance.ult_mode == 1:
+		var cam_forward: Vector3 = -$Camera3D.global_transform.basis.z
+		var horiz_dir := Vector3(cam_forward.x, 0.0, cam_forward.z)
+		if horiz_dir.length() > 0.01:
+			horiz_dir = horiz_dir.normalized()
+
+		velocity.y = Balance.ult_jump_up_force
+		velocity.x += horiz_dir.x * Balance.ult_jump_forward_force
+		velocity.z += horiz_dir.z * Balance.ult_jump_forward_force
+		add_camera_shake(Balance.shake_block)
+
+
+
 
 # --- ЛОГИКА ЩИТА ---
 func on_shield_hit_bullet(bullet: Node3D, shield: Area3D) -> void:
@@ -369,3 +492,77 @@ func revive() -> void:
 		hp_label.text = str(hp)
 	if has_method("update_hud"):
 		update_hud(Color(0.2, 1.0, 0.4, 0.2))
+
+func get_height_above_floor() -> float:
+	var space := get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.2, global_position + Vector3.DOWN * 20.0)
+	query.collision_mask = 1
+	query.exclude = [self]
+	var hit := space.intersect_ray(query)
+	if hit:
+		return global_position.distance_to(hit.position)
+	return 20.0
+
+func start_slide_or_slam() -> void:
+	if is_slamming or is_sliding:
+		return
+
+	# 1. Если на земле — мега-дэш в подкате
+	if is_on_floor():
+		is_sliding = true
+		var input_dir := Input.get_vector("Mv_left", "Mv_right", "Mv_forward", "Mv_backward")
+		var wish_dir := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
+		if wish_dir == Vector3.ZERO:
+			wish_dir = -transform.basis.z.normalized()
+		slide_velocity = wish_dir * Balance.slide_dash_speed
+		add_camera_shake(Balance.shake_block)
+		return
+
+	# 2. Если в воздухе выше 2 голов — пикирование в точку взгляда (в пределах конуса)
+	if get_height_above_floor() >= Balance.slam_min_height:
+		is_slamming = true
+		var cam_dir: Vector3 = -$Camera3D.global_transform.basis.z.normalized()
+		# 22° от вертикали = полный конус 44° (если хочется лететь дальше вперёд — поставьте 35.0 или 44.0)
+		var max_angle: float = deg_to_rad(22.0)
+		var angle_to_down: float = cam_dir.angle_to(Vector3.DOWN)
+
+		if angle_to_down <= max_angle:
+			slam_direction = cam_dir
+		else:
+			var horiz := Vector3(cam_dir.x, 0.0, cam_dir.z)
+			if horiz.length() < 0.01:
+				slam_direction = Vector3.DOWN
+			else:
+				horiz = horiz.normalized()
+				slam_direction = (Vector3.DOWN * cos(max_angle) + horiz * sin(max_angle)).normalized()
+
+
+			
+func trigger_slam_impact() -> void:
+	is_slamming = false
+	add_camera_shake(Balance.shake_damage * 1.4)
+
+	# Ищем всех врагов на земле в радиусе 5 метров
+	for enemy in get_tree().get_nodes_in_group("enemy"):
+		if not is_instance_valid(enemy) or ("is_dead" in enemy and enemy.is_dead):
+			continue
+		var dist := global_position.distance_to(enemy.global_position)
+		if dist <= Balance.slam_radius:
+			# Проверяем, что враг касается поверхности (на полу)
+			var on_ground: bool = enemy.is_on_floor() if enemy.has_method("is_on_floor") else true
+			if on_ground:
+				if enemy.has_method("take_damage"):
+					enemy.take_damage(Balance.slam_damage)
+				# Подбрасываем от поверхности на ~1 метр вверх (v = sqrt(2 * g * h) ≈ 6.7 при g=22)
+				if "velocity" in enemy:
+					enemy.velocity.y = 6.8
+					
+func is_looking_at_terminal() -> bool:
+	var space := get_world_3d().direct_space_state
+	var from: Vector3 = $Camera3D.global_position
+	var to: Vector3 = from - $Camera3D.global_transform.basis.z * 3.5
+	var query := PhysicsRayQueryParameters3D.create(from, to)
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	var hit := space.intersect_ray(query)
+	return hit and hit.collider.name == "ScreenArea"

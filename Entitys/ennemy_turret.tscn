@@ -20,3 +20,4 @@ visible = false
 mesh = SubResource("CapsuleMesh_n1uqt")
 
 [node name="ennemy_model" parent="." unique_id=256294886 instance=ExtResource("2_7mvh0")]
+transform = Transform3D(-0.9970262, 0, 0.077064656, 0, 1, 0, -0.077064656, 0, -0.9970262, 0, 0, 0)

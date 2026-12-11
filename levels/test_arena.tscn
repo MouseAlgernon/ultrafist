@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c2pk8b2dbhixp" path="res://levels/checkboard.png" id="2_atq7r"]
 [ext_resource type="PackedScene" uid="uid://mts4iwi06jf2" path="res://Entitys/Player.tscn" id="3_xh3pv"]
 [ext_resource type="PackedScene" uid="uid://bfo6q7nlhgvax" path="res://projector_window.tscn" id="4_cqx0j"]
-[ext_resource type="PackedScene" uid="uid://blmuafxu7xmm5" path="res://Entitys/ennemy_turret.tscn" id="5_jfiqi"]
+[ext_resource type="PackedScene" uid="uid://b8wumjboyyll6" path="res://Entitys/enemy_dummy.tscn" id="4_vapv0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xnp3"]
 albedo_color = Color(1, 0.717647, 0.188235, 1)
@@ -119,29 +119,23 @@ material = SubResource("StandardMaterial3D_050r0")
 [node name="CharacterBody3D" parent="." unique_id=1048860239 instance=ExtResource("3_xh3pv")]
 transform = Transform3D(0.05906093, 0, -0.99825424, 0, 1, 0, 0.99825424, 0, 0.05906093, -11.007488, 3.2451215, -2.1616783)
 
-[node name="ennemy_turret" parent="." unique_id=1695463619 instance=ExtResource("5_jfiqi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.017726, 0.49301088, -2.3192303)
-
-[node name="ennemy_turret2" parent="." unique_id=1007222325 instance=ExtResource("5_jfiqi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.017726, 0.49301088, -0.9834057)
-
-[node name="ennemy_turret3" parent="." unique_id=2088362127 instance=ExtResource("5_jfiqi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.017726, 0.49301088, -0.049212277)
-
-[node name="ennemy_turret4" parent="." unique_id=11297627 instance=ExtResource("5_jfiqi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.017726, 0.49301088, -1.6217146)
-
-[node name="ennemy_turret5" parent="." unique_id=140839675 instance=ExtResource("5_jfiqi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9271564, 0.4975276, -5.4351983)
-
-[node name="ennemy_turret6" parent="." unique_id=945871367 instance=ExtResource("5_jfiqi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9271564, 0.4975276, -4.099374)
-
-[node name="ennemy_turret7" parent="." unique_id=1678960345 instance=ExtResource("5_jfiqi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9271564, 0.4975276, -3.1651802)
-
-[node name="ennemy_turret8" parent="." unique_id=1082851222 instance=ExtResource("5_jfiqi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9271564, 0.4975276, -4.7376823)
-
 [node name="ProjectorWindow" parent="." unique_id=1650688331 instance=ExtResource("4_cqx0j")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.145824, 6.955336, 2.4919863)
+
+[node name="dummy" parent="." unique_id=1695463619 instance=ExtResource("4_vapv0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6335068, 1.4999971, -2.3136077)
+
+[node name="dummy2" parent="." unique_id=1164081883 instance=ExtResource("4_vapv0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4784827, 1.4999971, 3.820004)
+
+[node name="dummy3" parent="." unique_id=125786695 instance=ExtResource("4_vapv0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6335068, 1.4999971, 0.9163828)
+
+[node name="dummy4" parent="." unique_id=1292387660 instance=ExtResource("4_vapv0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.666441, 1.4999971, 3.820004)
+
+[node name="dummy5" parent="." unique_id=960600690 instance=ExtResource("4_vapv0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.98067, 1.4999971, 3.820004)
+
+[node name="dummy6" parent="." unique_id=697792622 instance=ExtResource("4_vapv0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6335068, 1.4999971, 6.2683787)

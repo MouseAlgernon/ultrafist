@@ -1,0 +1,31 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dyg4gfyv4d636"]
+
+[ext_resource type="Shader" uid="uid://b685nw2440wyc" path="res://Asset/theatre_fast_world.gdshader" id="1_3eily"]
+[ext_resource type="Texture2D" uid="uid://curxoeiq47s0u" path="res://Asset/marble_real_s407_seamless(1).png" id="2_3eily"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gimy6"]
+noise_type = 3
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4dbym"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_gimy6")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_3eily")
+shader_parameter/albedo_texture = ExtResource("2_3eily")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_4dbym")
+shader_parameter/floor_tile_light = Color(0.88, 0.85, 0.78, 1)
+shader_parameter/floor_tile_dark = Color(0.16, 0.22, 0.2, 1)
+shader_parameter/wall_upper_color = Color(0.92, 0.88, 0.8, 1)
+shader_parameter/wall_lower_color = Color(0.45, 0.12, 0.16, 1)
+shader_parameter/ceiling_color = Color(0.89018637, 0.8408527, 0.86562073, 1)
+shader_parameter/gold_color = Color(0.95, 0.76, 0.25, 1)
+shader_parameter/tile_size = 2.785
+shader_parameter/floor_height = 75.705
+shader_parameter/uv_scale = 0.22
+shader_parameter/marble_contrast = 0.28
+shader_parameter/grunge_strength = 0.22

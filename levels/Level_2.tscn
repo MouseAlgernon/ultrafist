@@ -1,0 +1,1612 @@
+[gd_scene format=3 uid="uid://cihvw6dfo8teo"]
+
+[ext_resource type="Material" uid="uid://b031d7aeb2dgr" path="res://Entitys/staris.tres" id="2_2rap5"]
+[ext_resource type="PackedScene" uid="uid://mts4iwi06jf2" path="res://Entitys/Player.tscn" id="2_se8g3"]
+[ext_resource type="Material" uid="uid://dyg4gfyv4d636" path="res://Entitys/watermelon.tres" id="2_t58kp"]
+[ext_resource type="Texture2D" uid="uid://curxoeiq47s0u" path="res://Asset/marble_real_s407_seamless(1).png" id="3_2rap5"]
+[ext_resource type="PackedScene" uid="uid://rqg5n0r648g7" path="res://terminal.tscn" id="3_a004i"]
+[ext_resource type="Material" uid="uid://ctux5tq5jp3mk" path="res://Entitys/mat_velvet.tres" id="3_pqfbg"]
+[ext_resource type="Script" uid="uid://bdw1qbja3lfaq" path="res://levels/exitStartRoom.gd" id="4_a004i"]
+[ext_resource type="PackedScene" uid="uid://cppussh1h74db" path="res://LAMP_IDICATOR.tscn" id="4_t58kp"]
+[ext_resource type="Script" uid="uid://edk5j0jkipat" path="res://levels/spiral_stairs.gd" id="5_uvfbj"]
+[ext_resource type="PackedScene" uid="uid://blmuafxu7xmm5" path="res://Entitys/ennemy_turret.tscn" id="6_8n2jj"]
+[ext_resource type="PackedScene" uid="uid://dv1waq1raejd" path="res://Asset/ennemy/ennemy_model.glb" id="7_8n2jj"]
+[ext_resource type="PackedScene" uid="uid://gwe28c1rgykh" path="res://level_exit.tscn" id="7_a7uu2"]
+[ext_resource type="PackedScene" uid="uid://cnrw1xxlp7iy6" path="res://Entitys/holy_npc.tscn" id="7_k4os1"]
+[ext_resource type="Texture2D" uid="uid://bkc82tirj1prg" path="res://Asset/128x128/Texture_128x128_3.png" id="7_ntg5i"]
+[ext_resource type="Material" uid="uid://c11u5kxy8x3vp" path="res://Entitys/new_standard_material_3d.tres" id="8_pqfbg"]
+[ext_resource type="Shader" uid="uid://7sqtmveme6rv" path="res://levels/megacoolshader.gdshader" id="9_nyacf"]
+[ext_resource type="Material" uid="uid://4i5re6gvltnv" path="res://Entitys/column.tres" id="9_xt15k"]
+[ext_resource type="Texture2D" uid="uid://b2osto3u213gb" path="res://Asset/SBS - Horror Texture Pack 128x128/128x128/Floor/Horror_Floor_07-128x128.png" id="10_4j24m"]
+[ext_resource type="Material" uid="uid://c8cqtr024ok0w" path="res://Entitys/L.tres" id="10_p1gyl"]
+[ext_resource type="Texture2D" uid="uid://i1yp6mymw122" path="res://Asset/128x128/Texture_128x128_6.png" id="14_p1gyl"]
+[ext_resource type="Shader" uid="uid://b685nw2440wyc" path="res://Asset/theatre_fast_world.gdshader" id="16_4j24m"]
+[ext_resource type="Texture2D" uid="uid://x50tbxl2ukng" path="res://Asset/128x128/Texture_128x128_26.png" id="17_pn8uq"]
+
+[sub_resource type="Environment" id="Environment_ca8hl"]
+background_mode = 1
+background_color = Color(0.0627451, 0.078431375, 0.13333334, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6039216, 0.6431373, 0.72156864, 1)
+ambient_light_energy = 0.75
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.101960786, 0.050980393, 0.050980393, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nyacf"]
+render_priority = 0
+shader = ExtResource("9_nyacf")
+shader_parameter/albedo_texture = ExtResource("7_ntg5i")
+shader_parameter/noise_texture = ExtResource("7_ntg5i")
+shader_parameter/floor_color = Color(0.32, 0.34, 0.38, 1)
+shader_parameter/wall_color = Color(0.82, 0.8, 0.78, 1)
+shader_parameter/ceiling_color = Color(0.22, 0.14, 0.18, 1)
+shader_parameter/uv_scale = 0.265
+shader_parameter/macro_scale_ratio = 0.23
+shader_parameter/patch_frequency = 0.05
+shader_parameter/layer2_angle = 37.0
+shader_parameter/blend_sharpness = 0.25
+shader_parameter/grunge_strength = 0.2
+shader_parameter/metallic_val = 0.0
+shader_parameter/roughness_val = 0.282000013395
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q1fxv"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n1uqt"]
+size = Vector3(2, 4.8, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n1uqt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pn8uq"]
+albedo_texture = ExtResource("10_4j24m")
+uv1_scale = Vector3(5, 5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p758o"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4j24m"]
+resource_name = "Material.001"
+cull_mode = 2
+albedo_color = Color(0.6846707, 0.10839745, 0.6924652, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.86359924, 0.3784659, 0.9351481, 1)
+emission_energy_multiplier = 2.33
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fp53f"]
+resource_name = "Material.001"
+cull_mode = 2
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.9607843, 0.8, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_p758o"]
+left_to_right = 0.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nuvl1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_8n2jj"]
+material = ExtResource("8_pqfbg")
+size = Vector3(9, 0.5, 3.3914921)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k4os1"]
+size = Vector3(9, 0.5, 3.3914921)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gimy6"]
+noise_type = 3
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4dbym"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_gimy6")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m5he3"]
+render_priority = 0
+shader = ExtResource("16_4j24m")
+shader_parameter/albedo_texture = ExtResource("17_pn8uq")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_4dbym")
+shader_parameter/floor_tile_light = Color(0.88, 0.85, 0.78, 1)
+shader_parameter/floor_tile_dark = Color(0.16, 0.22, 0.2, 1)
+shader_parameter/wall_upper_color = Color(0.92, 0.88, 0.8, 1)
+shader_parameter/wall_lower_color = Color(0.45, 0.12, 0.16, 1)
+shader_parameter/ceiling_color = Color(0.89018637, 0.8408527, 0.86562073, 1)
+shader_parameter/gold_color = Color(0.95, 0.76, 0.25, 1)
+shader_parameter/tile_size = 2.785
+shader_parameter/floor_height = 75.705
+shader_parameter/uv_scale = 0.22
+shader_parameter/marble_contrast = 0.28
+shader_parameter/grunge_strength = 0.22
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5s4sp"]
+render_priority = 0
+shader = ExtResource("16_4j24m")
+shader_parameter/albedo_texture = ExtResource("17_pn8uq")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_4dbym")
+shader_parameter/floor_tile_light = Color(0.88, 0.85, 0.78, 1)
+shader_parameter/floor_tile_dark = Color(0.16, 0.22, 0.2, 1)
+shader_parameter/wall_upper_color = Color(0.92, 0.88, 0.8, 1)
+shader_parameter/wall_lower_color = Color(0.45, 0.12, 0.16, 1)
+shader_parameter/ceiling_color = Color(0.89018637, 0.8408527, 0.86562073, 1)
+shader_parameter/gold_color = Color(0.95, 0.76, 0.25, 1)
+shader_parameter/tile_size = 2.785
+shader_parameter/floor_height = 75.705
+shader_parameter/uv_scale = 0.22
+shader_parameter/marble_contrast = 0.28
+shader_parameter/grunge_strength = 0.22
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ljmpe"]
+render_priority = 0
+shader = ExtResource("16_4j24m")
+shader_parameter/albedo_texture = ExtResource("17_pn8uq")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_4dbym")
+shader_parameter/floor_tile_light = Color(0.88, 0.85, 0.78, 1)
+shader_parameter/floor_tile_dark = Color(0.16, 0.22, 0.2, 1)
+shader_parameter/wall_upper_color = Color(0.92, 0.88, 0.8, 1)
+shader_parameter/wall_lower_color = Color(0.45, 0.12, 0.16, 1)
+shader_parameter/ceiling_color = Color(0.89018637, 0.8408527, 0.86562073, 1)
+shader_parameter/gold_color = Color(0.95, 0.76, 0.25, 1)
+shader_parameter/tile_size = 2.785
+shader_parameter/floor_height = 75.705
+shader_parameter/uv_scale = 0.22
+shader_parameter/marble_contrast = 0.28
+shader_parameter/grunge_strength = 0.22
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pn8uq"]
+render_priority = 0
+shader = ExtResource("16_4j24m")
+shader_parameter/albedo_texture = ExtResource("14_p1gyl")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_4dbym")
+shader_parameter/floor_tile_light = Color(0.88, 0.85, 0.78, 1)
+shader_parameter/floor_tile_dark = Color(0.16, 0.22, 0.2, 1)
+shader_parameter/wall_upper_color = Color(0.92, 0.88, 0.8, 1)
+shader_parameter/wall_lower_color = Color(0.45, 0.12, 0.16, 1)
+shader_parameter/ceiling_color = Color(0.89018637, 0.8408527, 0.86562073, 1)
+shader_parameter/gold_color = Color(0.95, 0.76, 0.25, 1)
+shader_parameter/tile_size = 2.785
+shader_parameter/floor_height = 75.705
+shader_parameter/uv_scale = 0.22
+shader_parameter/marble_contrast = 0.28
+shader_parameter/grunge_strength = 0.22
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_brj8e"]
+render_priority = 0
+shader = ExtResource("16_4j24m")
+shader_parameter/albedo_texture = ExtResource("17_pn8uq")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_4dbym")
+shader_parameter/floor_tile_light = Color(0.88, 0.85, 0.78, 1)
+shader_parameter/floor_tile_dark = Color(0.16, 0.22, 0.2, 1)
+shader_parameter/wall_upper_color = Color(0.92, 0.88, 0.8, 1)
+shader_parameter/wall_lower_color = Color(0.45, 0.12, 0.16, 1)
+shader_parameter/ceiling_color = Color(0.89018637, 0.8408527, 0.86562073, 1)
+shader_parameter/gold_color = Color(0.95, 0.76, 0.25, 1)
+shader_parameter/tile_size = 2.785
+shader_parameter/floor_height = 75.705
+shader_parameter/uv_scale = 0.22
+shader_parameter/marble_contrast = 0.28
+shader_parameter/grunge_strength = 0.22
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jn3aa"]
+render_priority = 0
+shader = ExtResource("16_4j24m")
+shader_parameter/albedo_texture = ExtResource("3_2rap5")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_4dbym")
+shader_parameter/floor_tile_light = Color(0.88, 0.85, 0.78, 1)
+shader_parameter/floor_tile_dark = Color(0.16, 0.22, 0.2, 1)
+shader_parameter/wall_upper_color = Color(0.92, 0.88, 0.8, 1)
+shader_parameter/wall_lower_color = Color(0.45, 0.12, 0.16, 1)
+shader_parameter/ceiling_color = Color(0.89018637, 0.8408527, 0.86562073, 1)
+shader_parameter/gold_color = Color(0.95, 0.76, 0.25, 1)
+shader_parameter/tile_size = 2.785
+shader_parameter/floor_height = 75.705
+shader_parameter/uv_scale = 0.22
+shader_parameter/marble_contrast = 0.28
+shader_parameter/grunge_strength = 0.22
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m5he3"]
+resource_name = "Material.001"
+cull_mode = 2
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.57254905, 0, 0.59607846, 1)
+emission_energy_multiplier = 3.05
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n1uqt"]
+material = ExtResource("2_t58kp")
+top_radius = 5.0
+bottom_radius = 5.0
+height = 11.167
+radial_segments = 8
+
+[node name="Node3D" type="Node3D" unique_id=1533817667]
+
+[node name="CharacterBody3D" parent="." unique_id=1048860239 instance=ExtResource("2_se8g3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1818123418]
+environment = SubResource("Environment_ca8hl")
+
+[node name="level geometry" type="CSGCombiner3D" parent="." unique_id=1954265061]
+use_collision = true
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="level geometry" unique_id=1272292891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 11.5)
+size = Vector3(1, 14, 10)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="level geometry" unique_id=272280597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3.5, -23.400002)
+material_override = ExtResource("2_2rap5")
+use_collision = true
+size = Vector3(16, 12, 15)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=1643168459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 7)
+operation = 2
+size = Vector3(15, 11, 1)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=30688478]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 1, -13)
+operation = 2
+size = Vector3(55, 11, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=395572098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 6)
+operation = 2
+size = Vector3(15, 10, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=335757898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 5)
+operation = 2
+size = Vector3(15, 9, 1)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=1427959341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, 4)
+operation = 2
+size = Vector3(15, 9, 1)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=1183874843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4, 3)
+operation = 2
+size = Vector3(15, 9, 1)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=1057269532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 5, 2)
+operation = 2
+size = Vector3(15, 9, 1)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=1540816539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 6, 1)
+operation = 2
+size = Vector3(15, 9, 1)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=260879996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 7, 0)
+operation = 2
+size = Vector3(15, 9, 1)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=987069778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 8, -1)
+operation = 2
+size = Vector3(15, 9, 1)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=1262014362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 9, -2)
+operation = 2
+size = Vector3(15, 9, 1)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=393855997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 10, -3)
+operation = 2
+size = Vector3(15, 9, 1)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=1559483500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 10, -3)
+operation = 2
+size = Vector3(15, 9, 1)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=914682166]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1, 6.3999996, -4)
+operation = 2
+size = Vector3(15, 9, 1)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=1004774254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -2.5, -0.5)
+operation = 2
+size = Vector3(4, 4, 16)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=1468677469]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.5, -2.5, -3)
+operation = 2
+size = Vector3(3, 4, 16)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="level geometry/CSGBox3D6" unique_id=254541431]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1, -2.5, -6)
+operation = 2
+size = Vector3(3, 4, 7)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="level geometry" unique_id=2141473158]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11, 3.5, -35.4)
+use_collision = true
+size = Vector3(16, 12, 15)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=214006698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 7)
+operation = 2
+size = Vector3(15, 11, 1)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=613849276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 6)
+operation = 2
+size = Vector3(15, 10, 1)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=1020476920]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 1, 0, -1, 0, -4.371138e-08, -5.999999, 1.5, 12)
+operation = 2
+size = Vector3(3, 10, 1)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=467795140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 5)
+operation = 2
+size = Vector3(15, 9, 1)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=1559004515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, 4)
+operation = 2
+size = Vector3(15, 9, 1)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=772517263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4, 3)
+operation = 2
+size = Vector3(15, 9, 1)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=1555519443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 5, 2)
+operation = 2
+size = Vector3(15, 9, 1)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=532865204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 6, 1)
+operation = 2
+size = Vector3(15, 9, 1)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=340853906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 7, 0)
+operation = 2
+size = Vector3(15, 9, 1)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=734298321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 8, -1)
+operation = 2
+size = Vector3(15, 9, 1)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=749335764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 9, -2)
+operation = 2
+size = Vector3(15, 9, 1)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=1140397626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 10, -3)
+operation = 2
+size = Vector3(15, 9, 1)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=876710564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 10, -3)
+operation = 2
+size = Vector3(15, 9, 1)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=1682070776]
+transform = Transform3D(1, 8.742278e-08, 8.742278e-08, -8.742278e-08, -4.371139e-08, 1, 8.742278e-08, -1, -4.371138e-08, 0.4999981, 6.3, -5.5)
+operation = 2
+size = Vector3(16, 4, 1)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=1015139559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -2.5, -0.5)
+operation = 2
+size = Vector3(4, 4, 16)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=1419434964]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.5, -2.5, -3)
+operation = 2
+size = Vector3(3, 4, 16)
+material = ExtResource("2_2rap5")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="level geometry/CSGBox3D5" unique_id=1776416831]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1, -2.5, -6)
+operation = 2
+size = Vector3(3, 4, 7)
+material = ExtResource("2_2rap5")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="level geometry" unique_id=172333723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -23.270403)
+omni_range = 16.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="level geometry" unique_id=1424002226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -70.2704)
+omni_range = 16.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="level geometry" unique_id=1731949000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 5, -87.2704)
+omni_range = 16.0
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="level geometry" unique_id=843399714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 28.4, -87.2704)
+omni_range = 16.0
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="level geometry" unique_id=1655501134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 28.4, -35.2704)
+omni_range = 16.0
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="level geometry" unique_id=194458346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 40.4, -35.2704)
+omni_range = 16.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="level geometry" unique_id=1014617666]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 17, 22.132912, -100.06979)
+omni_range = 16.0
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry" unique_id=1052028049]
+transform = Transform3D(0.861645, 0.5055255, 0.044851944, -0.5074854, 0.8573353, 0.08622574, 0.005135998, -0.09705775, 0.99526554, -10.983119, 11.743359, -82.242195)
+size = Vector3(19, 1, 5)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry/CSGBox3D" unique_id=999585545]
+transform = Transform3D(0.86623526, -0.49962354, -0.0036116182, 0.49728596, 0.8628389, -0.090648435, 0.04840561, 0.076726675, 0.99587876, 8.997274, -0.5647793, 0.39905548)
+operation = 2
+size = Vector3(4, 2, 6)
+
+[node name="terminal" parent="level geometry" unique_id=1865873517 instance=ExtResource("3_a004i")]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, -3.7691216, 4.7683716e-07, -4.9298387)
+
+[node name="start-room" type="CSGBox3D" parent="level geometry" unique_id=37391262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3, 0)
+size = Vector3(14, 8, 13)
+
+[node name="iner space" type="CSGBox3D" parent="level geometry/start-room" unique_id=1296705994]
+operation = 2
+size = Vector3(13, 7, 12)
+material = ExtResource("2_t58kp")
+
+[node name="iner space2" type="CSGBox3D" parent="level geometry/start-room" unique_id=1622636998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -1.25, -7)
+operation = 2
+size = Vector3(2, 4.5, 3)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry/start-room" unique_id=2003858653]
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="level geometry/start-room/CSGBox3D" unique_id=1793132119]
+transform = Transform3D(1, -6.6814974e-22, 0, -6.6814974e-22, 1, 0, 0, 0, 1, 17.5, 8, -76)
+size = Vector3(5, 5, 5)
+material = SubResource("ShaderMaterial_nyacf")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="level geometry/start-room/CSGBox3D" unique_id=617673620]
+transform = Transform3D(0.8535533, -0.14644662, 0.5, 0.49999997, 0.49999997, -0.70710677, -0.14644662, 0.8535533, 0.49999997, 17.5, 8, -76)
+operation = 1
+size = Vector3(5, 5, 5)
+material = ExtResource("3_pqfbg")
+
+[node name="MeshInstance3D" parent="level geometry/start-room/CSGBox3D" unique_id=1001458831 instance=ExtResource("4_t58kp")]
+transform = Transform3D(-0.3999366, -0.00028525788, 0.0071166106, -0.00028533954, -0.39871645, -0.03201731, 0.0071166083, -0.032017305, 0.39865303, 2.5, 6, -23)
+
+[node name="MeshInstance3D2" parent="level geometry/start-room/CSGBox3D" unique_id=1853819074 instance=ExtResource("4_t58kp")]
+transform = Transform3D(-0.3999366, -0.00028525788, 0.0071166106, -0.0002853395, -0.3987165, -0.03201731, 0.0071166083, -0.032017305, 0.39865303, 2.5, 6, -70)
+
+[node name="MeshInstance3D5" parent="level geometry/start-room/CSGBox3D" unique_id=1235962143 instance=ExtResource("4_t58kp")]
+transform = Transform3D(-0.3999366, -0.00028525788, 0.0071166106, -0.0002853395, -0.3987165, -0.03201731, 0.0071166083, -0.032017305, 0.39865303, 43.5, 3, -87)
+
+[node name="MeshInstance3D6" parent="level geometry/start-room/CSGBox3D" unique_id=516433409 instance=ExtResource("4_t58kp")]
+transform = Transform3D(-0.3999366, -0.000285258, 0.0071166116, -0.00028533954, -0.39871657, -0.032017313, 0.0071166093, -0.032017313, 0.3986531, 34.5, 26.4, -87)
+
+[node name="MeshInstance3D7" parent="level geometry/start-room/CSGBox3D" unique_id=809361947 instance=ExtResource("4_t58kp")]
+transform = Transform3D(-0.3999366, -0.000285258, 0.0071166116, -0.00028533954, -0.39871657, -0.032017313, 0.0071166093, -0.032017313, 0.3986531, 35.5, 26.4, -35)
+
+[node name="MeshInstance3D8" parent="level geometry/start-room/CSGBox3D" unique_id=1652714170 instance=ExtResource("4_t58kp")]
+transform = Transform3D(-0.3999366, -0.000285258, 0.0071166116, -0.00028533954, -0.39871657, -0.032017313, 0.0071166093, -0.032017313, 0.3986531, -23.5, 38.4, -35)
+
+[node name="MeshInstance3D3" parent="level geometry/start-room/CSGBox3D" unique_id=1679429856 instance=ExtResource("4_t58kp")]
+transform = Transform3D(-0.99984145, -0.000713259, 0.017791536, 0.015051304, -0.56771517, 0.82308745, 0.009513449, 0.8232248, 0.5676359, 2.5, 30.867088, -69.80061)
+
+[node name="MeshInstance3D4" parent="level geometry/start-room/CSGBox3D" unique_id=619628431 instance=ExtResource("4_t58kp")]
+transform = Transform3D(-1.1356548e-07, -2.8977778, 0.77645755, -6.556707e-08, 0.77645713, 2.8977773, -3.000001, 9.2725855e-08, -9.272585e-08, 23.5, 18.867088, -99.80061)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="level geometry/start-room/CSGBox3D/MeshInstance3D4" unique_id=1156240903]
+transform = Transform3D(1, 0, 0, 0, 1, -9.553418e-16, 0, -9.553422e-16, 1, 0, 0.5000005, 0)
+shape = SubResource("BoxShape3D_q1fxv")
+
+[node name="Area3D" type="Area3D" parent="level geometry/start-room" unique_id=283427283 node_paths=PackedStringArray("door_body")]
+transform = Transform3D(2.5300002, 0, 0, 0, 4.5600004, 0, 0, 0, 0.099999964, 0, 1.0999999, -7)
+script = ExtResource("4_a004i")
+door_body = NodePath("../StaticBody3D")
+closed_offset = Vector3(0, -4.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="level geometry/start-room/Area3D" unique_id=1587613471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -1.2000003, -8)
+shape = SubResource("BoxShape3D_n1uqt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="level geometry/start-room" unique_id=215862589]
+transform = Transform3D(2.1293998, 0, 0, 0, 4.57064, 0, 0, 0, 0.24000001, 1, 2.8, -6.3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="level geometry/start-room/StaticBody3D" unique_id=253728716]
+mesh = SubResource("BoxMesh_n1uqt")
+surface_material_override/0 = SubResource("StandardMaterial3D_pn8uq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="level geometry/start-room/StaticBody3D" unique_id=300644149]
+shape = SubResource("BoxShape3D_p758o")
+
+[node name="Level" type="CSGBox3D" parent="level geometry" unique_id=96950099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22, -55.4)
+material_override = ExtResource("2_t58kp")
+size = Vector3(100, 52, 100)
+material = ExtResource("2_t58kp")
+
+[node name="CSGCylinder3D12" type="CSGCylinder3D" parent="level geometry/Level" unique_id=1218754766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.9, 9, 21)
+operation = 2
+radius = 14.0
+height = 24.0
+material = ExtResource("2_t58kp")
+
+[node name="iner space3" type="CSGBox3D" parent="level geometry/Level" unique_id=154838859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -20.25, 49.4)
+operation = 2
+size = Vector3(2, 4.5, 3)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry/Level" unique_id=436674032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 10)
+operation = 2
+size = Vector3(37, 41, 77)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="level geometry/Level" unique_id=1258208569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 14.5, 16.5)
+material_override = ExtResource("2_t58kp")
+operation = 2
+size = Vector3(5, 4, 6)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="level geometry/Level" unique_id=1737785037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 14.5, 16.5)
+operation = 2
+size = Vector3(8, 4, 6)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="level geometry/Level" unique_id=1996353930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 12.5, 16.5)
+operation = 2
+size = Vector3(5, 10, 6)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="level geometry/Level" unique_id=1645771245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 4, 16)
+operation = 2
+size = Vector3(11, 7, 11)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="level geometry/Level" unique_id=2134722774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.5, 4, -0.5)
+operation = 2
+size = Vector3(4, 7, 24)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="level geometry/Level" unique_id=1362962112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 4, -23)
+operation = 2
+size = Vector3(7, 7, 35)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="level geometry/Level" unique_id=632165000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 4, -17.5)
+operation = 2
+size = Vector3(5, 7, 4)
+material = ExtResource("10_p1gyl")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="level geometry/Level" unique_id=1422402603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.5, 4, -25.5)
+operation = 2
+size = Vector3(4, 7, 6)
+material = ExtResource("10_p1gyl")
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="level geometry/Level" unique_id=869272670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 3, -34)
+operation = 2
+size = Vector3(7, 9, 7)
+material = ExtResource("10_p1gyl")
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="level geometry/Level" unique_id=842725355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 2.5, -34.5)
+visible = false
+operation = 2
+size = Vector3(7, 2, 4)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="level geometry/Level" unique_id=1852916723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 2.2999992, -25.800003)
+operation = 2
+size = Vector3(7, 2.4, 2)
+material = ExtResource("8_pqfbg")
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="level geometry/Level" unique_id=389724616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 2.2999992, -34.300003)
+operation = 2
+size = Vector3(7, 2.4, 3)
+material = ExtResource("8_pqfbg")
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="level geometry/Level" unique_id=1360571764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 2.2999992, -17.800003)
+operation = 2
+size = Vector3(7, 2.4, 2)
+material = ExtResource("8_pqfbg")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="level geometry/Level" unique_id=1638918308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13, 36)
+size = Vector3(39, 1, 23)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry/Level/CSGBox3D3" unique_id=1225982029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, -3)
+operation = 2
+size = Vector3(14, 1, 9)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="level geometry/Level/CSGBox3D3" unique_id=573751703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -23)
+size = Vector3(8, 1, 23)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D2" unique_id=368863503]
+transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, -1, 0, 1, 2.9802322e-08, 1, -0.5999999, -12)
+operation = 2
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+depth = 1.51
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D2" unique_id=752186243]
+transform = Transform3D(-0.5, -0.8660255, 4.7282385e-16, 3.5916106e-08, 2.1970934e-08, 1.0000001, -0.86602557, 0.5, 2.2605615e-08, -2.4, 0.5, -9)
+operation = 2
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D2" unique_id=2023773935]
+transform = Transform3D(-0.5, -0.8660255, 4.7282385e-16, 3.5916106e-08, 2.1970934e-08, 1.0000001, -0.86602557, 0.5, 2.2605615e-08, -2.4, 0.5, -9)
+operation = 2
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D4" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D2" unique_id=466029438]
+transform = Transform3D(-0.5, -0.8660255, 4.7282385e-16, 3.5916106e-08, 2.1970934e-08, 1.0000001, -0.86602557, 0.5, 2.2605615e-08, 0.5999999, 0.5, -9)
+operation = 2
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D5" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D2" unique_id=858695760]
+transform = Transform3D(0.5, 0.86602545, -7.5495166e-15, 3.5916113e-08, 2.1970937e-08, 1.0000002, 0.8660255, -0.5, -2.260562e-08, -3, 0.5, -9.799999)
+operation = 2
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D6" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D2" unique_id=195345047]
+transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, -1, 0, 1, 2.9802322e-08, 2, -10.5, -18)
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D7" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D2" unique_id=308077555]
+transform = Transform3D(-0.5, -0.8660255, 4.7282385e-16, 3.5916106e-08, 2.1970934e-08, 1.0000001, -0.86602557, 0.5, 2.2605615e-08, -2.4, -9.5, -10)
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D8" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D2" unique_id=1261871808]
+transform = Transform3D(-0.43301266, -0.75000006, 0.50000006, 0.25000003, 0.43301278, 0.8660255, -0.86602557, 0.5, 2.2605615e-08, -1.4000001, -9.5, -9)
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = SubResource("StandardMaterial3D_4j24m")
+
+[node name="CSGPolygon3D9" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D2" unique_id=2085347390]
+transform = Transform3D(-0.5, -0.8660255, 4.7282385e-16, 3.5916106e-08, 2.1970934e-08, 1.0000001, -0.86602557, 0.5, 2.2605615e-08, 0.5999999, -9.5, -8)
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D10" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D2" unique_id=543809768]
+transform = Transform3D(0.5, 0.86602545, -7.993604e-15, 0.43301278, -0.24999999, 0.86602557, 0.75000006, -0.4330127, -0.5000001, -3, -9.1, -11.700001)
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D2" unique_id=710135270]
+transform = Transform3D(0.8535527, -0.14644673, 0.5, 0.5000008, 0.5000002, -0.70710677, -0.14644702, 0.8535532, 0.49999997, 16.251234, -1.5648975, -36.978554)
+height = 12.2595825
+sides = 6
+material = ExtResource("9_xt15k")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D2" unique_id=1991884972]
+transform = Transform3D(0.8535527, -0.14644676, 0.5, 0.37682718, -0.48919865, -0.7865661, 0.3597899, 0.8597895, -0.36237246, 16.251234, 5.4351025, -36.978554)
+height = 12.2595825
+sides = 5
+material = ExtResource("9_xt15k")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D2" unique_id=186776364]
+transform = Transform3D(0.8579628, 0.50440943, 0.09731734, 0.37682727, -0.48919868, -0.78656626, -0.34914288, 0.7115162, -0.6097894, 17.630491, -1.8412437, -27.664063)
+height = 11.129791
+sides = 3
+material = SubResource("StandardMaterial3D_fp53f")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="level geometry/Level/CSGBox3D3" unique_id=1534842002]
+transform = Transform3D(1, -8.742278e-08, 8.742278e-08, -8.742278e-08, -1, -7.642742e-15, 8.742278e-08, 0, -1, -0.5, 0, -54)
+size = Vector3(8, 1, 23)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D3" unique_id=541317945]
+transform = Transform3D(1, 0, -2.6054018e-15, 0, 2.9802322e-08, -1, 0, 1, 2.9802322e-08, 0.9999999, -0.6999998, -12)
+operation = 2
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+depth = 1.61
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D3" unique_id=1353399606]
+transform = Transform3D(-0.5, -0.8660255, 4.7282385e-16, 3.5916106e-08, 2.1970934e-08, 1.0000001, -0.86602557, 0.5, 2.2605615e-08, -2.4, 0.5, -9)
+operation = 2
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D3" unique_id=1282621061]
+transform = Transform3D(-0.5, -0.8660255, 4.7282385e-16, 3.5916106e-08, 2.1970934e-08, 1.0000001, -0.86602557, 0.5, 2.2605615e-08, -2.4, 0.5, -9)
+operation = 2
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D4" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D3" unique_id=90781032]
+transform = Transform3D(-0.5, -0.8660255, 4.7282385e-16, 3.5916106e-08, 2.1970934e-08, 1.0000001, -0.86602557, 0.5, 2.2605615e-08, 0.5999999, 0.5, -9)
+operation = 2
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D5" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D3" unique_id=120177542]
+transform = Transform3D(0.5, 0.86602545, -7.5495166e-15, 3.5916113e-08, 2.1970937e-08, 1.0000002, 0.8660255, -0.5, -2.260562e-08, -3, 0.5, -9.799999)
+operation = 2
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D6" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D3" unique_id=704363654]
+transform = Transform3D(-1, -1.7484555e-07, -8.742278e-08, -8.742278e-08, -2.980233e-08, 1, -1.7484555e-07, 1, 2.9802315e-08, -9.679999, 10.260001, -13)
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D7" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D3" unique_id=1887052072]
+transform = Transform3D(0.5000001, 0.8660253, 8.7422784e-08, 7.795297e-09, 5.37394e-08, -1.0000001, -0.8660254, 0.5000001, 2.2605622e-08, 0.7200013, 9.26, -8)
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D8" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D3" unique_id=986688271]
+transform = Transform3D(0.43301272, 0.7500001, -0.49999997, -0.25, -0.4330127, -0.86602557, -0.86602545, 0.50000006, -3.1303138e-08, -0.27999914, 9.26, -7)
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D9" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D3" unique_id=1329048732]
+transform = Transform3D(0.5000001, 0.8660253, 8.7422784e-08, 7.7953e-09, 5.37394e-08, -1.0000001, -0.8660254, 0.5000001, 2.2605622e-08, -2.2799995, 9.26, -6)
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGPolygon3D10" type="CSGPolygon3D" parent="level geometry/Level/CSGBox3D3/CSGBox3D3" unique_id=1806743559]
+transform = Transform3D(-0.5000003, -0.8660253, 2.1125996e-07, -0.43301296, 0.24999999, -0.8660256, 0.74999994, -0.43301293, -0.5000001, 1.3200009, 8.86, -9.700005)
+polygon = PackedVector2Array(2, 1, 3, 2, 3, -2, 0, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="level geometry/Level" unique_id=1725828577]
+transform = Transform3D(1, -6.6814974e-22, 0, -6.6814974e-22, 1, 0, 0, 0, 1, 18.600004, -2, -28.400002)
+operation = 2
+size = Vector3(5, 5, 5)
+material = ExtResource("8_pqfbg")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="level geometry/Level" unique_id=670972087]
+transform = Transform3D(0.8535533, -0.14644662, 0.5, 0.49999997, 0.49999997, -0.70710677, -0.14644662, 0.8535533, 0.49999997, 18.600004, -2, -28.400002)
+operation = 2
+size = Vector3(5, 5, 5)
+material = ExtResource("8_pqfbg")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="level geometry/Level" unique_id=859086651]
+transform = Transform3D(0.4980974, 0.86273, -0.087155744, -0.86602557, 0.5, 7.196708e-09, 0.043577872, 0.075479105, 0.9961948, 21.606552, -0.109375, -1.0124817)
+operation = 2
+radius = 3.0
+height = 15.1875
+material = ExtResource("8_pqfbg")
+
+[node name="CSGSphere3D3" type="CSGSphere3D" parent="level geometry/Level" unique_id=433172147]
+transform = Transform3D(0.96592593, 0.25881907, 0, -0.06698731, 0.25000006, 0.96592593, 0.25, -0.93301266, 0.25881907, -8, -22.6, -3.5999985)
+operation = 2
+radius = 3.0
+radial_segments = 5
+material = ExtResource("8_pqfbg")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="level geometry/Level" unique_id=161142284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -27, -5)
+size = Vector3(15, 5, 9)
+material = ExtResource("2_t58kp")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="level geometry/Level/CSGBox3D5" unique_id=435648492]
+transform = Transform3D(0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 0, 1, 2, 1.5, 1.4000015)
+operation = 2
+radius = 3.0
+radial_segments = 5
+material = ExtResource("8_pqfbg")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="level geometry/Level" unique_id=213586816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, -19, -10.5)
+size = Vector3(5.8, 7, 10)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="level geometry/Level" unique_id=921275138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -19.5, -11)
+operation = 2
+size = Vector3(5, 6, 9)
+material = ExtResource("2_t58kp")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="level geometry/Level" unique_id=729496477]
+transform = Transform3D(-5.6737366e-07, 0, 6.7200027, 0, 3.7, 0, -12.979998, 0, -2.9374064e-07, 16, -13.799999, -12)
+mesh = SubResource("PrismMesh_p758o")
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="level geometry/Level" unique_id=132449536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, -11, -22.900002)
+material_override = ExtResource("2_t58kp")
+size = Vector3(11, 28, 1)
+material = ExtResource("2_t58kp")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="level geometry/Level" unique_id=450677250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -19.5, 5)
+height = 11.0
+sides = 7
+material = ExtResource("9_xt15k")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="level geometry/Level" unique_id=1863876956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -19.5, 5)
+height = 11.0
+sides = 7
+material = ExtResource("9_xt15k")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="level geometry/Level" unique_id=1783949013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -19.5, 18)
+height = 11.0
+sides = 7
+material = ExtResource("9_xt15k")
+
+[node name="CSGCylinder3D9" type="CSGCylinder3D" parent="level geometry/Level" unique_id=1559430012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -19.5, -17)
+height = 11.0
+sides = 7
+material = ExtResource("9_xt15k")
+
+[node name="CSGCylinder3D10" type="CSGCylinder3D" parent="level geometry/Level" unique_id=204772274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -19.5, -17)
+height = 11.0
+sides = 7
+material = ExtResource("9_xt15k")
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="level geometry/Level" unique_id=2126328093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -19.5, 37)
+height = 11.0
+sides = 7
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="level geometry/Level" unique_id=106932304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, -19.5, 37)
+height = 11.0
+sides = 7
+material = ExtResource("9_xt15k")
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="level geometry/Level" unique_id=1216694596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, -6.6875, 16.2)
+radius = 2.0
+height = 36.625
+sides = 12
+material = ExtResource("9_xt15k")
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="level geometry/Level" unique_id=173809355]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 14.5, 0.3125, 16.2)
+radius = 2.0
+height = 36.625
+material = ExtResource("9_xt15k")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry/Level/CSGCylinder3D8" unique_id=1788178621]
+transform = Transform3D(0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 0, 0, 1, 1.5468102, 17.81026, 0.20000076)
+operation = 2
+size = Vector3(7, 3, 5)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="level geometry/Level/CSGCylinder3D8" unique_id=1101399587]
+transform = Transform3D(0.6123726, 0.7745191, 0.15849364, -0.6123726, 0.59150636, -0.5245193, -0.5000001, 0.22414392, 0.8365164, -2.153494, 11.186801, -0.049999237)
+operation = 2
+size = Vector3(3, 2, 4)
+material = ExtResource("8_pqfbg")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="level geometry/Level/CSGCylinder3D8" unique_id=1633745088]
+transform = Transform3D(0.7745193, 0.477262, 0.41514024, 0.40849385, 0.12370834, -0.9043393, -0.4829629, 0.87001014, -0.099144004, -2.0722694, 1.7283134, -0.24352264)
+operation = 2
+size = Vector3(4, 3, 4)
+material = ExtResource("8_pqfbg")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="level geometry/Level/CSGCylinder3D8" unique_id=1249988604]
+transform = Transform3D(0.7745193, 0.477262, 0.41514024, 0.40849385, 0.12370834, -0.9043393, -0.4829629, 0.87001014, -0.099144004, -2.0722694, 1.7283134, -0.24352264)
+operation = 2
+size = Vector3(4, 3, 4)
+
+[node name="CSGCylinder3D11" type="CSGCylinder3D" parent="level geometry/Level" unique_id=1308376096]
+transform = Transform3D(0.8660253, 0.4999999, 0, -0.4330126, 0.74999994, 0.5, 0.24999996, -0.43301266, 0.8660254, 10.5, -20.6875, -0.79999924)
+radius = 2.0
+height = 36.625
+material = ExtResource("9_xt15k")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry/Level/CSGCylinder3D11" unique_id=1754898586]
+transform = Transform3D(0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 0, 0, 1, 1.1932468, 17.456703, 0.20000076)
+operation = 2
+size = Vector3(7, 2, 5)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="level geometry/Level/CSGCylinder3D11" unique_id=375209026]
+transform = Transform3D(0.6123726, 0.7745191, 0.15849364, -0.6123726, 0.59150636, -0.5245193, -0.5000001, 0.22414392, 0.8365164, -2.153494, 11.186801, -0.049999237)
+operation = 2
+size = Vector3(3, 2, 4)
+material = ExtResource("8_pqfbg")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="level geometry/Level/CSGCylinder3D11" unique_id=163027484]
+transform = Transform3D(0.7745193, 0.477262, 0.41514024, 0.40849385, 0.12370834, -0.9043393, -0.4829629, 0.87001014, -0.099144004, -2.0722694, 1.7283134, -0.24352264)
+operation = 2
+size = Vector3(4, 3, 4)
+material = ExtResource("8_pqfbg")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="level geometry/Level/CSGCylinder3D11" unique_id=1580759362]
+transform = Transform3D(0.7745193, 0.477262, 0.41514024, 0.40849385, 0.12370834, -0.9043393, -0.4829629, 0.87001014, -0.099144004, -2.0722694, 1.7283134, -0.24352264)
+operation = 2
+size = Vector3(4, 3, 4)
+material = ExtResource("8_pqfbg")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="level geometry/Level" unique_id=1064772823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.900002, -0.39999962, -20)
+operation = 2
+size = Vector3(14, 5.2000003, 19)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="level geometry/Level" unique_id=647551200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.4, -0.39999962, -5)
+operation = 2
+size = Vector3(7, 5.2000003, 27)
+material = ExtResource("2_t58kp")
+
+[node name="SpiralStairs" type="StaticBody3D" parent="level geometry/Level" unique_id=1218502312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.9, -3, 21)
+physics_material_override = SubResource("PhysicsMaterial_nuvl1")
+script = ExtResource("5_uvfbj")
+stair_width = 9.0
+step_thickness = 0.5
+step_material = ExtResource("8_pqfbg")
+
+[node name="@MeshInstance3D@44746" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1280802776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.17045455, 0)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44747" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1810065853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.17045455, 0)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44748" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1294796279]
+transform = Transform3D(0.959493, 0, -0.28173256, 0, 1, 0, 0.28173256, 0, 0.959493, 9.115183, 0.5113636, 2.6764593)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44749" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=551449787]
+transform = Transform3D(0.959493, 0, -0.28173256, 0, 1, 0, 0.28173256, 0, 0.959493, 9.115183, 0.5113636, 2.6764593)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44750" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1097353423]
+transform = Transform3D(0.8412535, 0, -0.5406408, 0, 1, 0, 0.5406408, 0, 0.8412535, 7.9919086, 0.85227275, 5.136088)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44751" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=527533917]
+transform = Transform3D(0.8412535, 0, -0.5406408, 0, 1, 0, 0.5406408, 0, 0.8412535, 7.9919086, 0.85227275, 5.136088)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44752" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1625938148]
+transform = Transform3D(0.65486073, 0, -0.7557496, 0, 1, 0, 0.7557496, 0, 0.65486073, 6.221177, 1.1931819, 7.1796207)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44753" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=433383908]
+transform = Transform3D(0.65486073, 0, -0.7557496, 0, 1, 0, 0.7557496, 0, 0.65486073, 6.221177, 1.1931819, 7.1796207)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44754" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1951712257]
+transform = Transform3D(0.41541505, 0, -0.90963197, 0, 1, 0, 0.90963197, 0, 0.41541505, 3.9464426, 1.5340909, 8.641504)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44755" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1966811]
+transform = Transform3D(0.41541505, 0, -0.90963197, 0, 1, 0, 0.90963197, 0, 0.41541505, 3.9464426, 1.5340909, 8.641504)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44756" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1173925141]
+transform = Transform3D(0.14231487, 0, -0.98982143, 0, 1, 0, 0.98982143, 0, 0.14231487, 1.3519909, 1.875, 9.403304)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44757" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1980121653]
+transform = Transform3D(0.14231487, 0, -0.98982143, 0, 1, 0, 0.98982143, 0, 0.14231487, 1.3519909, 1.875, 9.403304)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44758" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=182904656]
+transform = Transform3D(-0.14231484, 0, -0.98982143, 0, 1, 0, 0.98982143, 0, -0.14231484, -1.3519909, 2.215909, 9.403304)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44759" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1374767721]
+transform = Transform3D(-0.14231484, 0, -0.98982143, 0, 1, 0, 0.98982143, 0, -0.14231484, -1.3519909, 2.215909, 9.403304)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44760" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=712291305]
+transform = Transform3D(-0.41541502, 0, -0.90963197, 0, 1, 0, 0.90963197, 0, -0.41541502, -3.9464426, 2.5568182, 8.641504)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44761" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=314368241]
+transform = Transform3D(-0.41541502, 0, -0.90963197, 0, 1, 0, 0.90963197, 0, -0.41541502, -3.9464426, 2.5568182, 8.641504)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44762" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1407038246]
+transform = Transform3D(-0.6548607, 0, -0.75574964, 0, 1, 0, 0.75574964, 0, -0.6548607, -6.221177, 2.8977273, 7.1796207)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44763" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1706372673]
+transform = Transform3D(-0.6548607, 0, -0.75574964, 0, 1, 0, 0.75574964, 0, -0.6548607, -6.221177, 2.8977273, 7.1796207)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44764" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=893892296]
+transform = Transform3D(-0.8412536, 0, -0.5406408, 0, 1, 0, 0.5406408, 0, -0.8412536, -7.9919086, 3.2386363, 5.136088)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44765" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=884719587]
+transform = Transform3D(-0.8412536, 0, -0.5406408, 0, 1, 0, 0.5406408, 0, -0.8412536, -7.9919086, 3.2386363, 5.136088)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44766" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=618681074]
+transform = Transform3D(-0.959493, 0, -0.28173262, 0, 1, 0, 0.28173262, 0, -0.959493, -9.115183, 3.5795455, 2.6764593)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44767" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=598868695]
+transform = Transform3D(-0.959493, 0, -0.28173262, 0, 1, 0, 0.28173262, 0, -0.959493, -9.115183, 3.5795455, 2.6764593)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44768" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1282169182]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.5, 3.9204545, 1.1634145e-15)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44769" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1809930616]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.5, 3.9204545, 1.1634145e-15)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44770" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=580491402]
+transform = Transform3D(-0.959493, 0, 0.28173256, 0, 1, 0, -0.28173256, 0, -0.959493, -9.115183, 4.2613635, -2.6764593)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44771" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=134545623]
+transform = Transform3D(-0.959493, 0, 0.28173256, 0, 1, 0, -0.28173256, 0, -0.959493, -9.115183, 4.2613635, -2.6764593)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44772" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=478600169]
+transform = Transform3D(-0.8412536, 0, 0.5406407, 0, 1, 0, -0.5406407, 0, -0.8412536, -7.9919086, 4.6022725, -5.136088)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44773" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1029286765]
+transform = Transform3D(-0.8412536, 0, 0.5406407, 0, 1, 0, -0.5406407, 0, -0.8412536, -7.9919086, 4.6022725, -5.136088)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44774" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=2051063285]
+transform = Transform3D(-0.65486073, 0, 0.7557496, 0, 1, 0, -0.7557496, 0, -0.65486073, -6.221177, 4.943182, -7.1796207)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44775" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1661962148]
+transform = Transform3D(-0.65486073, 0, 0.7557496, 0, 1, 0, -0.7557496, 0, -0.65486073, -6.221177, 4.943182, -7.1796207)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44776" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=653430882]
+transform = Transform3D(-0.41541508, 0, 0.90963197, 0, 1, 0, -0.90963197, 0, -0.41541508, -3.9464426, 5.284091, -8.641504)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44777" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1389736017]
+transform = Transform3D(-0.41541508, 0, 0.90963197, 0, 1, 0, -0.90963197, 0, -0.41541508, -3.9464426, 5.284091, -8.641504)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44778" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=225066890]
+transform = Transform3D(-0.14231502, 0, 0.98982143, 0, 1, 0, -0.98982143, 0, -0.14231502, -1.3519909, 5.625, -9.403304)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44779" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1558018770]
+transform = Transform3D(-0.14231502, 0, 0.98982143, 0, 1, 0, -0.98982143, 0, -0.14231502, -1.3519909, 5.625, -9.403304)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44780" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=78745861]
+transform = Transform3D(0.14231503, 0, 0.98982143, 0, 1, 0, -0.98982143, 0, 0.14231503, 1.3519909, 5.965909, -9.403304)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44781" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1423963475]
+transform = Transform3D(0.14231503, 0, 0.98982143, 0, 1, 0, -0.98982143, 0, 0.14231503, 1.3519909, 5.965909, -9.403304)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44782" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=541735230]
+transform = Transform3D(0.4154151, 0, 0.90963197, 0, 1, 0, -0.90963197, 0, 0.4154151, 3.9464426, 6.306818, -8.641504)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44783" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1132004234]
+transform = Transform3D(0.4154151, 0, 0.90963197, 0, 1, 0, -0.90963197, 0, 0.4154151, 3.9464426, 6.306818, -8.641504)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44784" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=169287792]
+transform = Transform3D(0.65486073, 0, 0.7557496, 0, 1, 0, -0.7557496, 0, 0.65486073, 6.221177, 6.6477275, -7.1796207)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44785" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=576117377]
+transform = Transform3D(0.65486073, 0, 0.7557496, 0, 1, 0, -0.7557496, 0, 0.65486073, 6.221177, 6.6477275, -7.1796207)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44786" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1852876646]
+transform = Transform3D(0.84125346, 0, 0.5406409, 0, 1, 0, -0.5406409, 0, 0.84125346, 7.9919086, 6.9886365, -5.136088)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44787" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=913513159]
+transform = Transform3D(0.84125346, 0, 0.5406409, 0, 1, 0, -0.5406409, 0, 0.84125346, 7.9919086, 6.9886365, -5.136088)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44788" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1179945140]
+transform = Transform3D(0.9594929, 0, 0.28173274, 0, 1, 0, -0.28173274, 0, 0.9594929, 9.115183, 7.3295455, -2.6764593)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44789" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1338258750]
+transform = Transform3D(0.9594929, 0, 0.28173274, 0, 1, 0, -0.28173274, 0, 0.9594929, 9.115183, 7.3295455, -2.6764593)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44790" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1554860751]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 9.5, 7.6704545, -2.326829e-15)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44791" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1037573703]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 9.5, 7.6704545, -2.326829e-15)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44792" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=817349886]
+transform = Transform3D(0.959493, 0, -0.28173262, 0, 1, 0, 0.28173262, 0, 0.959493, 9.115183, 8.011364, 2.6764593)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44793" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=6550353]
+transform = Transform3D(0.959493, 0, -0.28173262, 0, 1, 0, 0.28173262, 0, 0.959493, 9.115183, 8.011364, 2.6764593)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44794" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=930254350]
+transform = Transform3D(0.8412535, 0, -0.5406408, 0, 1, 0, 0.5406408, 0, 0.8412535, 7.9919086, 8.352273, 5.136088)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44795" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1965077922]
+transform = Transform3D(0.8412535, 0, -0.5406408, 0, 1, 0, 0.5406408, 0, 0.8412535, 7.9919086, 8.352273, 5.136088)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44796" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=924684082]
+transform = Transform3D(0.65486085, 0, -0.75574946, 0, 1, 0, 0.75574946, 0, 0.65486085, 6.221177, 8.693182, 7.1796207)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44797" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=466742679]
+transform = Transform3D(0.65486085, 0, -0.75574946, 0, 1, 0, 0.75574946, 0, 0.65486085, 6.221177, 8.693182, 7.1796207)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44798" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=858768847]
+transform = Transform3D(0.41541523, 0, -0.9096319, 0, 1, 0, 0.9096319, 0, 0.41541523, 3.9464426, 9.034091, 8.641504)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44799" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=623651441]
+transform = Transform3D(0.41541523, 0, -0.9096319, 0, 1, 0, 0.9096319, 0, 0.41541523, 3.9464426, 9.034091, 8.641504)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44800" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=37979892]
+transform = Transform3D(0.14231469, 0, -0.98982143, 0, 1, 0, 0.98982143, 0, 0.14231469, 1.3519909, 9.375, 9.403304)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44801" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1559726977]
+transform = Transform3D(0.14231469, 0, -0.98982143, 0, 1, 0, 0.98982143, 0, 0.14231469, 1.3519909, 9.375, 9.403304)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44802" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1565753741]
+transform = Transform3D(-0.14231488, 0, -0.98982143, 0, 1, 0, 0.98982143, 0, -0.14231488, -1.3519909, 9.715909, 9.403304)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44803" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1057689626]
+transform = Transform3D(-0.14231488, 0, -0.98982143, 0, 1, 0, 0.98982143, 0, -0.14231488, -1.3519909, 9.715909, 9.403304)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44804" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=152025208]
+transform = Transform3D(-0.4154154, 0, -0.9096318, 0, 1, 0, 0.9096318, 0, -0.4154154, -3.9464426, 10.056818, 8.641504)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44805" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=773973134]
+transform = Transform3D(-0.4154154, 0, -0.9096318, 0, 1, 0, 0.9096318, 0, -0.4154154, -3.9464426, 10.056818, 8.641504)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44806" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=2031602512]
+transform = Transform3D(-0.6548606, 0, -0.7557497, 0, 1, 0, 0.7557497, 0, -0.6548606, -6.221177, 10.397727, 7.1796207)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44807" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=277071784]
+transform = Transform3D(-0.6548606, 0, -0.7557497, 0, 1, 0, 0.7557497, 0, -0.6548606, -6.221177, 10.397727, 7.1796207)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44808" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=178470941]
+transform = Transform3D(-0.84125364, 0, -0.54064065, 0, 1, 0, 0.54064065, 0, -0.84125364, -7.9919086, 10.738636, 5.136088)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44809" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=2131081758]
+transform = Transform3D(-0.84125364, 0, -0.54064065, 0, 1, 0, 0.54064065, 0, -0.84125364, -7.9919086, 10.738636, 5.136088)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44810" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1139549732]
+transform = Transform3D(-0.95949286, 0, -0.2817329, 0, 1, 0, 0.2817329, 0, -0.95949286, -9.115183, 11.079545, 2.6764593)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44811" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1447179425]
+transform = Transform3D(-0.95949286, 0, -0.2817329, 0, 1, 0, 0.2817329, 0, -0.95949286, -9.115183, 11.079545, 2.6764593)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44812" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=2013080570]
+transform = Transform3D(-1, 0, 2.3849761e-08, 0, 1, 0, -2.3849761e-08, 0, -1, -9.5, 11.420455, 3.4902433e-15)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44813" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1873962060]
+transform = Transform3D(-1, 0, 2.3849761e-08, 0, 1, 0, -2.3849761e-08, 0, -1, -9.5, 11.420455, 3.4902433e-15)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44814" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1777403604]
+transform = Transform3D(-0.95949286, 0, 0.28173295, 0, 1, 0, -0.28173295, 0, -0.95949286, -9.115183, 11.761364, -2.6764593)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44815" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=404612067]
+transform = Transform3D(-0.95949286, 0, 0.28173295, 0, 1, 0, -0.28173295, 0, -0.95949286, -9.115183, 11.761364, -2.6764593)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44816" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1587553257]
+transform = Transform3D(-0.84125364, 0, 0.54064065, 0, 1, 0, -0.54064065, 0, -0.84125364, -7.9919086, 12.102273, -5.136088)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44817" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=969598755]
+transform = Transform3D(-0.84125364, 0, 0.54064065, 0, 1, 0, -0.54064065, 0, -0.84125364, -7.9919086, 12.102273, -5.136088)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44818" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1370120745]
+transform = Transform3D(-0.65486056, 0, 0.7557497, 0, 1, 0, -0.7557497, 0, -0.65486056, -6.221177, 12.443182, -7.1796207)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44819" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=2097549458]
+transform = Transform3D(-0.65486056, 0, 0.7557497, 0, 1, 0, -0.7557497, 0, -0.65486056, -6.221177, 12.443182, -7.1796207)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44820" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=493017276]
+transform = Transform3D(-0.41541535, 0, 0.90963185, 0, 1, 0, -0.90963185, 0, -0.41541535, -3.9464426, 12.784091, -8.641504)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44821" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1339116483]
+transform = Transform3D(-0.41541535, 0, 0.90963185, 0, 1, 0, -0.90963185, 0, -0.41541535, -3.9464426, 12.784091, -8.641504)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44822" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=305528635]
+transform = Transform3D(-0.14231484, 0, 0.98982143, 0, 1, 0, -0.98982143, 0, -0.14231484, -1.3519909, 13.125, -9.403304)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44823" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1060370441]
+transform = Transform3D(-0.14231484, 0, 0.98982143, 0, 1, 0, -0.98982143, 0, -0.14231484, -1.3519909, 13.125, -9.403304)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44824" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1626055583]
+transform = Transform3D(0.14231521, 0, 0.9898214, 0, 1, 0, -0.9898214, 0, 0.14231521, 1.3519909, 13.465909, -9.403304)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44825" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1349470368]
+transform = Transform3D(0.14231521, 0, 0.9898214, 0, 1, 0, -0.9898214, 0, 0.14231521, 1.3519909, 13.465909, -9.403304)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44826" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=384108351]
+transform = Transform3D(0.41541484, 0, 0.9096321, 0, 1, 0, -0.9096321, 0, 0.41541484, 3.9464426, 13.806818, -8.641504)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44827" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1995313832]
+transform = Transform3D(0.41541484, 0, 0.9096321, 0, 1, 0, -0.9096321, 0, 0.41541484, 3.9464426, 13.806818, -8.641504)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44828" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=1897583607]
+transform = Transform3D(0.65486085, 0, 0.75574946, 0, 1, 0, -0.75574946, 0, 0.65486085, 6.221177, 14.147727, -7.1796207)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44829" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=2050518493]
+transform = Transform3D(0.65486085, 0, 0.75574946, 0, 1, 0, -0.75574946, 0, 0.65486085, 6.221177, 14.147727, -7.1796207)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44830" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=631103197]
+transform = Transform3D(0.84125334, 0, 0.5406411, 0, 1, 0, -0.5406411, 0, 0.84125334, 7.9919086, 14.488636, -5.136088)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44831" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1839440020]
+transform = Transform3D(0.84125334, 0, 0.5406411, 0, 1, 0, -0.5406411, 0, 0.84125334, 7.9919086, 14.488636, -5.136088)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="@MeshInstance3D@44832" type="MeshInstance3D" parent="level geometry/Level/SpiralStairs" unique_id=2135199175]
+transform = Transform3D(0.959493, 0, 0.2817326, 0, 1, 0, -0.2817326, 0, 0.959493, 9.115183, 14.829545, -2.6764593)
+mesh = SubResource("BoxMesh_8n2jj")
+
+[node name="@CollisionShape3D@44833" type="CollisionShape3D" parent="level geometry/Level/SpiralStairs" unique_id=1677227495]
+transform = Transform3D(0.959493, 0, 0.2817326, 0, 1, 0, -0.2817326, 0, 0.959493, 9.115183, 14.829545, -2.6764593)
+shape = SubResource("BoxShape3D_k4os1")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="level geometry/Level" unique_id=652338724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.9, 9, 21)
+visible = false
+operation = 2
+size = Vector3(24, 24, 27)
+
+[node name="ennemy_turret" parent="level geometry/Level" unique_id=1695463619 instance=ExtResource("6_8n2jj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 2, -17.599998)
+
+[node name="ennemy_turret2" parent="level geometry/Level" unique_id=554611307 instance=ExtResource("6_8n2jj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 2, -25.599998)
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="level geometry/Level" unique_id=156141913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.90809, -18.52382, -39.235107)
+operation = 2
+size = Vector3(12, 7, 12)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="level geometry/Level" unique_id=311782716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.40809, -19.02382, -39.235107)
+material_override = ExtResource("2_t58kp")
+operation = 2
+size = Vector3(13, 6, 4)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D38" type="CSGBox3D" parent="level geometry/Level" unique_id=1382779188]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 40.40809, -19.02382, -35.235107)
+operation = 2
+size = Vector3(13, 6, 4)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D39" type="CSGBox3D" parent="level geometry/Level" unique_id=80570426]
+transform = Transform3D(-0.7071068, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.7071068, 32.690575, -19.02382, -20.517593)
+operation = 2
+size = Vector3(32, 6, 4)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D40" type="CSGBox3D" parent="level geometry/Level" unique_id=1651031123]
+transform = Transform3D(-1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, -1, 20.290575, -19.373821, -9.817596)
+operation = 2
+size = Vector3(5.2000003, 5.3, 4)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D36" type="CSGBox3D" parent="level geometry/Level" unique_id=159506290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.90809, -18.52382, -39.235107)
+size = Vector3(6, 7, 2)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D33" type="CSGBox3D" parent="level geometry/Level" unique_id=790862210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4080906, -5.023821, -42.235107)
+operation = 2
+size = Vector3(5, 4, 8)
+material = SubResource("ShaderMaterial_m5he3")
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="level geometry/Level" unique_id=242011760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.40809, -0.023820877, -34.235107)
+operation = 2
+size = Vector3(5, 4, 8)
+material = SubResource("ShaderMaterial_5s4sp")
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="level geometry/Level" unique_id=1776791836]
+transform = Transform3D(0.7071067, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.7071067, 13.160604, -0.023820877, -40.482597)
+operation = 2
+size = Vector3(5, 4, 11.3)
+material = SubResource("ShaderMaterial_ljmpe")
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="level geometry/Level" unique_id=623732229]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -2.9802322e-08, 17.160603, -0.023820877, -41.982597)
+operation = 2
+size = Vector3(8, 4, 11.3)
+material = SubResource("ShaderMaterial_ljmpe")
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="level geometry/Level" unique_id=170099274]
+transform = Transform3D(0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0, 1, 11.596319, -12.889648, -43.735107)
+operation = 2
+size = Vector3(22, 4, 3)
+material = SubResource("ShaderMaterial_pn8uq")
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="level geometry/Level" unique_id=715845620]
+transform = Transform3D(-0.70710677, -0.70710677, -8.742277e-08, -0.70710677, 0.70710677, 0, 6.181724e-08, 6.181724e-08, -1, 7.3536787, -2.132288, -41.235107)
+operation = 2
+size = Vector3(10, 4, 4)
+material = SubResource("ShaderMaterial_brj8e")
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="level geometry/Level" unique_id=1633773312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.908091, -20.02382, -34.735107)
+operation = 2
+size = Vector3(8, 4, 3)
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="level geometry/Level" unique_id=1975572435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.908091, -20.02382, -34.735107)
+operation = 2
+size = Vector3(8, 4, 3)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="level geometry/Level" unique_id=852053991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.408091, -20.02382, -32.235107)
+operation = 2
+size = Vector3(3, 4, 8)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D41" type="CSGBox3D" parent="level geometry/Level" unique_id=1286011437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.251518, 2, -43.337196)
+operation = 2
+size = Vector3(3, 3, 6)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D42" type="CSGBox3D" parent="level geometry/Level" unique_id=937120177]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 31.251518, -14, -47.337196)
+material_override = ExtResource("2_t58kp")
+operation = 2
+size = Vector3(3, 3, 35)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D43" type="CSGBox3D" parent="level geometry/Level" unique_id=1125421643]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 31.751518, -35.499, -48.337196)
+size = Vector3(10, 11, 8)
+
+[node name="CSGBox3D44" type="CSGBox3D" parent="level geometry/Level" unique_id=1592472701]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 31.751518, -35.499, -48.337196)
+operation = 2
+size = Vector3(8, 9, 6)
+material = SubResource("ShaderMaterial_jn3aa")
+
+[node name="levelExir" parent="level geometry/Level/CSGBox3D44" unique_id=746149896 instance=ExtResource("7_a7uu2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1)
+next_level_path = "uid://bwb8j2ho7hwji"
+loading_title = "AREANA // OVERDRIVE"
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="level geometry/Level" unique_id=391724300]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 31.251518, -31.999, -47.337196)
+operation = 2
+size = Vector3(3, 3, 3)
+
+[node name="CSGBox3D46" type="CSGBox3D" parent="level geometry/Level" unique_id=595152479]
+transform = Transform3D(0.6786031, 0.69065017, 0.25, -0.69946915, 0.71151626, -0.06698732, -0.22414386, -0.12940955, 0.9659258, 17.795937, -6.887472, 16.902729)
+operation = 2
+size = Vector3(2, 2, 5)
+material = ExtResource("8_pqfbg")
+
+[node name="CSGBox3D47" type="CSGBox3D" parent="level geometry/Level" unique_id=274499295]
+transform = Transform3D(0.3212761, 0.041151278, 0.9460912, -0.6380581, 0.7476422, 0.18415393, -0.69975954, -0.66282547, 0.26645654, 17.88078, 1.6038494, 29.082819)
+operation = 2
+size = Vector3(13, 3, 5)
+material = SubResource("StandardMaterial3D_m5he3")
+
+[node name="CSGBox3D48" type="CSGBox3D" parent="level geometry/Level" unique_id=1242489196]
+transform = Transform3D(0.32127607, 0.041151274, 0.9460911, 0.28698057, 0.9478446, -0.1386812, -0.90245426, 0.31606448, 0.2927102, 17.88078, 9.603849, 29.082819)
+operation = 2
+size = Vector3(13, 3, 5)
+material = ExtResource("8_pqfbg")
+
+[node name="CSGBox3D49" type="CSGBox3D" parent="level geometry/Level" unique_id=621537142]
+transform = Transform3D(-0.08766313, 0.8488351, 0.5213382, 0.8653079, -0.194393, 0.46201015, 0.493515, 0.4916194, -0.717463, -17.620815, -2.5242176, -1.2759094)
+operation = 2
+size = Vector3(10.5, 3, 5)
+material = ExtResource("8_pqfbg")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="level geometry" unique_id=1551339769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 34, -40)
+size = Vector3(41, 1, 5)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry/CSGBox3D2" unique_id=1698578164]
+transform = Transform3D(-0.35355332, 0.6123724, 0.7071068, -0.8660254, -0.49999994, 0, 0.3535534, -0.6123725, 0.7071068, -13.792894, -3.4641018, 28.939156)
+size = Vector3(20, 1, 28)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="level geometry/CSGBox3D2" unique_id=249823351]
+transform = Transform3D(7.4505806e-08, -8.940697e-08, 1, -0.8660254, -0.49999994, 0, 0.49999994, -0.86602545, 0, 4.2071056, -3.4641018, 32.939156)
+size = Vector3(20, 1, 28)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="level geometry/CSGBox3D2" unique_id=239068590]
+transform = Transform3D(0.117362544, -0.7209159, 0.68301266, -0.9879073, -0.15491955, 0.0062360317, 0.10131632, -0.6754851, -0.7303799, 16.68198, -9.526279, 26.414028)
+size = Vector3(34, 1, 28)
+material = ExtResource("2_t58kp")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="level geometry/CSGBox3D2" unique_id=1594895862]
+transform = Transform3D(0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 0, 1, -8.2, -35.5, -20)
+radius = 3.0
+radial_segments = 5
+material = ExtResource("3_pqfbg")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="level geometry" unique_id=1446626853]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 34, -40)
+size = Vector3(41, 1, 5)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry/CSGBox3D3" unique_id=125975488]
+transform = Transform3D(-0.35355332, 0.6123724, 0.7071068, -0.8660254, -0.49999994, 0, 0.3535534, -0.6123725, 0.7071068, -19.48101, 0.6028824, 34.62728)
+size = Vector3(21, 19, 28)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="level geometry/CSGBox3D3" unique_id=419929220]
+transform = Transform3D(5.6399948e-08, -1.0330006e-07, 1, -0.7071068, -0.7071068, -2.2626683e-08, 0.7071068, -0.70710695, 2.978858e-09, 4.207107, 0.32521057, 43.65667)
+size = Vector3(36, 20, 28)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="level geometry/CSGBox3D3" unique_id=107810010]
+transform = Transform3D(0.117362544, -0.7209159, 0.68301266, -0.9879073, -0.15491955, 0.0062360317, 0.10131632, -0.6754851, -0.7303799, 20.630278, -14.756586, 30.061607)
+size = Vector3(46, 10, 28)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="level geometry" unique_id=2036370600]
+transform = Transform3D(0.861645, 0.5055255, 0.044851944, -0.5074854, 0.8573353, 0.08622574, 0.005135998, -0.09705775, 0.99526554, -13.596706, 17.270382, -82.50795)
+operation = 2
+size = Vector3(18, 6, 5)
+material = ExtResource("2_t58kp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="level geometry/CSGBox3D4" unique_id=740334793]
+transform = Transform3D(0.86623526, -0.49962354, -0.0036116182, 0.49728596, 0.8628389, -0.090648435, 0.04840561, 0.076726675, 0.99587876, 8.997274, -0.5647793, 0.39905548)
+operation = 2
+size = Vector3(4, 2, 6)
+
+[node name="HolyNPC" parent="level geometry" unique_id=661563131 instance=ExtResource("7_k4os1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 33.5, -42.3)
+npc_name = "##@fds*&8sdf"
+dialogue_lines = Array[String](["О, они наконецто придумали как учить вас не убивая через минуту?", "нет? просто ставят дешевый протез? а как учат тому что в него не входит? ну там.. дэш, удар об землю при дэше итд?", "хах, ладно, чего эти умники только не сделают чтобы не признавать и решать свои ошибки, ничего, скупой платит дважды, а они заплатят так, как никто другой.", "ступай, пусть тебе и предчертано быть на стороне плохих, такова жизнь, был ли выбор у тебя..."])
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="level geometry" unique_id=184452449]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 1, -32.9, 31, -35.4)
+material_override = ExtResource("2_t58kp")
+mesh = SubResource("CylinderMesh_n1uqt")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="level geometry" unique_id=1050169656]
+transform = Transform3D(-0.9659258, -0.25881904, -8.742278e-08, -0.25881904, 0.9659258, 0, 8.444392e-08, 2.262668e-08, -1, 7.2000017, 0.5, -20)
+radius = 3.0
+radial_segments = 5
+material = ExtResource("3_pqfbg")
+
+[node name="ennemy_model" parent="." unique_id=1851870141 instance=ExtResource("7_8n2jj")]
+transform = Transform3D(4.2426405, 0, -4.2426405, 0, 6, 0, 4.2426405, 0, 4.2426405, 41.6, 20, -90.2)
+
+[node name="mannequin white" parent="ennemy_model" index="0" unique_id=1226836624]
+transform = Transform3D(0.9520111, 0.2510838, -0.17501959, -0.12623574, 0.8430571, 0.5227995, 0.278818, -0.47561723, 0.8342954, 0.07970071, 0.39948997, -0.17501535)
+
+[node name="Skeleton3D" parent="ennemy_model/mannequin white" index="0" unique_id=1774339854]
+transform = Transform3D(1.0000001, -2.9802322e-08, 0, 0, 1, -2.9802322e-08, 1.4901161e-08, -2.9802322e-08, 1.0000001, -0.083645344, 0.14268494, -0.25028896)
+bones/0/rotation = Quaternion(0.2722953, -0.0059840777, 0.057591, 0.9604701)
+bones/1/rotation = Quaternion(0.060670465, 0.02005165, -0.004368953, 0.99794686)
+bones/2/rotation = Quaternion(0.06069236, 0.013206996, -0.011213747, 0.99800617)
+bones/3/rotation = Quaternion(0.06059692, 0.016837226, -0.007999434, 0.9979883)
+bones/5/rotation = Quaternion(0.009870924, 0.41273654, 0.7393444, 0.5319032)
+bones/6/rotation = Quaternion(-0.28157446, 0.28305942, 0.2764611, 0.8741639)
+bones/7/rotation = Quaternion(0.029174972, -0.060344882, 0.54497975, 0.8357657)
+bones/8/rotation = Quaternion(0.17048676, 0.031627953, -0.022210503, 0.9846018)
+bones/11/rotation = Quaternion(0.022790741, -0.52563834, -0.67144156, 0.52187276)
+bones/12/rotation = Quaternion(-0.006405894, -0.25741082, -0.26716563, 0.9286126)
+bones/13/rotation = Quaternion(0.015968433, 0.058866218, -0.6939113, 0.7174726)
+bones/14/rotation = Quaternion(-0.33391225, 0.106977545, 0.03970846, 0.93567175)
+bones/19/rotation = Quaternion(-0.33832818, 0.8855706, -0.07821124, 0.30851573)
+bones/20/rotation = Quaternion(0.8968213, 0.06634761, -0.07846776, 0.4302934)
+bones/21/rotation = Quaternion(0.29942417, -0.122173905, -0.101377055, 0.94081956)
+bones/22/rotation = Quaternion(-0.68291926, 3.6785873e-06, -4.6035916e-06, 0.73049384)
+bones/26/rotation = Quaternion(-0.7485304, -0.35849327, -0.25115085, 0.49810463)
+bones/27/rotation = Quaternion(0.71140146, 0.08118414, -0.013549726, 0.6979496)
+bones/28/rotation = Quaternion(0.3443114, -0.018781897, 0.00020224981, 0.93866765)
+bones/29/rotation = Quaternion(-0.68645203, -1.1098672e-06, 0.0024615405, 0.72717094)
+
+[node name="mannequin white limbs " parent="ennemy_model/mannequin white/Skeleton3D" index="1" unique_id=562044639]
+transform = Transform3D(1, 1.4901161e-08, 2.9802322e-08, -1.4901161e-08, 1.0000001, 7.450581e-09, 0, 2.2351742e-08, 1, 0, 0, 0)
+
+[editable path="ennemy_model"]

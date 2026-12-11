@@ -4,6 +4,50 @@ extends Node
 var mouse_sensitivity: float = 0.4
 var master_volume: float = 1.0
 
+var coyote_time: float = 0.15
+
+# --- НАСТРОЙКИ ГРАФИКИ ---
+
+var graphics_high: bool = not OS.has_feature("web")	
+func apply_graphics_settings() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	if not tree:
+		return
+
+	for node in tree.root.find_children("*", "WorldEnvironment", true, false):
+		var world_env := node as WorldEnvironment
+		if world_env and world_env.environment:
+			world_env.environment.glow_enabled = graphics_high
+			world_env.environment.ssao_enabled = graphics_high
+			world_env.environment.ssr_enabled = graphics_high
+
+
+	# 3. Уведомляем NPC и другие объекты о смене графики
+	tree.call_group("graphics_sensitive", "on_graphics_changed", graphics_high)
+
+
+# --- КАМЕРА: НАКЛОН И ПОКАЧИВАНИЕ ---
+var cam_tilt_angle: float = 2.2													# легкий наклон камеры вправо/влево (градусы)
+var cam_tilt_speed: float = 10.0												# плавность наклона
+var cam_bob_freq: float = 11.0													# частота шагов
+var cam_bob_amp: float = 0.045													# амплитуда легкого покачивания вверх-вниз
+
+
+# --- РЕЖИМЫ УЛЬТЫ ---
+var ult_mode: int = 0															# 0 = боевой ветер (сбивает врагов), 1 = взлет игрока ввысь
+var ult_jump_up_force: float = 15.0												# сила вертикального взлета игрока вверх
+var ult_jump_forward_force: float = 8.0											# легкий толчок вперед по взгляду
+var ult_jump_enemy_nudge: float = 2.5											# еле заметный толчок врагов (без полета)
+									# толчок от камеры (позволяет лететь вперед, глядя вниз-назад)
+
+var slide_dash_speed: float = 28.0												# начальная скорость мега-дэша в подкате
+var slide_friction: float = 45.0												# скорость замедления подката
+var slam_min_height: float = 3.4												# высота (~2 головы), выше которой срабатывает слэм
+var slam_dive_speed: float = 38.0												# скорость пикирования вниз
+var slam_radius: float = 5.0													# радиус ударной волны (5 метров)
+var slam_damage: int = 45														# урон от приземления
+
+
 # --- ИГРОК: ДВИЖЕНИЕ ---
 var player_walk_speed: float = 10.0
 var player_sprint_speed: float = 18.0
@@ -53,7 +97,7 @@ var parry_tail_color: Color = Color("000000ff")
 var shake_block: float = 0.08													# слабая тряска при блоке
 var shake_punch_hit: float = 0.22												# жесткая тряска при попадании ударом
 var shake_damage: float = 0.35													# тряска при получении урона
-var hitstop_duration: float = 0.2												# микро-пауза при попадании по врагу (сек)
+var hitstop_duration: float = 0.1												# микро-пауза при попадании по врагу (сек)
 
 
 # --- РАЗГОН ДО 110% ---

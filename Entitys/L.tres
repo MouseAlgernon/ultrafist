@@ -1,0 +1,31 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c8cqtr024ok0w"]
+
+[ext_resource type="Shader" uid="uid://7sqtmveme6rv" path="res://levels/megacoolshader.gdshader" id="1_xla87"]
+[ext_resource type="Texture2D" uid="uid://ww7yypfwhrah" path="res://Asset/SBS - Horror Texture Pack 128x128/128x128/Stone/Horror_Stone_14-128x128.png" id="2_muywm"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cft2m"]
+seed = 1488
+frequency = 0.02
+fractal_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ssb6r"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_cft2m")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xla87")
+shader_parameter/albedo_texture = ExtResource("2_muywm")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_ssb6r")
+shader_parameter/floor_color = Color(0.32, 0.34, 0.38, 1)
+shader_parameter/wall_color = Color(0.82, 0.8, 0.78, 1)
+shader_parameter/ceiling_color = Color(0.22, 0.14, 0.18, 1)
+shader_parameter/uv_scale = 0.885
+shader_parameter/macro_scale_ratio = 0.23
+shader_parameter/patch_frequency = 0.05
+shader_parameter/layer2_angle = 37.0
+shader_parameter/blend_sharpness = 0.25
+shader_parameter/grunge_strength = 0.2
+shader_parameter/metallic_val = 0.0
+shader_parameter/roughness_val = 0.35

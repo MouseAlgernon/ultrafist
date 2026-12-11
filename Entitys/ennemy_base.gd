@@ -5,6 +5,7 @@ enum EnemyType { RUNNER, TURRET, BOSS }
 @export var enemy_type: EnemyType = EnemyType.RUNNER
 
 @export_group("Behavior")
+@export var shoot_release_delay: float = 0.45
 @export var can_move: bool = true
 @export var can_melee: bool = true
 @export var can_shoot: bool = false
@@ -16,7 +17,7 @@ enum EnemyType { RUNNER, TURRET, BOSS }
 
 # СЛОВАРЬ АНИМАЦИЙ
 const ANIMS = {
-	"idle": ["DRUNK IDLE "],
+	"idle": ["DRUNK IDLE ", "IDLE "],
 	"walk": "sexy-walking ",
 	"run": "RUNNING",
 	"fall": "FALLING",
@@ -33,7 +34,7 @@ const ANIMS = {
 @onready var model_node: Node3D = get_node_or_null("mannequin white")			# укажите точное имя узла .glb внутри Enemy
 @onready var nav_agent: NavigationAgent3D = get_node_or_null("NavigationAgent3D")
 @onready var wall_ray: RayCast3D = get_node_or_null("WallRay")
-
+@export var aggro_range: float = 35.0
 # СОСТОЯНИЯ
 var hp: int = 50
 var is_boss: bool = false
@@ -41,6 +42,8 @@ var is_dead: bool = false
 var is_busy: bool = false
 var next_punch_right: bool = true
 var chosen_idle: String = "IDLE"
+var is_blind: bool = false
+
 
 var player: Node3D = null
 var melee_timer: float = 0.0
@@ -50,6 +53,8 @@ var is_wind_launched: bool = false
 var slam_damage: int = 0
 
 func _ready() -> void:															# старт врага
+	
+
 	add_to_group("enemy")
 	player = get_tree().get_first_node_in_group("player")
 	is_boss = (enemy_type == EnemyType.BOSS)
@@ -64,7 +69,7 @@ func _ready() -> void:															# старт врага
 				break
 
 	if anim:
-		anim.animation_finished.connect(_on_animation_finished)
+		anim.animation_finished.connect(_on_attack_animation_finished)
 		anim.play(chosen_idle)
 	if nav_agent:
 		nav_agent.path_desired_distance = 0.8
@@ -88,24 +93,31 @@ func _physics_process(delta: float) -> void:
 		return
 
 		# 1. ПОЛЕТ ОТ УЛЬТЫ (ВЕТРА)
+		# 1. ПОЛЕТ ОТ УЛЬТЫ (ВЕТРА) — дуга с ослабленной гравитацией
 	if is_wind_launched:
 		is_busy = false
 		play_locomotion_anim(ANIMS["fall"])
 		
-		# Проверяем столкновение со стеной на пути движения (не дает пролететь сквозь тонкую стену)
+		# Ослабленная гравитация в полете (10.0 вместо 22.0) + легкое сопротивление воздуха
+		velocity.y -= 10.0 * delta
+		velocity.x = move_toward(velocity.x, 0.0, 4.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, 4.0 * delta)
+		
 		var collision := move_and_collide(velocity * delta)
 		if collision:
 			var normal := collision.get_normal()
-			# Если ударились о вертикальную стену (нормаль почти горизонтальна)
+			# Удар о вертикальную стену -> наносим урон от удара об стену и отскакиваем
 			if abs(normal.y) < 0.5:
 				is_wind_launched = false
-				global_position += normal * 0.25								# отодвигаем от стены, чтобы модель не утонула в текстуре
-				velocity = normal * 3.0 + Vector3.UP * 2.0						# легкий отскок назад на пол
+				global_position += normal * 0.25
+				velocity = normal * 3.5 + Vector3.UP * 2.0
 				take_damage(slam_damage)
-				return
+			# Приземление на пол -> прекращаем полет
 			elif normal.y >= 0.5 and velocity.y <= 0.0:
 				is_wind_launched = false
+				velocity.y = 0.0
 		return
+
 
 
 	# 2. ЕСЛИ ВРАГ В ВОЗДУХЕ (прыжок или падение) — FALLING перебивает анимацию урона!
@@ -113,14 +125,29 @@ func _physics_process(delta: float) -> void:
 		is_busy = false
 		play_locomotion_anim(ANIMS["fall"])
 
-	# 3. ДВИЖЕНИЕ И БОЙ
-	if player:
-		var dist = global_position.distance_to(player.global_position)
-		process_movement(delta, dist)
-		process_combat(dist)
+	if melee_timer > 0.0:
+		melee_timer -= delta
+	if shoot_timer > 0.0:
+		shoot_timer -= delta
 
-	if melee_timer > 0.0: melee_timer -= delta
-	if shoot_timer > 0.0: shoot_timer -= delta
+	# 3. ДВИЖЕНИЕ И БОЙ
+	if player and not is_blind:
+		var dist = global_position.distance_to(player.global_position)
+		if dist <= aggro_range:
+			process_movement(delta, dist)
+			process_combat(dist)
+		else:
+			if is_on_floor():
+				velocity.x = move_toward(velocity.x, 0.0, 40.0 * delta)
+				velocity.z = move_toward(velocity.z, 0.0, 40.0 * delta)
+			play_locomotion_anim(chosen_idle)
+	elif is_blind:
+		if is_on_floor():
+			velocity.x = move_toward(velocity.x, 0.0, 40.0 * delta)
+			velocity.z = move_toward(velocity.z, 0.0, 40.0 * delta)
+		play_locomotion_anim(chosen_idle)
+
+
 	move_and_slide()
 
 func process_movement(delta: float, dist: float) -> void:
@@ -132,9 +159,13 @@ func process_movement(delta: float, dist: float) -> void:
 		return
 
 	if not can_move:
+		if is_on_floor():
+			velocity.x = move_toward(velocity.x, 0.0, 50.0 * delta)
+			velocity.z = move_toward(velocity.z, 0.0, 50.0 * delta)
 		look_at_player(delta)
 		play_locomotion_anim(chosen_idle)
 		return
+
 
 	var current_speed = clamp(Balance.runner_speed, 1.0, 20.0)
 	if dist > melee_range:
@@ -171,15 +202,31 @@ func process_movement(delta: float, dist: float) -> void:
 		if is_on_floor():
 			play_locomotion_anim(chosen_idle)
 
-
-func process_combat(dist: float) -> void:										# атаки
+func start_ranged_attack() -> void:
+	if is_busy or is_dead:
+		return
+	is_busy = true
+	if anim and anim.has_animation(ANIMS["shoot"]):
+		anim.play(ANIMS["shoot"], 0.1)
+	else:
+		shoot_at_player()
+		is_busy = false
+func process_combat(dist: float) -> void:
 	if can_melee and dist <= melee_range and melee_timer <= 0.0:
 		perform_melee()
 		melee_timer = melee_cooldown
 
 	if can_shoot and dist <= shoot_range and shoot_timer <= 0.0:
+		if has_line_of_sight():
+			shoot_at_player()
+			shoot_timer = shoot_cooldown
+func _on_attack_animation_finished(anim_name: StringName) -> void:
+	if is_dead:
+		return
+	if anim_name == ANIMS["shoot"]:
 		shoot_at_player()
-		shoot_timer = shoot_cooldown
+		is_busy = false
+
 
 func perform_melee() -> void:													# случайный удар Право -> Лево
 	if player and player.has_method("take_damage"):
@@ -191,26 +238,34 @@ func perform_melee() -> void:													# случайный удар Прав
 		anim.play(pool.pick_random(), 0.1, 1.4)
 		next_punch_right = not next_punch_right
 
-func shoot_at_player() -> void:													# выстрел с анимацией FIREBALL
+func shoot_at_player() -> void:
 	if not player or not bullet_scene:
 		return
-		
+
 	if anim:
 		is_busy = true
 		anim.play(ANIMS["shoot"], 0.1, 1.3)
-		
+
+	# Ждём момент выброса снаряда в анимации каста
+	await get_tree().create_timer(shoot_release_delay).timeout
+
+	# Если за время замаха враг умер, улетел от ветра или потерял игрока — отменяем выстрел
+	if is_dead or is_wind_launched or not is_instance_valid(player):
+		return
+
 	var bullet = bullet_scene.instantiate()
 	get_tree().current_scene.add_child(bullet)
-	bullet.global_position = global_position + Vector3.UP * 1.2 - global_transform.basis.z * 0.8
+	bullet.global_position = global_position + Vector3.UP * 1.4 - global_transform.basis.z * 0.8
 	bullet.shooter = self
-	
+
 	if enemy_type == EnemyType.BOSS:
 		bullet.setup_bullet(Balance.boss_bullet_speed, Balance.boss_bullet_damage, Balance.boss_bullet_pressure, Balance.boss_head_color, Balance.boss_tail_color)
 	else:
 		bullet.setup_bullet(Balance.turret_bullet_speed, Balance.turret_bullet_damage, Balance.turret_bullet_pressure, Balance.turret_head_color, Balance.turret_tail_color)
-		
+
 	var aim_target = player.global_position + Vector3.UP * 1.55
 	bullet.direction = (aim_target - bullet.global_position).normalized()
+
 
 
 func look_at_player(delta: float) -> void:
@@ -281,3 +336,22 @@ func play_locomotion_anim(anim_name: String) -> void:							# плавное п�
 func _on_animation_finished(anim_name: StringName) -> void:						# выход из боевой анимации
 	if anim_name != ANIMS["run"] and anim_name != ANIMS["walk"] and not anim_name in ANIMS["idle"]:
 		is_busy = false
+func set_blind_mode(blind: bool) -> void:
+	is_blind = blind
+	if is_blind:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		play_locomotion_anim(chosen_idle)
+func has_line_of_sight() -> bool:
+	var space := get_world_3d().direct_space_state
+	var forward := -global_transform.basis.z.normalized()
+	var from := global_position + Vector3.UP * 1.2 + forward * 0.6
+	var to := player.global_position + Vector3.UP * 1.2
+	var query := PhysicsRayQueryParameters3D.create(from, to)
+	query.collision_mask = 1
+	query.collide_with_areas = false
+	query.collide_with_bodies = true
+	query.hit_from_inside = false
+	query.exclude = [get_rid()]
+	var hit := space.intersect_ray(query)
+	return not hit or hit.collider == player

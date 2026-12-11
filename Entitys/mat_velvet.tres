@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ctux5tq5jp3mk"]
+
+[ext_resource type="Texture2D" uid="uid://curxoeiq47s0u" path="res://Asset/marble_real_s407_seamless(1).png" id="2_b4gnv"]
+
+[resource]
+albedo_color = Color(0.5131341, 0.081537746, 0.13301906, 1)
+albedo_texture = ExtResource("2_b4gnv")
+roughness = 0.95
+clearcoat_enabled = true

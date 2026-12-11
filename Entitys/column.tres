@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://4i5re6gvltnv"]
+
+[ext_resource type="Shader" uid="uid://b03e83msliy03" path="res://column_luxury.gdshader" id="1_exloy"]
+[ext_resource type="Texture2D" uid="uid://curxoeiq47s0u" path="res://Asset/marble_real_s407_seamless(1).png" id="2_qths6"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_exloy")
+shader_parameter/albedo_texture = ExtResource("2_qths6")
+shader_parameter/marble_color = Color(0.92, 0.88, 0.8, 1)
+shader_parameter/gold_color = Color(0.92156863, 0.8784314, 0.8, 1)
+shader_parameter/accent_velvet = Color(0.92156863, 0.8784314, 0.8, 1)
+shader_parameter/uv_scale = 0.18
+shader_parameter/marble_contrast = 0.3
+shader_parameter/grunge_strength = 0.2
+shader_parameter/flutes_count = 20.0
+shader_parameter/flute_depth = 0.35
+shader_parameter/cylinder_height = 100.0

@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b031d7aeb2dgr"]
+
+[ext_resource type="Shader" uid="uid://0yv7iapxc0e1" path="res://stairs_luxury.gdshader" id="1_hmmli"]
+[ext_resource type="Texture2D" uid="uid://curxoeiq47s0u" path="res://Asset/marble_real_s407_seamless(1).png" id="2_fdw4k"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_hmmli")
+shader_parameter/albedo_texture = ExtResource("2_fdw4k")
+shader_parameter/tread_marble_color = Color(0.92, 0.9, 0.85, 1)
+shader_parameter/riser_velvet_color = Color(0.45, 0.08, 0.12, 1)
+shader_parameter/side_panel_color = Color(0.22, 0.24, 0.26, 1)
+shader_parameter/gold_color = Color(0.96, 0.78, 0.25, 1)
+shader_parameter/border_width = 0.02700000058398
+shader_parameter/tiles_across = 4.0
