@@ -1,6 +1,7 @@
 extends Control
 
-const FIRST_LEVEL = "res://levels/level_1.tscn"								# укажите ваш путь к первому уровню
+const FIRST_LEVEL = "res://levels/level_1.tscn"								# первый уровень (обучение)
+const ARENA_LEVEL = "res://levels/arena.tscn"								# укажите точный путь к сцене арены!
 const SETTINGS_SCENE = preload("res://settings_menu.tscn")
 
 var main_box: VBoxContainer
@@ -38,13 +39,21 @@ func _ready() -> void:
 	title.add_theme_color_override("font_color", Color(0.95, 0.2, 0.2))
 	main_box.add_child(title)
 
-	# Кнопка Играть
-	add_menu_button("Играть", func():
-		get_tree().change_scene_to_file(FIRST_LEVEL)
-	)
+	# Кнопка Играть (меняет назначение после прохождения 1-го уровня)
+	if SaveData.level_1_completed:
+		add_menu_button("PLAY (arena)", func():
+			get_tree().change_scene_to_file(ARENA_LEVEL)
+		)
+		add_menu_button("Tutorial", func():
+			get_tree().change_scene_to_file(FIRST_LEVEL)
+		)
+	else:
+		add_menu_button("Play", func():
+			get_tree().change_scene_to_file(FIRST_LEVEL)
+		)
 
 	# Кнопка Настройки
-	add_menu_button("Настройки", func():
+	add_menu_button("Setttings", func():
 		main_box.hide()
 		var settings = SETTINGS_SCENE.instantiate()
 		canvas.add_child(settings)
@@ -52,14 +61,14 @@ func _ready() -> void:
 	)
 
 	# Кнопка Авторы (Credits)
-	add_menu_button("Авторы (Credits)", func():
+	add_menu_button("Credits", func():
 		main_box.hide()
 		credits_panel.show()
 	)
 
 	# Кнопка Выйти
 	if not OS.has_feature("web"):
-		add_menu_button("Выйти", func():
+		add_menu_button("QUIT", func():
 			get_tree().quit()
 		)
 
@@ -84,16 +93,19 @@ func build_credits_ui(parent_center: CenterContainer) -> void:
 	credits_panel.add_child(vbox)
 
 	var header = Label.new()
-	header.text = "АВТОРЫ И АССЕТЫ"
+	header.text = "CREDITS"
 	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	header.add_theme_font_size_override("font_size", 28)
 	vbox.add_child(header)
 
 	var text = Label.new()
-	text.text = "Разработка и геймдизайн: Вы\n" + \
+	text.text = "Developement ans game design: Pinok and his own pure SCHIZOPHRENIA\n" + \
 		"Движок: Godot Engine 4\n" + \
-		"3D-модели и анимации: (укажите авторов со Sketchfab)\n" + \
-		"Текстуры и звуки: (укажите источники ассетов)"
+		"3D-Assets: (укажите авторов со Sketchfab)\n" + \
+		"Textures: (укажите источники ассетов)\n" + \
+		"Animations: \n" + \
+		"Sounds:\n" + \
+		"Humor: Pinok"
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD
 	text.add_theme_font_size_override("font_size", 20)
 	vbox.add_child(text)

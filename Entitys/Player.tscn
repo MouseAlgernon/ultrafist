@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bl14id18wyco6" path="res://Entitys/player.gd" id="1_kpjcp"]
 [ext_resource type="PackedScene" uid="uid://66jsj4dxw2fh" path="res://Asset/fists_2025__first_person_animations.glb" id="1_xhfnw"]
 [ext_resource type="PackedScene" uid="uid://crmso8uc1dnod" path="res://pause_menu.tscn" id="3_kne1u"]
+[ext_resource type="Shader" uid="uid://djtrlsa4ymf5c" path="res://Entitys/Toon.gdshader" id="3_psvie"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n1uqt"]
 height = 2.713623
@@ -13,7 +14,20 @@ size = Vector3(0.8758545, 2.9663696, 0.5709839)
 [sub_resource type="BoxShape3D" id="BoxShape3D_p758o"]
 size = Vector3(1, 1.3522949, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p758o"]
+render_priority = -1
+shader = ExtResource("3_psvie")
+shader_parameter/color_depth = 14.0
+shader_parameter/dither_strength = 0.45
+shader_parameter/min_visibility = 0.14
+shader_parameter/contrast = 1.18
+
+[sub_resource type="QuadMesh" id="QuadMesh_n1uqt"]
+flip_faces = true
+size = Vector2(2, 2)
+
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1048860239 groups=["player"]]
+platform_floor_layers = 4294967293
 script = ExtResource("1_kpjcp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=739211179]
@@ -423,6 +437,12 @@ shape = SubResource("BoxShape3D_n1uqt")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/AttackArea" unique_id=2127230976]
 transform = Transform3D(2.2, 0, 0, 0, 1.6, 0, 0, 0, 3, 0, -0.17614746, -1.3729609)
 shape = SubResource("BoxShape3D_p758o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Camera3D" unique_id=1914166423]
+visible = false
+material_override = SubResource("ShaderMaterial_p758o")
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_n1uqt")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=764056548]
 

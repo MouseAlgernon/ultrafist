@@ -17,7 +17,6 @@
 [ext_resource type="Material" uid="uid://c11u5kxy8x3vp" path="res://Entitys/new_standard_material_3d.tres" id="8_pqfbg"]
 [ext_resource type="Shader" uid="uid://7sqtmveme6rv" path="res://levels/megacoolshader.gdshader" id="9_nyacf"]
 [ext_resource type="Material" uid="uid://4i5re6gvltnv" path="res://Entitys/column.tres" id="9_xt15k"]
-[ext_resource type="Texture2D" uid="uid://b2osto3u213gb" path="res://Asset/SBS - Horror Texture Pack 128x128/128x128/Floor/Horror_Floor_07-128x128.png" id="10_4j24m"]
 [ext_resource type="Material" uid="uid://c8cqtr024ok0w" path="res://Entitys/L.tres" id="10_p1gyl"]
 [ext_resource type="Texture2D" uid="uid://i1yp6mymw122" path="res://Asset/128x128/Texture_128x128_6.png" id="14_p1gyl"]
 [ext_resource type="Shader" uid="uid://b685nw2440wyc" path="res://Asset/theatre_fast_world.gdshader" id="16_4j24m"]
@@ -55,14 +54,6 @@ size = Vector3(1, 2, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n1uqt"]
 size = Vector3(2, 4.8, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_n1uqt"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pn8uq"]
-albedo_texture = ExtResource("10_4j24m")
-uv1_scale = Vector3(5, 5, 5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_p758o"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4j24m"]
 resource_name = "Material.001"
@@ -546,13 +537,6 @@ shape = SubResource("BoxShape3D_n1uqt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="level geometry/start-room" unique_id=215862589]
 transform = Transform3D(2.1293998, 0, 0, 0, 4.57064, 0, 0, 0, 0.24000001, 1, 2.8, -6.3)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="level geometry/start-room/StaticBody3D" unique_id=253728716]
-mesh = SubResource("BoxMesh_n1uqt")
-surface_material_override/0 = SubResource("StandardMaterial3D_pn8uq")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="level geometry/start-room/StaticBody3D" unique_id=300644149]
-shape = SubResource("BoxShape3D_p758o")
 
 [node name="Level" type="CSGBox3D" parent="level geometry" unique_id=96950099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22, -55.4)
@@ -1561,11 +1545,6 @@ transform = Transform3D(0.86623526, -0.49962354, -0.0036116182, 0.49728596, 0.86
 operation = 2
 size = Vector3(4, 2, 6)
 
-[node name="HolyNPC" parent="level geometry" unique_id=661563131 instance=ExtResource("7_k4os1")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 33.5, -42.3)
-npc_name = "##@fds*&8sdf"
-dialogue_lines = Array[String](["О, они наконецто придумали как учить вас не убивая через минуту?", "нет? просто ставят дешевый протез? а как учат тому что в него не входит? ну там.. дэш, удар об землю при дэше итд?", "хах, ладно, чего эти умники только не сделают чтобы не признавать и решать свои ошибки, ничего, скупой платит дважды, а они заплатят так, как никто другой.", "ступай, пусть тебе и предчертано быть на стороне плохих, такова жизнь, был ли выбор у тебя..."])
-
 [node name="CSGMesh3D2" type="CSGMesh3D" parent="level geometry" unique_id=184452449]
 transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 1, -32.9, 31, -35.4)
 material_override = ExtResource("2_t58kp")
@@ -1608,5 +1587,10 @@ bones/29/rotation = Quaternion(-0.68645203, -1.1098672e-06, 0.0024615405, 0.7271
 
 [node name="mannequin white limbs " parent="ennemy_model/mannequin white/Skeleton3D" index="1" unique_id=562044639]
 transform = Transform3D(1, 1.4901161e-08, 2.9802322e-08, -1.4901161e-08, 1.0000001, 7.450581e-09, 0, 2.2351742e-08, 1, 0, 0, 0)
+
+[node name="HolyNPC" parent="." unique_id=661563131 instance=ExtResource("7_k4os1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 33.5, -42.3)
+npc_name = "##@fds*&8sdf"
+dialogue_lines = Array[String](["О, они наконецто придумали как учить вас не убивая через минуту?", "нет? просто ставят дешевый протез? а как учат тому что в него не входит? ну там.. дэш, удар об землю при дэше итд?", "хах, ладно, чего эти умники только не сделают чтобы не признавать и решать свои ошибки, ничего, скупой платит дважды, а они заплатят так, как никто другой.", "ступай, пусть тебе и предчертано быть на стороне плохих, такова жизнь, был ли выбор у тебя..."])
 
 [editable path="ennemy_model"]

@@ -1,0 +1,1367 @@
+[gd_scene format=4 uid="uid://df8ditd3qkyg2"]
+
+[ext_resource type="Material" uid="uid://dg8xd8m51avju" path="res://addons/poibuilder/materials/pb_default_material.tres" id="1_ad17j"]
+[ext_resource type="Script" uid="uid://btkmoc5vt5kqq" path="res://addons/poibuilder/core/pb_mesh.gd" id="2_6ahht"]
+[ext_resource type="Script" uid="uid://djryuybqhbq8h" path="res://addons/poibuilder/core/pb_face.gd" id="3_jnpf7"]
+[ext_resource type="Script" uid="uid://g8crh8kspn6y" path="res://addons/poibuilder/core/pb_mesh_data.gd" id="4_f8w5r"]
+[ext_resource type="Script" uid="uid://dyiq8l3ekn2vb" path="res://addons/poibuilder/core/pb_shared_vertex.gd" id="5_q1arn"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_bdlrr"]
+_surfaces = [{
+"aabb": AABB(-5, -0.1, -5, 10, 0.2, 10),
+"attribute_data": PackedByteArray("AAAgwQAAAAAAAAAAAAAAAAAAAADNzEw+AAAgwc3MTD4AAAAAAAAAAAAAIEEAAAAAAAAgQc3MTD4AAAAAzcxMPgAAAAAAAAAAAAAgQQAAAAAAACBBzcxMPgAAAADNzEw+AAAgQQAAAAAAAAAAAAAAAAAAAADNzEw+AAAgQc3MTD4AAAAAAAAAAAAAAAAAACBBAAAgQQAAIEEAACBBAAAAAAAAAAAAACBBAAAAAAAAAAAAACBBAAAAAAAAIEEAACBB"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AgABAAAAAAADAAIABgAFAAQABAAHAAYACgAJAAgACAALAAoADgANAAwADAAPAA4AEgARABAAEAATABIAFgAVABQAFAAXABYA"),
+"material": ExtResource("1_ad17j"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AACgQM3MzL0AAKDAAACgwM3MzL0AAKDAAACgwM3MzD0AAKDAAACgQM3MzD0AAKDAAACgwM3MzL0AAKBAAACgQM3MzL0AAKBAAACgQM3MzD0AAKBAAACgwM3MzD0AAKBAAACgwM3MzL0AAKDAAACgwM3MzL0AAKBAAACgwM3MzD0AAKBAAACgwM3MzD0AAKDAAACgQM3MzL0AAKBAAACgQM3MzL0AAKDAAACgQM3MzD0AAKDAAACgQM3MzD0AAKBAAACgwM3MzD0AAKDAAACgwM3MzD0AAKBAAACgQM3MzD0AAKBAAACgQM3MzD0AAKDAAACgwM3MzL0AAKBAAACgwM3MzL0AAKDAAACgQM3MzL0AAKDAAACgQM3MzL0AAKBA//////9/AID//////38AgP//////fwCA//////9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgAAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
+
+[sub_resource type="Resource" id="Resource_emx8j"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(0, 1, 2, 2, 3, 0)
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_nsqln"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(4, 5, 6, 6, 7, 4)
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_jlx1v"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(8, 9, 10, 10, 11, 8)
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_jhis1"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(12, 13, 14, 14, 15, 12)
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_lvn21"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(16, 17, 18, 18, 19, 16)
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_3hfi5"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(20, 21, 22, 22, 23, 20)
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_clerk"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(0, 13, 22)
+
+[sub_resource type="Resource" id="Resource_6etxs"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(1, 8, 21)
+
+[sub_resource type="Resource" id="Resource_qf6bo"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(2, 11, 16)
+
+[sub_resource type="Resource" id="Resource_du0n5"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(3, 14, 19)
+
+[sub_resource type="Resource" id="Resource_y7q63"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(4, 9, 20)
+
+[sub_resource type="Resource" id="Resource_rn26m"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(5, 12, 23)
+
+[sub_resource type="Resource" id="Resource_yvcpj"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(6, 15, 18)
+
+[sub_resource type="Resource" id="Resource_va74i"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(7, 10, 17)
+
+[sub_resource type="Resource" id="Resource_cejpp"]
+script = ExtResource("4_f8w5r")
+positions = PackedVector3Array(5, -0.1, -5, -5, -0.1, -5, -5, 0.1, -5, 5, 0.1, -5, -5, -0.1, 5, 5, -0.1, 5, 5, 0.1, 5, -5, 0.1, 5, -5, -0.1, -5, -5, -0.1, 5, -5, 0.1, 5, -5, 0.1, -5, 5, -0.1, 5, 5, -0.1, -5, 5, 0.1, -5, 5, 0.1, 5, -5, 0.1, -5, -5, 0.1, 5, 5, 0.1, 5, 5, 0.1, -5, -5, -0.1, 5, -5, -0.1, -5, 5, -0.1, -5, 5, -0.1, 5)
+textures0 = PackedVector2Array(-10, 0, 0, 0, 0, 0.2, -10, 0.2, 0, 0, 10, 0, 10, 0.2, 0, 0.2, 0, 0, 10, 0, 10, 0.2, 0, 0.2, 10, 0, 0, 0, 0, 0.2, 10, 0.2, 0, 0, 0, 10, 10, 10, 10, 0, 0, 10, 0, 0, 10, 0, 10, 10)
+textures1 = PackedVector2Array()
+colors = PackedColorArray()
+tangents = PackedFloat32Array()
+faces = Array[ExtResource("3_jnpf7")]([SubResource("Resource_emx8j"), SubResource("Resource_nsqln"), SubResource("Resource_jlx1v"), SubResource("Resource_jhis1"), SubResource("Resource_lvn21"), SubResource("Resource_3hfi5")])
+shared_vertices = Array[ExtResource("5_q1arn")]([SubResource("Resource_clerk"), SubResource("Resource_6etxs"), SubResource("Resource_qf6bo"), SubResource("Resource_du0n5"), SubResource("Resource_y7q63"), SubResource("Resource_rn26m"), SubResource("Resource_yvcpj"), SubResource("Resource_va74i")])
+shape_id = &"cube"
+shape_params = {
+"depth": 10.0,
+"height": 0.2,
+"width": 10.0
+}
+materials = Array[Material]([ExtResource("1_ad17j")])
+texture_anchor = Vector3(-5, -0.1, -5)
+has_texture_anchor = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ad17j"]
+_surfaces = [{
+"aabb": AABB(-2.2, -3.6, -2.2, 4.4, 7.2, 4.4),
+"attribute_data": PackedByteArray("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"),
+"format": 34359742487,
+"index_count": 456,
+"index_data": PackedByteArray("AgABAAAABQAEAAMACAAHAAYACwAKAAkADgANAAwAEQAQAA8AFAATABIAFwAWABUAGgAZABgAHQAcABsAIAAfAB4AIwAiACEAJgAlACQAKQAoACcALAArACoALwAuAC0AMgAxADAANQA0ADMAOAA3ADYAOwA6ADkAPgA9ADwAQQBAAD8ARABDAEIARwBGAEUASgBJAEgATQBMAEsAUABPAE4AUwBSAFEAVgBVAFQAWQBYAFcAXABbAFoAXwBeAF0AYgBhAGAAZQBkAGMAaABnAGYAawBqAGkAbgBtAGwAcQBwAG8AdABzAHIAdwB2AHUAegB5AHgAfQB8AHsAgAB/AH4AgwCCAIEAhgCFAIQAiQCIAIcAjACLAIoAjwCOAI0AkgCRAJAAlQCUAJMAmACXAJYAmwCaAJkAngCdAJwAoQCgAJ8ApACjAKIApwCmAKUAqgCpAKgArQCsAKsAsACvAK4AswCyALEAtgC1ALQAuQC4ALcAvAC7ALoAvwC+AL0AwgDBAMAAxQDEAMMAyADHAMYAywDKAMkAzgDNAMwA0QDQAM8A1ADTANIA1wDWANUA2gDZANgA3QDcANsA4ADfAN4A4wDiAOEA5gDlAOQA6QDoAOcA7ADrAOoA7wDuAO0A8gDxAPAA9QD0APMA+AD3APYA+wD6APkA/gD9APwAAQEAAf8ABAEDAQIBBwEGAQUBCgEJAQgBDQEMAQsBEAEPAQ4BEwESAREBFgEVARQBGQEYARcBHAEbARoBHwEeAR0BIgEhASABJQEkASMBKAEnASYBKwEqASkBLgEtASwBMQEwAS8BNAEzATIBNwE2ATUBOgE5ATgBPQE8ATsBQAE/AT4BQwFCAUEBRgFFAUQBSQFIAUcBTAFLAUoBTwFOAU0BUgFRAVABVQFUAVMBWAFXAVYBWwFaAVkBXgFdAVwBYQFgAV8BZAFjAWIBZwFmAWUBagFpAWgBbQFsAWsBcAFvAW4BcwFyAXEBdgF1AXQBeQF4AXcBfAF7AXoBfwF+AX0BggGBAYABhQGEAYMBiAGHAYYBiwGKAYkBjgGNAYwBkQGQAY8BlAGTAZIBlwGWAZUBmgGZAZgBnQGcAZsBoAGfAZ4BowGiAaEBpgGlAaQBqQGoAacBrAGrAaoBrwGuAa0BsgGxAbABtQG0AbMBuAG3AbYBuwG6AbkBvgG9AbwBwQHAAb8BxAHDAcIBxwHGAcUB"),
+"material": ExtResource("1_ad17j"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 456,
+"vertex_data": PackedByteArray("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t08bJQDXIz3NzAxAo3wSJQDXIz3NzARAZmZmPwDXIz3z4ek/o3wSJQDXIz3NzARAZmZmPwDXIz3y4dk/ZmZmPwDXIz3z4ek/AAB8pYJa/z8AAHylglr/PwAAfKWCWv8//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8/fKX/f///QC18pf9///9ALXyl/3///0At/3//fwAA/7//f/9/AAD/v/9//38AAP+/AACB2n0l/z8AAIHafSX/PwAAgdp9Jf8/gdr/f4Ja/7+B2v9/glr/v4Ha/3+CWv+//3//fwAA/7//f/9/AAD/v/9//38AAP+//38AAP///z//fwAA////P/9/AAD///8/AACB2n0l/z8AAIHafSX/PwAAgdp9Jf8/fKX/f///QC18pf9///9ALXyl/3///0At/38AAP///z//fwAA////P/9/AAD///8/AACB2n0l/z8AAIHafSX/PwAAgdp9Jf8/fKX/f///QC18pf9///9ALXyl/3///0At/////wAA/z//////AAD/P/////8AAP8///98pXyl/7///3ylfKX/v///fKV8pf+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8/glr/f4Ha/z+CWv9/gdr/P4Ja/3+B2v8//////wAA/z//////AAD/P/////8AAP8/fSX/f3yl/z99Jf9/fKX/P30l/398pf8///+B2gAAQC3//4HaAABALf//gdoAAEAt/38AAP///z//fwAA////P/9/AAD///8//v+B2gAAQC3+/4HaAABALf7/gdoAAEAtglr/f4Ha/z+CWv9/gdr/P4Ja/3+B2v8//38AAP///z//fwAA////P/9/AAD///8///+B2gAAQC3//4HaAABALf//gdoAAEAtglr/f4Ha/z+CWv9/gdr/P4Ja/3+B2v8/AACB2n0l/z8AAIHafSX/PwAAgdp9Jf8/AAB8pYJa/z8AAHylglr/PwAAfKWCWv8/gdr/f4Ja/7+B2v9/glr/v4Ha/3+CWv+/fKX/f///QC18pf9///9ALXyl/3///0At/38AAP9//z//fwAA/3//P/9/AAD/f/8//38AAP9//z//fwAA/3//P/9/AAD/f/8/AACCWoJa/z8AAIJaglr/PwAAglqCWv8/gdr/f4Ja/7+B2v9/glr/v4Ha/3+CWv+/gdr/f4Ja/7+B2v9/glr/v4Ha/3+CWv+/AAB8pYJa/z8AAHylglr/PwAAfKWCWv8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/fKX/f///QC18pf9///9ALXyl/3///0AtAACB2n0l/z8AAIHafSX/PwAAgdp9Jf8/AAB9JX0l/z8AAH0lfSX/PwAAfSV9Jf8//3///////7//f///////v/9///////+/fKX/f///QC18pf9///9ALXyl/3///0At/3///////7//f///////v/9///////+//38AAP9//z//fwAA/3//P/9/AAD/f/8//38AAP9//z//fwAA/3//P/9/AAD/f/8/fSX/f3yl/z99Jf9/fKX/P30l/398pf8///+CWnyl/7///4JafKX/v///glp8pf+/fSX/f3yl/z99Jf9/fKX/P30l/398pf8///98pXyl/7///3ylfKX/v///fKV8pf+/glr/f4Ha/z+CWv9/gdr/P4Ja/3+B2v8///+B2gAAQC3//4HaAABALf//gdoAAEAt//98pXyl/7///3ylfKX/v///fKV8pf+/fSX/f3yl/z99Jf9/fKX/P30l/398pf8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/glr/f4Ha/z+CWv9/gdr/P4Ja/3+B2v8///+B2gAAQC3//4HaAABALf//gdoAAEAt//99JQAAQC3//30lAABALf//fSUAAEAt/3///////7//f///////v/9///////+/glr/f4Ha/z+CWv9/gdr/P4Ja/3+B2v8//3///////7//f///////v/9///////+///+B2gAAQC3//4HaAABALf//gdoAAEAtglr/f4Ha/z+CWv9/gdr/P4Ja/3+B2v8//38AAP///z//fwAA////P/9/AAD///8//v99JQAAQC3+/30lAABALf7/fSUAAEAtglr/f4Ha/z+CWv9/gdr/P4Ja/3+B2v8//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8///+B2gAAQC3//4HaAABALf//gdoAAEAtfSX/f3yl/z99Jf9/fKX/P30l/398pf8//3//fwAA/7//f/9/AAD/v/9//38AAP+/glr/f4Ha/z+CWv9/gdr/P4Ja/3+B2v8///98pXyl/7///3ylfKX/v///fKV8pf+//3//fwAA/7//f/9/AAD/v/9//38AAP+/AACB2n0l/z8AAIHafSX/PwAAgdp9Jf8/fKX/f///QC18pf9///9ALXyl/3///0At/38AAP///z//fwAA/v//P/9/AAD///8/AACB2n0l/z8AAIHafSX/PwAAgdp9Jf8/fKX/f///QC18pf9///9ALXyl/3///0At/38AAP///z//fwAA/v//P/9/AAD+//8/AACB2n0l/z8AAIHafSX/PwAAgdp9Jf8//38AAP///z//fwAA////P/9/AAD+//8//////wAA/z//////AAD/P/////8AAP8//38AAP///z//fwAA/v//P/9/AAD+//8/gdr/f4Ja/7+B2v9/glr/v4Ha/3+CWv+//////wAA/z//////AAD/P/////8AAP8/fKX/f///QC18pf9///9ALXyl/3///0AtAAB8pYJa/z8AAHylglr/PwAAfKWCWv8/glr/f4Ha/z+CWv9/gdr/P4Ja/3+B2v8/glr/f4Ha/z+CWv9/gdr/P4Ja/3+B2v8///+B2gAAQC3//4HaAABALf//gdoAAEAt//+B2gAAQC3//4HaAABALf//gdoAAEAt/3///////7//f///////v/9///////+/glr/f4Ha/z+CWv9/gdr/P4Ja/3+B2v8//3///////7//f///////v/9///////+///+B2gAAQC3//4HaAABALf//gdoAAEAtfSX/f3yl/z99Jf9/fKX/P30l/398pf8///98pXyl/7///3ylfKX/v///fKV8pf+//38AAP9//z//fwAA/3//P/9/AAD/f/8//38AAP9//z//fwAA/3//P/9/AAD/f/8/fSX/f3yl/z99Jf9/fKX/P30l/398pf8///98pXyl/7///3ylfKX/v///fKV8pf+///+CWnyl/7///4JafKX/v///glp8pf+/fSX/f3yl/z99Jf9/fKX/P30l/398pf8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/fKX/f///QC18pf9///9ALXyl/3///0AtAAB9JX0l/z8AAH0lfSX/PwAAfSV9Jf8/AACB2n0l/z8AAIHafSX/PwAAgdp9Jf8//3///////7//f///////v/9///////+/fKX/f///QC18pf9///9ALXyl/3///0At/3///////7//f///////v/9///////+/AAB8pYJa/z8AAHylglr/PwAAfKWCWv8//38AAP9//z//fwAA/3//P/9/AAD/f/8//38AAP9//z//fwAA/3//P/9/AAD/f/8/AAB8pYJa/z8AAHylglr/PwAAfKWCWv8/gdr/f4Ja/7+B2v9/glr/v4Ha/3+CWv+/AACB2n0l/z8AAIHafSX/PwAAgdp9Jf8/gdr/f4Ja/7+B2v9/glr/v4Ha/3+CWv+/fKX/f///QC18pf9///9ALXyl/3///0Atgdr/f4Ja/7+B2v9/glr/v4Ha/3+CWv+/AACCWoJa/z8AAIJaglr/PwAAglqCWv8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/////f/9//7////9//3//v////3//f/+//3///////7//f///////v/9///////+/////f/9//7////9//3//v////3//f/+//3////7//7//f////v//v/9////+//+/////f/9//7////9//3//v////3//f/+//3////7//7//f////v//v/9////+//+/////f/9//7////9//3//v////3//f/+//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//38AAP7//z//fwAA////P/9/AAD+//8//38AAP7//z//fwAA////P/9/AAD///8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/AAD/f/9//z8AAP9//3//PwAA/3//f/8/AAD/f/9//z8AAP9//3//PwAA/3//f/8//3////7//7//f///////v/9////+//+//3////7//7//f///////v/9///////+/AAD/f/9//z8AAP9//3//PwAA/3//f/8/AAD/f/9//z8AAP9//3//PwAA/3//f/8//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8//38AAP///z//fwAA////P/9/AAD///8/")
+}]
+
+[sub_resource type="Resource" id="Resource_6ahht"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(0, 1, 2)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_jnpf7"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(3, 4, 5)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_f8w5r"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(6, 7, 8)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_q1arn"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(9, 10, 11)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_bdlrr"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(12, 13, 14)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_ftsst"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(15, 16, 17)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_0pjrm"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(18, 19, 20)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_wxtj1"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(21, 22, 23)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_kb8af"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(24, 25, 26)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_jtyq7"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(27, 28, 29)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_7rhea"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(30, 31, 32)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_6svxq"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(33, 34, 35)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_x7xpk"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(36, 37, 38)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_sp1bh"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(39, 40, 41)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_4xsdb"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(42, 43, 44)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_eqel8"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(45, 46, 47)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_olkw3"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(48, 49, 50)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_ju0kw"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(51, 52, 53)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_lfbq4"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(54, 55, 56)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_ynxnl"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(57, 58, 59)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_nu13a"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(60, 61, 62)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_skmn0"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(63, 64, 65)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_3qgvk"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(66, 67, 68)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_r38sg"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(69, 70, 71)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_ywcx0"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(72, 73, 74)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_syl2v"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(75, 76, 77)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_cevpt"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(78, 79, 80)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_lkhmm"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(81, 82, 83)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_21nut"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(84, 85, 86)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_mqv5h"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(87, 88, 89)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_wq74m"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(90, 91, 92)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_i3o7s"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(93, 94, 95)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_m7tjr"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(96, 97, 98)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_ckm2a"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(99, 100, 101)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_elkwk"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(102, 103, 104)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_8w05h"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(105, 106, 107)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_lgjbw"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(108, 109, 110)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_p46dk"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(111, 112, 113)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_ly00c"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(114, 115, 116)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_mbvl3"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(117, 118, 119)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_kbfd7"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(120, 121, 122)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_p5usv"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(123, 124, 125)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_5dqp5"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(126, 127, 128)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_khkkf"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(129, 130, 131)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_h7h44"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(132, 133, 134)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_15vb7"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(135, 136, 137)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_yx4ax"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(138, 139, 140)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_lfca2"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(141, 142, 143)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_tpul6"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(144, 145, 146)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_8bnig"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(147, 148, 149)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_yg0ur"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(150, 151, 152)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_40saa"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(153, 154, 155)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_4sp6c"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(156, 157, 158)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_fn1jk"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(159, 160, 161)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_1i1mx"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(162, 163, 164)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_fwtwb"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(165, 166, 167)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_bc3c5"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(168, 169, 170)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_slms4"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(171, 172, 173)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_df1nd"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(174, 175, 176)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_glek6"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(177, 178, 179)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_46xrq"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(180, 181, 182)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_0vwb2"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(183, 184, 185)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_juhox"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(186, 187, 188)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_sjdx0"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(189, 190, 191)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_7et7n"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(192, 193, 194)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_jgp5d"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(195, 196, 197)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_3jfod"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(198, 199, 200)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_a88hv"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(201, 202, 203)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_xi26s"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(204, 205, 206)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_ajdbg"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(207, 208, 209)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_s5qsa"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(210, 211, 212)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_181wu"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(213, 214, 215)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_n4eq5"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(216, 217, 218)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_eimxm"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(219, 220, 221)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_nvhuu"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(222, 223, 224)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_bbh7l"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(225, 226, 227)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_dqr4r"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(228, 229, 230)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_ol50g"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(231, 232, 233)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_ii3ha"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(234, 235, 236)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_bxxvj"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(237, 238, 239)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_j6yjc"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(240, 241, 242)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_d4dj8"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(243, 244, 245)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_1wt0h"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(246, 247, 248)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_0xnxo"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(249, 250, 251)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_dxus0"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(252, 253, 254)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_fh3ap"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(255, 256, 257)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_ifqgx"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(258, 259, 260)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_cp3b1"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(261, 262, 263)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_nfk0o"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(264, 265, 266)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_vcpmp"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(267, 268, 269)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_v2bfr"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(270, 271, 272)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_nknpw"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(273, 274, 275)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_341uk"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(276, 277, 278)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_j670c"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(279, 280, 281)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_v11lc"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(282, 283, 284)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_de4s3"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(285, 286, 287)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_3c5c5"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(288, 289, 290)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_abi5j"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(291, 292, 293)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_0vi30"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(294, 295, 296)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_y4fyo"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(297, 298, 299)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_3phwv"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(300, 301, 302)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_r2l1v"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(303, 304, 305)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_3jo87"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(306, 307, 308)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_knkn3"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(309, 310, 311)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_ttdjp"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(312, 313, 314)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_1y2ue"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(315, 316, 317)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_j553f"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(318, 319, 320)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_3q6hd"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(321, 322, 323)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_72niy"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(324, 325, 326)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_e6kka"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(327, 328, 329)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_letun"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(330, 331, 332)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_mqlde"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(333, 334, 335)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_4oq4r"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(336, 337, 338)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_p6jb0"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(339, 340, 341)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_qg2ll"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(342, 343, 344)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_6igtv"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(345, 346, 347)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_km1at"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(348, 349, 350)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_ppfy7"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(351, 352, 353)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_bttnn"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(354, 355, 356)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_wkxuo"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(357, 358, 359)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_tk2st"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(360, 361, 362)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_cgfh4"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(363, 364, 365)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_ychsr"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(366, 367, 368)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_prkaf"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(369, 370, 371)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_gajf8"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(372, 373, 374)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_x4hkq"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(375, 376, 377)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_kkje7"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(378, 379, 380)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_qqkis"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(381, 382, 383)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_m8jrk"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(384, 385, 386)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_1q2uo"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(387, 388, 389)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_3q1ji"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(390, 391, 392)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_imlqg"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(393, 394, 395)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_0p683"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(396, 397, 398)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_b4t1k"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(399, 400, 401)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_hiy8t"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(402, 403, 404)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_ltkhd"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(405, 406, 407)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_kvg0q"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(408, 409, 410)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_1i2mg"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(411, 412, 413)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_13etb"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(414, 415, 416)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_4p5fo"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(417, 418, 419)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_sty56"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(420, 421, 422)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_hf0ul"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(423, 424, 425)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_3hktq"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(426, 427, 428)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_5g8uh"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(429, 430, 431)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_8668u"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(432, 433, 434)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_6s6ll"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(435, 436, 437)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_vs0da"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(438, 439, 440)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_8wejy"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(441, 442, 443)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_af75v"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(444, 445, 446)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_m3vsm"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(447, 448, 449)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_jm2s7"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(450, 451, 452)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_smuit"]
+script = ExtResource("3_jnpf7")
+indexes = PackedInt32Array(453, 454, 455)
+manual_uv = true
+splat_bounds = PackedFloat32Array()
+
+[sub_resource type="Resource" id="Resource_h838r"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(0, 3, 15, 24, 27, 33, 87)
+
+[sub_resource type="Resource" id="Resource_65rkg"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(1, 5, 8, 12)
+
+[sub_resource type="Resource" id="Resource_x1a4m"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(2, 14, 23, 88, 96, 102)
+
+[sub_resource type="Resource" id="Resource_5giqq"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(4, 6, 9, 18, 26, 30, 93)
+
+[sub_resource type="Resource" id="Resource_kqfks"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(7, 13, 20, 21, 90)
+
+[sub_resource type="Resource" id="Resource_ogbgn"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(10, 32, 41, 384, 387, 390)
+
+[sub_resource type="Resource" id="Resource_35equ"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(11, 94, 121, 389, 395, 409)
+
+[sub_resource type="Resource" id="Resource_11wfs"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(16, 84, 89, 104, 111, 114, 117, 126, 129)
+
+[sub_resource type="Resource" id="Resource_32t15"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(17, 28, 37, 86, 386, 388, 393)
+
+[sub_resource type="Resource" id="Resource_qehu4"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(19, 91, 95, 109, 116, 120, 130, 132, 135)
+
+[sub_resource type="Resource" id="Resource_gky5j"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(22, 92, 97, 99, 105, 108)
+
+[sub_resource type="Resource" id="Resource_t23vq"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(25, 31, 35, 39, 195, 200, 204)
+
+[sub_resource type="Resource" id="Resource_85itn"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(29, 34, 36, 192, 198, 201, 207)
+
+[sub_resource type="Resource" id="Resource_rvrpb"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(38, 193, 385, 392, 422)
+
+[sub_resource type="Resource" id="Resource_0vf6y"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(40, 197, 391, 420, 423)
+
+[sub_resource type="Resource" id="Resource_jnq1r"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(42, 48, 57, 60, 150)
+
+[sub_resource type="Resource" id="Resource_spihe"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(43, 46, 59, 142, 149, 154)
+
+[sub_resource type="Resource" id="Resource_k8va7"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(44, 45, 49, 51)
+
+[sub_resource type="Resource" id="Resource_lr4in"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(47, 52, 63, 67, 69, 75, 153)
+
+[sub_resource type="Resource" id="Resource_rd8od"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(50, 53, 54, 61, 66, 72, 156)
+
+[sub_resource type="Resource" id="Resource_lau62"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(55, 74, 83, 396, 401, 402)
+
+[sub_resource type="Resource" id="Resource_x8v8d"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(56, 157, 175, 400, 405, 416)
+
+[sub_resource type="Resource" id="Resource_pi0hg"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(58, 140, 143, 145, 152, 165)
+
+[sub_resource type="Resource" id="Resource_vpyrd"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(62, 151, 158, 166, 172, 174, 183, 186, 189)
+
+[sub_resource type="Resource" id="Resource_puswt"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(64, 148, 155, 159, 164, 169, 173, 180, 185)
+
+[sub_resource type="Resource" id="Resource_tl4pq"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(65, 70, 79, 161, 398, 399, 406)
+
+[sub_resource type="Resource" id="Resource_ji2an"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(68, 73, 77, 81, 237, 242, 246)
+
+[sub_resource type="Resource" id="Resource_13wy1"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(71, 76, 78, 234, 240, 243, 249)
+
+[sub_resource type="Resource" id="Resource_5f3oh"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(80, 235, 397, 404, 434)
+
+[sub_resource type="Resource" id="Resource_5brnx"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(82, 239, 403, 432, 435)
+
+[sub_resource type="Resource" id="Resource_o5h68"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(85, 125, 128, 394, 410, 412)
+
+[sub_resource type="Resource" id="Resource_m8jlc"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(98, 101, 103, 112, 138, 144)
+
+[sub_resource type="Resource" id="Resource_7ikj6"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(100, 107, 139, 141, 147, 162)
+
+[sub_resource type="Resource" id="Resource_buow4"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(106, 110, 115, 119, 163, 170)
+
+[sub_resource type="Resource" id="Resource_nobvn"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(113, 118, 146, 167, 168, 171)
+
+[sub_resource type="Resource" id="Resource_n220y"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(122, 133, 277, 408, 411, 444)
+
+[sub_resource type="Resource" id="Resource_jqtob"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(123, 127, 131, 137, 285, 288)
+
+[sub_resource type="Resource" id="Resource_o5bbt"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(124, 284, 287, 413, 445, 447)
+
+[sub_resource type="Resource" id="Resource_pil1n"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(134, 136, 276, 289, 291, 294)
+
+[sub_resource type="Resource" id="Resource_we46s"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(160, 179, 182, 407, 414, 417)
+
+[sub_resource type="Resource" id="Resource_iixqn"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(176, 187, 331, 415, 419, 450)
+
+[sub_resource type="Resource" id="Resource_55j0t"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(177, 181, 184, 191, 336, 339)
+
+[sub_resource type="Resource" id="Resource_a7wec"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(178, 335, 338, 418, 451, 453)
+
+[sub_resource type="Resource" id="Resource_rbaj2"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(188, 190, 330, 340, 342, 345)
+
+[sub_resource type="Resource" id="Resource_t4nmo"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(194, 202, 217, 421, 425, 426)
+
+[sub_resource type="Resource" id="Resource_pt31o"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(196, 206, 227, 281, 424, 427, 429)
+
+[sub_resource type="Resource" id="Resource_0o3v1"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(199, 205, 209, 210, 219, 225, 300)
+
+[sub_resource type="Resource" id="Resource_1o2lo"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(203, 208, 211, 213, 216, 228, 297)
+
+[sub_resource type="Resource" id="Resource_hdivd"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(212, 215, 220, 222)
+
+[sub_resource type="Resource" id="Resource_3lb0u"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(214, 223, 230, 231, 303)
+
+[sub_resource type="Resource" id="Resource_ly585"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(218, 283, 298, 428, 431, 448)
+
+[sub_resource type="Resource" id="Resource_atau6"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(221, 224, 233, 301, 306, 312)
+
+[sub_resource type="Resource" id="Resource_diop3"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(226, 279, 293, 295, 302, 314, 323, 324, 327)
+
+[sub_resource type="Resource" id="Resource_fvk3w"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(229, 282, 286, 290, 296, 299, 304, 319, 326)
+
+[sub_resource type="Resource" id="Resource_ui086"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(232, 305, 307, 309, 315, 318)
+
+[sub_resource type="Resource" id="Resource_skj6s"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(236, 244, 253, 433, 437, 438)
+
+[sub_resource type="Resource" id="Resource_c5do1"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(238, 248, 272, 371, 436, 439, 441)
+
+[sub_resource type="Resource" id="Resource_mvsol"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(241, 247, 251, 262, 266, 270, 366)
+
+[sub_resource type="Resource" id="Resource_l068l"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(245, 250, 252, 257, 263, 274, 363)
+
+[sub_resource type="Resource" id="Resource_tiesk"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(254, 334, 364, 440, 443, 454)
+
+[sub_resource type="Resource" id="Resource_kqlm6"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(255, 258, 267, 273, 348)
+
+[sub_resource type="Resource" id="Resource_rnb1h"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(256, 260, 261, 264)
+
+[sub_resource type="Resource" id="Resource_nrjag"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(259, 265, 269, 355, 362, 367)
+
+[sub_resource type="Resource" id="Resource_50p4b"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(268, 350, 353, 356, 358, 375)
+
+[sub_resource type="Resource" id="Resource_ku5ch"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(271, 344, 346, 361, 368, 369, 374, 380, 383)
+
+[sub_resource type="Resource" id="Resource_0dutx"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(275, 333, 337, 341, 347, 349, 365, 376, 382)
+
+[sub_resource type="Resource" id="Resource_dt17n"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(278, 280, 292, 430, 446, 449)
+
+[sub_resource type="Resource" id="Resource_7n6x3"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(308, 311, 313, 321, 351, 357)
+
+[sub_resource type="Resource" id="Resource_drh5x"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(310, 317, 352, 354, 360, 372)
+
+[sub_resource type="Resource" id="Resource_213me"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(316, 320, 325, 329, 373, 378)
+
+[sub_resource type="Resource" id="Resource_qt2s6"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(322, 328, 359, 377, 379, 381)
+
+[sub_resource type="Resource" id="Resource_j1cac"]
+script = ExtResource("5_q1arn")
+indices = PackedInt32Array(332, 343, 370, 442, 452, 455)
+
+[sub_resource type="Resource" id="Resource_jdmpu"]
+script = ExtResource("4_f8w5r")
+positions = PackedVector3Array(-1.555635, -3.6, -1.555635, -1.7443651, -3.6, -1.1, -1.7443651, 0, -1.1, -1.555635, -3.6, -1.555635, -1.4672465, -3.6, -1.4672465, -1.7443651, -3.6, -1.1, -1.4672465, -3.6, -1.4672465, -1.6193651, -3.6, -1.1, -1.7443651, -3.6, -1.1, -1.4672465, -3.6, -1.4672465, -1.1, -3.56, -1.6193651, -1.1, 0.03999996, -1.6193651, -1.7443651, -3.6, -1.1, -1.6193651, -3.6, -1.1, -1.7443651, 0, -1.1, -1.555635, -3.6, -1.555635, -1.555635, 3.6, -1.555635, -1.1, -3.56, -1.7443651, -1.4672465, -3.6, -1.4672465, -1.4672465, 3.6, -1.4672465, -1.6193651, -3.6, -1.1, -1.6193651, -3.6, -1.1, -1.6193651, 0, -1.1, -1.7443651, 0, -1.1, -1.555635, -3.6, -1.555635, -3.811713e-16, -3.6, -2.075, -1.4672465, -3.6, -1.4672465, -1.555635, -3.6, -1.555635, -1.1, -3.56, -1.7443651, -4.0413345e-16, -3.6, -2.2, -1.4672465, -3.6, -1.4672465, -3.811713e-16, -3.6, -2.075, -1.1, -3.56, -1.6193651, -1.555635, -3.6, -1.555635, -4.0413345e-16, -3.6, -2.2, -3.811713e-16, -3.6, -2.075, -4.0413345e-16, -3.6, -2.2, -1.1, -3.56, -1.7443651, -4.0413345e-16, -3.56, -2.2, -3.811713e-16, -3.6, -2.075, -3.811713e-16, -3.56, -2.075, -1.1, -3.56, -1.6193651, -1.8272079, -3.6, 0.9, -1.7022078, 0, 0.9, -1.7022078, -3.6, 0.9, -1.7022078, -3.6, 0.9, -1.7022078, 0, 0.9, -1.4672465, -3.6, 1.4672465, -1.8272079, -3.6, 0.9, -1.7022078, -3.6, 0.9, -1.555635, -3.6, 1.555635, -1.7022078, -3.6, 0.9, -1.4672465, -3.6, 1.4672465, -1.555635, -3.6, 1.555635, -1.555635, -3.6, 1.555635, -1.1, -3.56, 1.7443651, -1.1, 0.03999996, 1.7443651, -1.8272079, -3.6, 0.9, -1.8272079, 0, 0.9, -1.7022078, 0, 0.9, -1.8272079, -3.6, 0.9, -1.555635, -3.6, 1.555635, -1.555635, 3.6, 1.555635, -1.4672465, -3.6, 1.4672465, -1.4672465, 3.6, 1.4672465, -1.1, -3.56, 1.6193651, -1.555635, -3.6, 1.555635, -1.4672465, -3.6, 1.4672465, 1.3471115e-16, -3.6, 2.2, -1.4672465, -3.6, 1.4672465, -1.1, -3.56, 1.6193651, 1.270571e-16, -3.6, 2.075, -1.555635, -3.6, 1.555635, 1.3471115e-16, -3.6, 2.2, -1.1, -3.56, 1.7443651, -1.4672465, -3.6, 1.4672465, 1.270571e-16, -3.6, 2.075, 1.3471115e-16, -3.6, 2.2, 1.270571e-16, -3.6, 2.075, -1.1, -3.56, 1.6193651, 1.270571e-16, -3.56, 2.075, 1.3471115e-16, -3.6, 2.2, 1.3471115e-16, -3.56, 2.2, -1.1, -3.56, 1.7443651, -1.555635, 3.6, -1.555635, -1.1, 0.03999996, -1.7443651, -1.1, -3.56, -1.7443651, -1.555635, -3.6, -1.555635, -1.7443651, 0, -1.1, -1.555635, 3.6, -1.555635, -1.6193651, -3.6, -1.1, -1.4672465, 3.6, -1.4672465, -1.6193651, 0, -1.1, -1.4672465, -3.6, -1.4672465, -1.1, 0.03999996, -1.6193651, -1.4672465, 3.6, -1.4672465, -1.7443651, 0, -1.1, -1.6193651, 0, -1.1, -2.2, 0, 2.694223e-16, -1.6193651, 0, -1.1, -2.075, 0, 2.541142e-16, -2.2, 0, 2.694223e-16, -1.7443651, 0, -1.1, -2.2, 0, 2.694223e-16, -1.555635, 3.6, -1.555635, -1.6193651, 0, -1.1, -2.075, 3.6, 2.541142e-16, -2.075, 0, 2.541142e-16, -1.6193651, 0, -1.1, -1.4672465, 3.6, -1.4672465, -2.075, 3.6, 2.541142e-16, -1.555635, 3.6, -1.555635, -2.2, 0, 2.694223e-16, -2.2, 3.6, 2.694223e-16, -1.555635, 3.6, -1.555635, -2.075, 3.6, 2.541142e-16, -1.4672465, 3.6, -1.4672465, -1.555635, 3.6, -1.555635, -2.2, 3.6, 2.694223e-16, -2.075, 3.6, 2.541142e-16, -1.4672465, 3.6, -1.4672465, -1.1, 0.03999996, -1.6193651, -3.811713e-16, 0.03999996, -2.075, -4.0413345e-16, 3.6, -2.2, -4.0413345e-16, 0.03999996, -2.2, -1.1, 0.03999996, -1.7443651, -1.555635, 3.6, -1.555635, -4.0413345e-16, 3.6, -2.2, -1.1, 0.03999996, -1.7443651, -1.555635, 3.6, -1.555635, -1.4672465, 3.6, -1.4672465, -4.0413345e-16, 3.6, -2.2, -1.4672465, 3.6, -1.4672465, -3.811713e-16, 0.03999996, -2.075, -3.811713e-16, 3.6, -2.075, -1.4672465, 3.6, -1.4672465, -3.811713e-16, 3.6, -2.075, -4.0413345e-16, 3.6, -2.2, -2.2, 0, 2.694223e-16, -2.075, 0, 2.541142e-16, -1.8272079, 0, 0.9, -2.075, 0, 2.541142e-16, -1.7022078, 0, 0.9, -1.8272079, 0, 0.9, -2.2, 0, 2.694223e-16, -1.8272079, 0, 0.9, -2.2, 3.6, 2.694223e-16, -2.075, 0, 2.541142e-16, -1.4672465, 3.6, 1.4672465, -1.7022078, 0, 0.9, -1.8272079, -3.6, 0.9, -1.555635, 3.6, 1.555635, -1.8272079, 0, 0.9, -1.4672465, -3.6, 1.4672465, -1.7022078, 0, 0.9, -1.4672465, 3.6, 1.4672465, -1.555635, -3.6, 1.555635, -1.1, 0.03999996, 1.7443651, -1.555635, 3.6, 1.555635, -1.4672465, 3.6, 1.4672465, -1.1, 0.03999996, 1.6193651, -1.1, -3.56, 1.6193651, -2.075, 0, 2.541142e-16, -2.075, 3.6, 2.541142e-16, -1.4672465, 3.6, 1.4672465, -1.8272079, 0, 0.9, -1.555635, 3.6, 1.555635, -2.2, 3.6, 2.694223e-16, -2.2, 3.6, 2.694223e-16, -1.4672465, 3.6, 1.4672465, -2.075, 3.6, 2.541142e-16, -2.2, 3.6, 2.694223e-16, -1.555635, 3.6, 1.555635, -1.4672465, 3.6, 1.4672465, -1.555635, 3.6, 1.555635, -1.1, 0.03999996, 1.7443651, 1.3471115e-16, 0.03999996, 2.2, 1.270571e-16, 3.6, 2.075, 1.270571e-16, 0.03999996, 2.075, -1.1, 0.03999996, 1.6193651, -1.4672465, 3.6, 1.4672465, 1.270571e-16, 3.6, 2.075, -1.1, 0.03999996, 1.6193651, -1.555635, 3.6, 1.555635, 1.270571e-16, 3.6, 2.075, -1.4672465, 3.6, 1.4672465, -1.555635, 3.6, 1.555635, 1.3471115e-16, 0.03999996, 2.2, 1.3471115e-16, 3.6, 2.2, -1.555635, 3.6, 1.555635, 1.3471115e-16, 3.6, 2.2, 1.270571e-16, 3.6, 2.075, -4.0413345e-16, -3.6, -2.2, -4.0413345e-16, -3.56, -2.2, 0.9, -3.56, -1.8272079, -3.811713e-16, -3.6, -2.075, 0.9, -3.56, -1.7022078, -3.811713e-16, -3.56, -2.075, -4.0413345e-16, -3.6, -2.2, 1.4672465, -3.6, -1.4672465, -3.811713e-16, -3.6, -2.075, -4.0413345e-16, -3.6, -2.2, 0.9, -3.56, -1.8272079, 1.555635, -3.6, -1.555635, -3.811713e-16, -3.6, -2.075, 1.4672465, -3.6, -1.4672465, 0.9, -3.56, -1.7022078, -4.0413345e-16, -3.6, -2.2, 1.555635, -3.6, -1.555635, 1.4672465, -3.6, -1.4672465, 1.4672465, -3.6, -1.4672465, 1.555635, -3.6, -1.555635, 1.6193651, -3.6, -1.1, 1.555635, -3.6, -1.555635, 1.7443651, -3.6, -1.1, 1.6193651, -3.6, -1.1, 1.555635, -3.6, -1.555635, 0.9, -3.56, -1.8272079, 0.9, 0.03999996, -1.8272079, 1.4672465, -3.6, -1.4672465, 1.6193651, -3.6, -1.1, 1.6193651, 0, -1.1, 1.6193651, -3.6, -1.1, 1.7443651, -3.6, -1.1, 1.6193651, 0, -1.1, 1.4672465, -3.6, -1.4672465, 1.4672465, 3.6, -1.4672465, 0.9, -3.56, -1.7022078, 1.555635, -3.6, -1.555635, 1.555635, 3.6, -1.555635, 1.7443651, -3.6, -1.1, 1.7443651, -3.6, -1.1, 1.7443651, 0, -1.1, 1.6193651, 0, -1.1, 1.270571e-16, -3.6, 2.075, 1.270571e-16, -3.56, 2.075, 0.9, -3.56, 1.7022078, 1.3471115e-16, -3.6, 2.2, 0.9, -3.56, 1.8272079, 1.3471115e-16, -3.56, 2.2, 1.270571e-16, -3.6, 2.075, 1.555635, -3.6, 1.555635, 1.3471115e-16, -3.6, 2.2, 1.270571e-16, -3.6, 2.075, 0.9, -3.56, 1.7022078, 1.4672465, -3.6, 1.4672465, 1.3471115e-16, -3.6, 2.2, 1.555635, -3.6, 1.555635, 0.9, -3.56, 1.8272079, 1.270571e-16, -3.6, 2.075, 1.4672465, -3.6, 1.4672465, 1.555635, -3.6, 1.555635, 1.4672465, -3.6, 1.4672465, 0.9, -3.56, 1.7022078, 0.9, 0.03999996, 1.7022078, 1.7022078, -3.6, 0.9, 1.8272079, -3.6, 0.9, 1.4672465, -3.6, 1.4672465, 1.7022078, -3.6, 0.9, 1.8272079, 0, 0.9, 1.8272079, -3.6, 0.9, 1.8272079, -3.6, 0.9, 1.555635, -3.6, 1.555635, 1.4672465, -3.6, 1.4672465, 1.8272079, -3.6, 0.9, 1.8272079, 0, 0.9, 1.555635, -3.6, 1.555635, 1.7022078, -3.6, 0.9, 1.7022078, 0, 0.9, 1.8272079, 0, 0.9, 1.555635, -3.6, 1.555635, 1.555635, 3.6, 1.555635, 0.9, -3.56, 1.8272079, 1.7022078, -3.6, 0.9, 1.4672465, -3.6, 1.4672465, 1.4672465, 3.6, 1.4672465, -3.811713e-16, 3.6, -2.075, -3.811713e-16, 0.03999996, -2.075, 0.9, 0.03999996, -1.7022078, 1.4672465, 3.6, -1.4672465, 0.9, 0.03999996, -1.7022078, 0.9, -3.56, -1.7022078, 1.555635, 3.6, -1.555635, 0.9, 0.03999996, -1.8272079, -4.0413345e-16, 0.03999996, -2.2, -4.0413345e-16, 3.6, -2.2, 1.555635, 3.6, -1.555635, -4.0413345e-16, 0.03999996, -2.2, -4.0413345e-16, 3.6, -2.2, -3.811713e-16, 3.6, -2.075, 1.555635, 3.6, -1.555635, -3.811713e-16, 3.6, -2.075, 0.9, 0.03999996, -1.7022078, 1.4672465, 3.6, -1.4672465, -3.811713e-16, 3.6, -2.075, 1.4672465, 3.6, -1.4672465, 1.555635, 3.6, -1.555635, 1.555635, -3.6, -1.555635, 0.9, 0.03999996, -1.8272079, 1.555635, 3.6, -1.555635, 1.4672465, -3.6, -1.4672465, 1.6193651, 0, -1.1, 1.4672465, 3.6, -1.4672465, 1.7443651, -3.6, -1.1, 1.555635, 3.6, -1.555635, 1.7443651, 0, -1.1, 1.6193651, 0, -1.1, 1.7443651, 0, -1.1, 2.075, 0, -2.541142e-16, 1.7443651, 0, -1.1, 2.2, 0, -2.694223e-16, 2.075, 0, -2.541142e-16, 1.6193651, 0, -1.1, 2.075, 0, -2.541142e-16, 1.4672465, 3.6, -1.4672465, 1.7443651, 0, -1.1, 2.2, 3.6, -5.388446e-16, 2.2, 0, -2.694223e-16, 1.7443651, 0, -1.1, 1.555635, 3.6, -1.555635, 2.2, 3.6, -5.388446e-16, 2.075, 0, -2.541142e-16, 2.075, 3.6, 0, 1.4672465, 3.6, -1.4672465, 1.4672465, 3.6, -1.4672465, 2.2, 3.6, -5.388446e-16, 1.555635, 3.6, -1.555635, 1.4672465, 3.6, -1.4672465, 2.075, 3.6, 0, 2.2, 3.6, -5.388446e-16, 1.3471115e-16, 3.6, 2.2, 1.3471115e-16, 0.03999996, 2.2, 0.9, 0.03999996, 1.8272079, 1.4672465, 3.6, 1.4672465, 0.9, 0.03999996, 1.7022078, 1.270571e-16, 0.03999996, 2.075, 1.270571e-16, 3.6, 2.075, 1.4672465, 3.6, 1.4672465, 1.270571e-16, 0.03999996, 2.075, 1.270571e-16, 3.6, 2.075, 1.3471115e-16, 3.6, 2.2, 1.4672465, 3.6, 1.4672465, 1.3471115e-16, 3.6, 2.2, 0.9, 0.03999996, 1.8272079, 1.555635, 3.6, 1.555635, 1.3471115e-16, 3.6, 2.2, 1.555635, 3.6, 1.555635, 1.4672465, 3.6, 1.4672465, 1.7022078, -3.6, 0.9, 1.4672465, 3.6, 1.4672465, 1.7022078, 0, 0.9, 2.075, 0, -2.541142e-16, 2.2, 0, -2.694223e-16, 1.7022078, 0, 0.9, 2.2, 0, -2.694223e-16, 1.8272079, 0, 0.9, 1.7022078, 0, 0.9, 2.075, 0, -2.541142e-16, 1.7022078, 0, 0.9, 2.075, 3.6, 0, 2.2, 0, -2.694223e-16, 1.555635, 3.6, 1.555635, 1.8272079, 0, 0.9, 1.4672465, -3.6, 1.4672465, 0.9, 0.03999996, 1.7022078, 1.4672465, 3.6, 1.4672465, 1.555635, -3.6, 1.555635, 1.8272079, 0, 0.9, 1.555635, 3.6, 1.555635, 1.555635, 3.6, 1.555635, 0.9, 0.03999996, 1.8272079, 0.9, -3.56, 1.8272079, 2.2, 0, -2.694223e-16, 2.2, 3.6, -5.388446e-16, 1.555635, 3.6, 1.555635, 1.7022078, 0, 0.9, 1.4672465, 3.6, 1.4672465, 2.075, 3.6, 0, 2.2, 3.6, -5.388446e-16, 2.075, 3.6, 0, 1.555635, 3.6, 1.555635, 2.075, 3.6, 0, 1.4672465, 3.6, 1.4672465, 1.555635, 3.6, 1.555635, -1.1, -3.56, -1.6193651, -4.0413345e-16, -3.56, -2.2, -1.1, -3.56, -1.7443651, -1.1, -3.56, -1.6193651, -1.1, -3.56, -1.7443651, -1.1, 0.03999996, -1.6193651, -1.1, -3.56, -1.6193651, -3.811713e-16, -3.56, -2.075, -4.0413345e-16, -3.56, -2.2, -1.1, -3.56, -1.7443651, -1.1, 0.03999996, -1.7443651, -1.1, 0.03999996, -1.6193651, -1.1, -3.56, 1.7443651, 1.270571e-16, -3.56, 2.075, -1.1, -3.56, 1.6193651, -1.1, -3.56, 1.6193651, -1.1, 0.03999996, 1.7443651, -1.1, -3.56, 1.7443651, -1.1, -3.56, 1.7443651, 1.3471115e-16, -3.56, 2.2, 1.270571e-16, -3.56, 2.075, -1.1, 0.03999996, 1.7443651, -1.1, -3.56, 1.6193651, -1.1, 0.03999996, 1.6193651, -3.811713e-16, 0.03999996, -2.075, -1.1, 0.03999996, -1.6193651, -1.1, 0.03999996, -1.7443651, -3.811713e-16, 0.03999996, -2.075, -1.1, 0.03999996, -1.7443651, -4.0413345e-16, 0.03999996, -2.2, -1.1, 0.03999996, 1.6193651, 1.3471115e-16, 0.03999996, 2.2, -1.1, 0.03999996, 1.7443651, -1.1, 0.03999996, 1.6193651, 1.270571e-16, 0.03999996, 2.075, 1.3471115e-16, 0.03999996, 2.2, -3.811713e-16, -3.56, -2.075, 0.9, -3.56, -1.8272079, -4.0413345e-16, -3.56, -2.2, -3.811713e-16, -3.56, -2.075, 0.9, -3.56, -1.7022078, 0.9, -3.56, -1.8272079, 0.9, -3.56, -1.8272079, 0.9, -3.56, -1.7022078, 0.9, 0.03999996, -1.8272079, 0.9, -3.56, -1.7022078, 0.9, 0.03999996, -1.7022078, 0.9, 0.03999996, -1.8272079, 1.3471115e-16, -3.56, 2.2, 0.9, -3.56, 1.7022078, 1.270571e-16, -3.56, 2.075, 1.3471115e-16, -3.56, 2.2, 0.9, -3.56, 1.8272079, 0.9, -3.56, 1.7022078, 0.9, -3.56, 1.7022078, 0.9, -3.56, 1.8272079, 0.9, 0.03999996, 1.7022078, 0.9, -3.56, 1.8272079, 0.9, 0.03999996, 1.8272079, 0.9, 0.03999996, 1.7022078, -3.811713e-16, 0.03999996, -2.075, -4.0413345e-16, 0.03999996, -2.2, 0.9, 0.03999996, -1.7022078, -4.0413345e-16, 0.03999996, -2.2, 0.9, 0.03999996, -1.8272079, 0.9, 0.03999996, -1.7022078, 1.3471115e-16, 0.03999996, 2.2, 1.270571e-16, 0.03999996, 2.075, 0.9, 0.03999996, 1.8272079, 1.270571e-16, 0.03999996, 2.075, 0.9, 0.03999996, 1.7022078, 0.9, 0.03999996, 1.8272079)
+textures0 = PackedVector2Array(0.34872776, 0, 0.8419035, 0, 0.8419035, 3.6, 0.6443651, 0.6443651, 0.7327535, 0.7327535, 0.4556349, 1.1, 0.7327535, 0.7327535, 0.580635, 1.1, 0.4556349, 1.1, 0.44439852, 0, 0.8419033, 0.03999996, 0.8419033, 3.6399999, 6.044365, 0, 5.919365, 0, 6.044365, 3.6, -0.59531575, 0, -0.59531575, 7.2, -1.0884916, 0.03999996, 0.67697585, 0, 0.67697585, 7.2, 1.0744807, 0, 5.919365, 0, 5.919365, 3.6, 6.044365, 3.6, 0.6443651, 0.6443651, 2.2, 0.125, 0.7327535, 0.7327535, -0.59531575, 0, -1.0884916, 0.03999996, -2.279123, 0, 0.44439852, 0, 2.0325348, 0, 0.8419033, 0.03999996, 0.6443651, 0.6443651, 2.2, 0, 2.2, 0.125, -2.279123, 0, -1.0884916, 0.03999996, -2.279123, 0.03999996, 2.0325348, 0, 2.0325348, 0.03999996, 0.8419033, 0.03999996, 6.1272078, 0, 6.0022078, 3.6, 6.0022078, 0, 3.0066879, 0, 3.0066879, 3.6, 3.6206713, 0, 0.37279218, 3.1, 0.49779227, 3.1, 0.6443651, 3.755635, 0.49779227, 3.1, 0.7327535, 3.6672466, 0.6443651, 3.755635, 0.34872776, 0, 0.8419035, 0.03999996, 0.8419035, 3.6399999, 6.1272078, 0, 6.1272078, 3.6, 6.0022078, 3.6, 2.7601001, 0, 3.4697545, 0, 3.4697545, 7.2, -0.67697585, 0, -0.67697585, 7.2, -1.0744807, 0.03999996, 0.6443651, 3.755635, 0.7327535, 3.6672466, 2.2, 4.4, -0.67697585, 0, -1.0744807, 0.03999996, -2.2651122, 0, 0.34872776, 0, 2.032535, 0, 0.8419035, 0.03999996, 0.7327535, 3.6672466, 2.2, 4.275, 2.2, 4.4, -2.2651122, 0, -1.0744807, 0.03999996, -2.2651122, 0.03999996, 2.032535, 0, 2.032535, 0.03999996, 0.8419035, 0.03999996, -0.59531575, 7.2, -1.0884916, 3.6399999, -1.0884916, 0.03999996, 0.34872776, 0, 0.8419035, 3.6, 0.34872776, 7.2, 1.0744807, 0, 0.67697585, 7.2, 1.0744807, 3.6, 0.44439852, 0, 0.8419033, 3.6399999, 0.44439852, 7.2, 0, 6.044365, 0, 5.919365, 1.1, 6.5, 0, 5.919365, 1.1, 6.375, 1.1, 6.5, 0.8419035, 3.6, 2.032535, 3.6, 0.34872776, 7.2, 1.0744807, 3.6, 2.2651122, 7.2, 2.2651122, 3.6, 1.0744807, 3.6, 0.67697585, 7.2, 2.2651122, 7.2, 0.34872776, 7.2, 2.032535, 3.6, 2.032535, 7.2, 0.6443651, 0.6443651, 0.125, 2.2, 0.7327535, 0.7327535, 0.6443651, 0.6443651, 0, 2.2, 0.125, 2.2, 0.44439852, 7.2, 0.8419033, 3.6399999, 2.0325348, 3.6399999, -2.279123, 7.2, -2.279123, 3.6399999, -1.0884916, 3.6399999, -0.59531575, 7.2, -2.279123, 7.2, -1.0884916, 3.6399999, 0.6443651, 0.6443651, 0.7327535, 0.7327535, 2.2, 0, 0.44439852, 7.2, 2.0325348, 3.6399999, 2.0325348, 7.2, 0.7327535, 0.7327535, 2.2, 0.125, 2.2, 0, 1.1, 6.5, 1.1, 6.375, 2, 6.1272078, 1.1, 6.375, 2, 6.0022078, 2, 6.1272078, 1.7859471, 3.6, 2.7601001, 3.6, 1.7859471, 7.2, 2.0325348, 3.6, 3.6206713, 7.2, 3.0066879, 3.6, 2.7601001, 0, 3.4697545, 7.2, 2.7601001, 3.6, 3.6206713, 0, 3.0066879, 3.6, 3.6206713, 7.2, 0.34872776, 0, 0.8419035, 3.6399999, 0.34872776, 7.2, -0.67697585, 7.2, -1.0744807, 3.6399999, -1.0744807, 0.03999996, 2.0325348, 3.6, 2.0325348, 7.2, 3.6206713, 7.2, 2.7601001, 3.6, 3.4697545, 7.2, 1.7859471, 7.2, 0, 2.2, 0.7327535, 3.6672466, 0.125, 2.2, 0, 2.2, 0.6443651, 3.755635, 0.7327535, 3.6672466, 0.34872776, 7.2, 0.8419035, 3.6399999, 2.032535, 3.6399999, -2.2651122, 7.2, -2.2651122, 3.6399999, -1.0744807, 3.6399999, -0.67697585, 7.2, -2.2651122, 7.2, -1.0744807, 3.6399999, 0.6443651, 3.755635, 2.2, 4.275, 0.7327535, 3.6672466, 0.34872776, 7.2, 2.032535, 3.6399999, 2.032535, 7.2, 0.6443651, 3.755635, 2.2, 4.4, 2.2, 4.275, -2.032535, 0, -2.032535, 0.03999996, -3.006688, 0.03999996, 1.7999575, 0, 2.7741106, 0.03999996, 1.7999575, 0.03999996, 2.2, 0, 3.6672466, 0.7327535, 2.2, 0.125, -2.032535, 0, -3.006688, 0.03999996, -3.7163424, 0, 1.7999575, 0, 3.388094, 0, 2.7741106, 0.03999996, 2.2, 0, 3.755635, 0.6443651, 3.6672466, 0.7327535, 3.6672466, 0.7327535, 3.755635, 0.6443651, 3.819365, 1.1, 3.755635, 0.6443651, 3.9443653, 1.1, 3.819365, 1.1, -3.7163424, 0, -3.006688, 0.03999996, -3.006688, 3.6399999, 0.44439852, 0, 0.8419033, 0, 0.8419033, 3.6, 2.680635, 0, 2.555635, 0, 2.680635, 3.6, 3.388094, 0, 3.388094, 7.2, 2.7741106, 0.03999996, 0.59531575, 0, 0.59531575, 7.2, 1.0884916, 0, 2.555635, 0, 2.555635, 3.6, 2.680635, 3.6, -2.0325348, 0, -2.0325348, 0.03999996, -3.0066879, 0.03999996, 1.7859471, 0, 2.7601001, 0.03999996, 1.7859471, 0.03999996, 2.2, 4.275, 3.755635, 3.755635, 2.2, 4.4, -2.0325348, 0, -3.0066879, 0.03999996, -3.6206713, 0, 1.7859471, 0, 3.4697545, 0, 2.7601001, 0.03999996, 2.2, 4.275, 3.6672466, 3.6672466, 3.755635, 3.755635, -3.6206713, 0, -3.0066879, 0.03999996, -3.0066879, 3.6399999, 3.9022079, 3.1, 4.027208, 3.1, 3.6672466, 3.6672466, 2.5977924, 0, 2.4727921, 3.6, 2.4727921, 0, 4.027208, 3.1, 3.755635, 3.755635, 3.6672466, 3.6672466, 3.006688, 0, 3.006688, 3.6, 3.7163424, 0, 2.5977924, 0, 2.5977924, 3.6, 2.4727921, 3.6, 3.4697545, 0, 3.4697545, 7.2, 2.7601001, 0.03999996, 2.7741106, 0, 3.388094, 0, 3.388094, 7.2, 1.7999575, 7.2, 1.7999575, 3.6399999, 2.7741106, 3.6399999, 3.388094, 7.2, 2.7741106, 3.6399999, 2.7741106, 0.03999996, -3.7163424, 7.2, -3.006688, 3.6399999, -2.032535, 3.6399999, -2.032535, 7.2, -3.7163424, 7.2, -2.032535, 3.6399999, 2.2, 0, 2.2, 0.125, 3.755635, 0.6443651, 1.7999575, 7.2, 2.7741106, 3.6399999, 3.388094, 7.2, 2.2, 0.125, 3.6672466, 0.7327535, 3.755635, 0.6443651, -3.7163424, 0, -3.006688, 3.6399999, -3.7163424, 7.2, 0.44439852, 0, 0.8419033, 3.6, 0.44439852, 7.2, 1.0884916, 0, 0.59531575, 7.2, 1.0884916, 3.6, 0, 2.680635, 0, 2.555635, 1.1, 2.2250001, 0, 2.555635, 1.1, 2.1000001, 1.1, 2.2250001, 0.8419033, 3.6, 2.0325348, 3.6, 0.44439852, 7.2, 1.0884916, 3.6, 2.279123, 7.2, 2.279123, 3.6, 1.0884916, 3.6, 0.59531575, 7.2, 2.279123, 7.2, 2.0325348, 3.6, 2.0325348, 7.2, 0.44439852, 7.2, 3.6672466, 0.7327535, 4.4, 2.2, 3.755635, 0.6443651, 3.6672466, 0.7327535, 4.275, 2.2, 4.4, 2.2, 1.7859471, 7.2, 1.7859471, 3.6399999, 2.7601001, 3.6399999, -3.6206713, 7.2, -3.0066879, 3.6399999, -2.0325348, 3.6399999, -2.0325348, 7.2, -3.6206713, 7.2, -2.0325348, 3.6399999, 2.2, 4.275, 2.2, 4.4, 3.6672466, 3.6672466, 1.7859471, 7.2, 2.7601001, 3.6399999, 3.4697545, 7.2, 2.2, 4.4, 3.755635, 3.755635, 3.6672466, 3.6672466, 2.7741106, 0, 3.388094, 7.2, 2.7741106, 3.6, 1.1, 2.2250001, 1.1, 2.1000001, 2, 2.5977924, 1.1, 2.1000001, 2, 2.4727921, 2, 2.5977924, 1.7999575, 3.6, 2.7741106, 3.6, 1.7999575, 7.2, 2.032535, 3.6, 3.7163424, 7.2, 3.006688, 3.6, -3.6206713, 0, -3.0066879, 3.6399999, -3.6206713, 7.2, 3.7163424, 0, 3.006688, 3.6, 3.7163424, 7.2, 3.4697545, 7.2, 2.7601001, 3.6399999, 2.7601001, 0.03999996, 2.032535, 3.6, 2.032535, 7.2, 3.7163424, 7.2, 2.7741106, 3.6, 3.388094, 7.2, 1.7999575, 7.2, 4.4, 2.2, 4.275, 2.2, 3.755635, 3.755635, 4.275, 2.2, 3.6672466, 3.6672466, 3.755635, 3.755635, 0, 2.880635, 1.1, 2.3, 0, 2.7556348, 2.880635, 0, 2.7556348, 0, 2.880635, 3.6, 0, 2.880635, 1.1, 2.425, 1.1, 2.3, 2.7556348, 0, 2.7556348, 3.6, 2.880635, 3.6, 0, 6.244365, 1.1, 6.575, 0, 6.119365, 6.119365, 0, 6.244365, 3.6, 6.244365, 0, 0, 6.244365, 1.1, 6.7, 1.1, 6.575, 6.244365, 3.6, 6.119365, 0, 6.119365, 3.6, 1.1, 2.425, 0, 2.880635, 0, 2.7556348, 1.1, 2.425, 0, 2.7556348, 1.1, 2.3, 0, 6.119365, 1.1, 6.7, 0, 6.244365, 0, 6.119365, 1.1, 6.575, 1.1, 6.7, 1.1, 2.425, 2, 2.6727922, 1.1, 2.3, 1.1, 2.425, 2, 2.7977922, 2, 2.6727922, 2.6727922, 0, 2.7977922, 0, 2.6727922, 3.6, 2.7977922, 0, 2.7977922, 3.6, 2.6727922, 3.6, 1.1, 6.7, 2, 6.2022076, 1.1, 6.575, 1.1, 6.7, 2, 6.327208, 2, 6.2022076, 6.2022076, 0, 6.327208, 0, 6.2022076, 3.6, 6.327208, 0, 6.327208, 3.6, 6.2022076, 3.6, 1.1, 2.425, 1.1, 2.3, 2, 2.7977922, 1.1, 2.3, 2, 2.6727922, 2, 2.7977922, 1.1, 6.7, 1.1, 6.575, 2, 6.327208, 1.1, 6.575, 2, 6.2022076, 2, 6.327208)
+textures1 = PackedVector2Array()
+colors = PackedColorArray()
+tangents = PackedFloat32Array(-0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, -1, 0, -1.5259022e-05, 1, -1, 0, -1.5259022e-05, 1, -1, 0, -1.5259022e-05, 1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -1, 0, -1.5259022e-05, 1, -1, 0, -1.5259022e-05, 1, -1, 0, -1.5259022e-05, 1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, -1, 0, -4.5778463e-05, -1, -1, 0, -4.5778463e-05, -1, -1, 0, -4.5778463e-05, -1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, -1, 0, -4.5778463e-05, -1, -1, 0, -4.5778463e-05, -1, -1, 0, -4.5778463e-05, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, -1, 0, -1.5259022e-05, 1, -1, 0, -1.5259022e-05, 1, -1, 0, -1.5259022e-05, 1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, -1, 0, -1.5259022e-05, 1, -1, 0, -1.5259022e-05, 1, -1, 0, -1.5259022e-05, 1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 1, 0, -4.5778463e-05, -1, 1, 3.0518975e-05, -1.5259488e-05, -1, 1, 0, -4.5778463e-05, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 1, 0, -4.5778463e-05, -1, 1, 3.0518975e-05, -1.5259488e-05, -1, 1, 3.0518975e-05, -1.5259488e-05, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 3.0518975e-05, -1.5259488e-05, -1, -1, 0, -4.5778463e-05, -1, -1, 0, -4.5778463e-05, -1, -1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 3.0518975e-05, -1.5259488e-05, -1, 1, 3.0518975e-05, -1.5259488e-05, -1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -1, 0, -4.5778463e-05, -1, -1, 0, -4.5778463e-05, -1, -1, 0, -4.5778463e-05, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 0.9238883, 5.981187e-05, 0.38266218, -1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, -0.92387706, 0, -0.3826894, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.3826481, -1.9936559e-05, 0.9238942, 1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 0.38266218, 5.981187e-05, 0.9238883, -1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.92390823, 5.9810587e-05, 0.38261417, -1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, 0.92387706, 0, -0.3826894, -1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38269633, -1.9936988e-05, 0.9238742, 1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, -0.38271043, 5.9813166e-05, 0.92386836, -1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, -1.5259255e-05, -1.5259255e-05, 1, 1, -1.5259255e-05, -1.5259255e-05, 1, 1, -1.5259255e-05, -1.5259255e-05, 1, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, -1.5259255e-05, -1.5259255e-05, 1, 1, -1.5259255e-05, -1.5259255e-05, 1, 1, -1.5259255e-05, -1.5259255e-05, 1, 1, 1, -1.5259255e-05, 1.5259255e-05, 1, 1, -1.5259255e-05, 1.5259255e-05, 1, 1, -1.5259255e-05, 1.5259255e-05, 1, -1.5259255e-05, -1.5259255e-05, 1, 1, -1.5259255e-05, -1.5259255e-05, 1, 1, -1.5259255e-05, -1.5259255e-05, 1, 1, 1, -1.5259255e-05, 1.5259255e-05, 1, 1, -1.5259255e-05, 1.5259255e-05, 1, 1, -1.5259255e-05, 1.5259255e-05, 1, -1.5259255e-05, -1.5259255e-05, 1, 1, -1.5259255e-05, -1.5259255e-05, 1, 1, -1.5259255e-05, -1.5259255e-05, 1, 1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 3.0518975e-05, -1.5259488e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 3.0518975e-05, -1.5259488e-05, -1, 1, 3.0518975e-05, -1.5259488e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, 1, -1.5259255e-05, 1.5259255e-05, 1, 1, 0, -1.5259022e-05, 1, 1, -1.5259255e-05, 1.5259255e-05, 1, 1, -1.5259255e-05, 1.5259255e-05, 1, 1, 0, -1.5259022e-05, 1, 1, 0, -1.5259022e-05, 1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, -1.525972e-05, 4.577916e-05, 1, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1, 1, 0, -4.5778463e-05, -1)
+faces = Array[ExtResource("3_jnpf7")]([SubResource("Resource_6ahht"), SubResource("Resource_jnpf7"), SubResource("Resource_f8w5r"), SubResource("Resource_q1arn"), SubResource("Resource_bdlrr"), SubResource("Resource_ftsst"), SubResource("Resource_0pjrm"), SubResource("Resource_wxtj1"), SubResource("Resource_kb8af"), SubResource("Resource_jtyq7"), SubResource("Resource_7rhea"), SubResource("Resource_6svxq"), SubResource("Resource_x7xpk"), SubResource("Resource_sp1bh"), SubResource("Resource_4xsdb"), SubResource("Resource_eqel8"), SubResource("Resource_olkw3"), SubResource("Resource_ju0kw"), SubResource("Resource_lfbq4"), SubResource("Resource_ynxnl"), SubResource("Resource_nu13a"), SubResource("Resource_skmn0"), SubResource("Resource_3qgvk"), SubResource("Resource_r38sg"), SubResource("Resource_ywcx0"), SubResource("Resource_syl2v"), SubResource("Resource_cevpt"), SubResource("Resource_lkhmm"), SubResource("Resource_21nut"), SubResource("Resource_mqv5h"), SubResource("Resource_wq74m"), SubResource("Resource_i3o7s"), SubResource("Resource_m7tjr"), SubResource("Resource_ckm2a"), SubResource("Resource_elkwk"), SubResource("Resource_8w05h"), SubResource("Resource_lgjbw"), SubResource("Resource_p46dk"), SubResource("Resource_ly00c"), SubResource("Resource_mbvl3"), SubResource("Resource_kbfd7"), SubResource("Resource_p5usv"), SubResource("Resource_5dqp5"), SubResource("Resource_khkkf"), SubResource("Resource_h7h44"), SubResource("Resource_15vb7"), SubResource("Resource_yx4ax"), SubResource("Resource_lfca2"), SubResource("Resource_tpul6"), SubResource("Resource_8bnig"), SubResource("Resource_yg0ur"), SubResource("Resource_40saa"), SubResource("Resource_4sp6c"), SubResource("Resource_fn1jk"), SubResource("Resource_1i1mx"), SubResource("Resource_fwtwb"), SubResource("Resource_bc3c5"), SubResource("Resource_slms4"), SubResource("Resource_df1nd"), SubResource("Resource_glek6"), SubResource("Resource_46xrq"), SubResource("Resource_0vwb2"), SubResource("Resource_juhox"), SubResource("Resource_sjdx0"), SubResource("Resource_7et7n"), SubResource("Resource_jgp5d"), SubResource("Resource_3jfod"), SubResource("Resource_a88hv"), SubResource("Resource_xi26s"), SubResource("Resource_ajdbg"), SubResource("Resource_s5qsa"), SubResource("Resource_181wu"), SubResource("Resource_n4eq5"), SubResource("Resource_eimxm"), SubResource("Resource_nvhuu"), SubResource("Resource_bbh7l"), SubResource("Resource_dqr4r"), SubResource("Resource_ol50g"), SubResource("Resource_ii3ha"), SubResource("Resource_bxxvj"), SubResource("Resource_j6yjc"), SubResource("Resource_d4dj8"), SubResource("Resource_1wt0h"), SubResource("Resource_0xnxo"), SubResource("Resource_dxus0"), SubResource("Resource_fh3ap"), SubResource("Resource_ifqgx"), SubResource("Resource_cp3b1"), SubResource("Resource_nfk0o"), SubResource("Resource_vcpmp"), SubResource("Resource_v2bfr"), SubResource("Resource_nknpw"), SubResource("Resource_341uk"), SubResource("Resource_j670c"), SubResource("Resource_v11lc"), SubResource("Resource_de4s3"), SubResource("Resource_3c5c5"), SubResource("Resource_abi5j"), SubResource("Resource_0vi30"), SubResource("Resource_y4fyo"), SubResource("Resource_3phwv"), SubResource("Resource_r2l1v"), SubResource("Resource_3jo87"), SubResource("Resource_knkn3"), SubResource("Resource_ttdjp"), SubResource("Resource_1y2ue"), SubResource("Resource_j553f"), SubResource("Resource_3q6hd"), SubResource("Resource_72niy"), SubResource("Resource_e6kka"), SubResource("Resource_letun"), SubResource("Resource_mqlde"), SubResource("Resource_4oq4r"), SubResource("Resource_p6jb0"), SubResource("Resource_qg2ll"), SubResource("Resource_6igtv"), SubResource("Resource_km1at"), SubResource("Resource_ppfy7"), SubResource("Resource_bttnn"), SubResource("Resource_wkxuo"), SubResource("Resource_tk2st"), SubResource("Resource_cgfh4"), SubResource("Resource_ychsr"), SubResource("Resource_prkaf"), SubResource("Resource_gajf8"), SubResource("Resource_x4hkq"), SubResource("Resource_kkje7"), SubResource("Resource_qqkis"), SubResource("Resource_m8jrk"), SubResource("Resource_1q2uo"), SubResource("Resource_3q1ji"), SubResource("Resource_imlqg"), SubResource("Resource_0p683"), SubResource("Resource_b4t1k"), SubResource("Resource_hiy8t"), SubResource("Resource_ltkhd"), SubResource("Resource_kvg0q"), SubResource("Resource_1i2mg"), SubResource("Resource_13etb"), SubResource("Resource_4p5fo"), SubResource("Resource_sty56"), SubResource("Resource_hf0ul"), SubResource("Resource_3hktq"), SubResource("Resource_5g8uh"), SubResource("Resource_8668u"), SubResource("Resource_6s6ll"), SubResource("Resource_vs0da"), SubResource("Resource_8wejy"), SubResource("Resource_af75v"), SubResource("Resource_m3vsm"), SubResource("Resource_jm2s7"), SubResource("Resource_smuit")])
+shared_vertices = Array[ExtResource("5_q1arn")]([SubResource("Resource_h838r"), SubResource("Resource_65rkg"), SubResource("Resource_x1a4m"), SubResource("Resource_5giqq"), SubResource("Resource_kqfks"), SubResource("Resource_ogbgn"), SubResource("Resource_35equ"), SubResource("Resource_11wfs"), SubResource("Resource_32t15"), SubResource("Resource_qehu4"), SubResource("Resource_gky5j"), SubResource("Resource_t23vq"), SubResource("Resource_85itn"), SubResource("Resource_rvrpb"), SubResource("Resource_0vf6y"), SubResource("Resource_jnq1r"), SubResource("Resource_spihe"), SubResource("Resource_k8va7"), SubResource("Resource_lr4in"), SubResource("Resource_rd8od"), SubResource("Resource_lau62"), SubResource("Resource_x8v8d"), SubResource("Resource_pi0hg"), SubResource("Resource_vpyrd"), SubResource("Resource_puswt"), SubResource("Resource_tl4pq"), SubResource("Resource_ji2an"), SubResource("Resource_13wy1"), SubResource("Resource_5f3oh"), SubResource("Resource_5brnx"), SubResource("Resource_o5h68"), SubResource("Resource_m8jlc"), SubResource("Resource_7ikj6"), SubResource("Resource_buow4"), SubResource("Resource_nobvn"), SubResource("Resource_n220y"), SubResource("Resource_jqtob"), SubResource("Resource_o5bbt"), SubResource("Resource_pil1n"), SubResource("Resource_we46s"), SubResource("Resource_iixqn"), SubResource("Resource_55j0t"), SubResource("Resource_a7wec"), SubResource("Resource_rbaj2"), SubResource("Resource_t4nmo"), SubResource("Resource_pt31o"), SubResource("Resource_0o3v1"), SubResource("Resource_1o2lo"), SubResource("Resource_hdivd"), SubResource("Resource_3lb0u"), SubResource("Resource_ly585"), SubResource("Resource_atau6"), SubResource("Resource_diop3"), SubResource("Resource_fvk3w"), SubResource("Resource_ui086"), SubResource("Resource_skj6s"), SubResource("Resource_c5do1"), SubResource("Resource_mvsol"), SubResource("Resource_l068l"), SubResource("Resource_tiesk"), SubResource("Resource_kqlm6"), SubResource("Resource_rnb1h"), SubResource("Resource_nrjag"), SubResource("Resource_50p4b"), SubResource("Resource_ku5ch"), SubResource("Resource_0dutx"), SubResource("Resource_dt17n"), SubResource("Resource_7n6x3"), SubResource("Resource_drh5x"), SubResource("Resource_213me"), SubResource("Resource_qt2s6"), SubResource("Resource_j1cac")])
+shape_edited = true
+materials = Array[Material]([ExtResource("1_ad17j")])
+
+[node name="Node3D" type="Node3D" unique_id=1503959100]
+metadata/poi_env_preset = "day"
+
+[node name="Shape_Cube" type="MeshInstance3D" parent="." unique_id=176474705]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.1, 0)
+mesh = SubResource("ArrayMesh_bdlrr")
+script = ExtResource("2_6ahht")
+pb_mesh_data = SubResource("Resource_cejpp")
+metadata/_pb_pick_mesh_id = -9223182338986974076
+metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
+
+metadata/_pb_pick_tris = 12
+metadata/poi_env_preset = "day"
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=902757918 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6407933, 1.0039, -3.3656695)
+
+[node name="Marker3D2" type="Marker3D" parent="." unique_id=1651414550 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6407933, 1.0039, 3.6343305)
+
+[node name="Marker3D3" type="Marker3D" parent="." unique_id=2068638433 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3592067, 1.0039, 3.6343305)
+
+[node name="Marker3D4" type="Marker3D" parent="." unique_id=752608012 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3592067, 1.0039, -3.3656695)
+
+[node name="Marker3D5" type="Marker3D" parent="." unique_id=2142147626 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04079333, 1.0039, 0.13433051)
+
+[node name="Shape_Pipe" type="MeshInstance3D" parent="." unique_id=1851208119]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.100000024, 3.8, -0.100000024)
+mesh = SubResource("ArrayMesh_ad17j")
+script = ExtResource("2_6ahht")
+pb_mesh_data = SubResource("Resource_jdmpu")
+metadata/_pb_pick_mesh_id = -9223176477548037848
+metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
+
+metadata/_pb_pick_tris = 152

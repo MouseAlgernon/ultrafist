@@ -1,23 +1,24 @@
 extends Node3D
 
+## Сцена UI экрана (terminal_ui.tscn). Поправь путь, если файл лежит в другой папке,
+## либо назначь сцену в инспекторе.
+@export var ui_scene: PackedScene = preload("res://terminal_ui.tscn")
+
 @onready var screen_mesh: MeshInstance3D = find_child("ScreenMesh", true, false)
 @onready var viewport: SubViewport = find_child("SubViewport", true, false)
 
 var screen_area: Area3D
-var btn_combat: Button
-var btn_jump: Button
-var status_label: Label
-var cursor: ColorRect
+var ui: Control
 
 var is_hovered: bool = false
 var last_uv_pos: Vector2 = Vector2.ZERO
+
 
 func _ready() -> void:
 	if not screen_mesh or not viewport:
 		push_error("Внутри terminal нужны узлы ScreenMesh (MeshInstance3D) и SubViewport!")
 		return
 
-	SubViewport.UPDATE_WHEN_VISIBLE
 	setup_screen_area()
 	setup_screen_ui()
 
@@ -26,9 +27,6 @@ func _ready() -> void:
 	mat.albedo_texture = viewport.get_texture()
 	screen_mesh.material_override = mat
 
-	btn_combat.pressed.connect(func(): select_ult(0))
-	btn_jump.pressed.connect(func(): select_ult(1))
-	update_status()
 
 func setup_screen_area() -> void:
 	screen_area = find_child("ScreenArea", true, false) as Area3D
@@ -47,72 +45,19 @@ func setup_screen_area() -> void:
 
 	screen_area.add_to_group("terminal_screen")
 
+
 func setup_screen_ui() -> void:
+	viewport.size = Vector2i(800, 600)
+
 	for c in viewport.get_children():
 		c.queue_free()
 
-	var root := Control.new()
-	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	viewport.add_child(root)
+	ui = ui_scene.instantiate()
+	viewport.add_child(ui)
 
-	var bg := ColorRect.new()
-	bg.color = Color(0.06, 0.08, 0.12)
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(bg)
-
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(center)
-
-	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 24)
-	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	center.add_child(vbox)
-
-	var title := Label.new()
-	title.text = "PROSTHESIS TERMINAL"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 42)
-	title.add_theme_color_override("font_color", Color(0.2, 0.85, 1.0))
-	vbox.add_child(title)
-
-	btn_combat = Button.new()
-	btn_combat.text = "WIND BLAST (COMBAT)"
-	btn_combat.custom_minimum_size = Vector2(460, 80)
-	btn_combat.add_theme_font_size_override("font_size", 30)
-	vbox.add_child(btn_combat)
-
-	btn_jump = Button.new()
-	btn_jump.text = "SKY THRUSTER (JUMP)"
-	btn_jump.custom_minimum_size = Vector2(460, 80)
-	btn_jump.add_theme_font_size_override("font_size", 30)
-	vbox.add_child(btn_jump)
-
-	status_label = Label.new()
-	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	status_label.add_theme_font_size_override("font_size", 28)
-	status_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2))
-	vbox.add_child(status_label)
-
-	cursor = ColorRect.new()
-	cursor.size = Vector2(18, 18)
-	cursor.color = Color(1.0, 0.2, 0.2)
-	cursor.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cursor.hide()
-	root.add_child(cursor)
-
-func select_ult(mode: int) -> void:
-	Balance.ult_mode = mode
-	update_status()
-
-func update_status() -> void:
-	if status_label:
-		status_label.text = "EQUIPPED: SKY THRUSTER" if Balance.ult_mode == 1 else "EQUIPPED: WIND BLAST"
 
 func _process(_delta: float) -> void:
-	if not screen_area or not screen_mesh:
+	if not screen_area or not screen_mesh or not ui:
 		return
 	var cam := get_viewport().get_camera_3d()
 	if not cam:
@@ -128,26 +73,26 @@ func _process(_delta: float) -> void:
 	var hit := space.intersect_ray(query)
 	if hit and hit.collider == screen_area:
 		is_hovered = true
-		cursor.show()
 		var local_hit := screen_mesh.to_local(hit.position)
 		var aabb := screen_mesh.get_aabb()
 		var u: float = (local_hit.x - aabb.position.x) / maxf(aabb.size.x, 0.001)
 		var v: float = 1.0 - ((local_hit.y - aabb.position.y) / maxf(aabb.size.y, 0.001))
 		var vp_pos := Vector2(clampf(u, 0.0, 1.0) * viewport.size.x, clampf(v, 0.0, 1.0) * viewport.size.y)
 
-		cursor.position = vp_pos - cursor.size * 0.5
+		ui.show_cursor_at(vp_pos)
 		send_mouse_move(vp_pos)
 		last_uv_pos = vp_pos
-	else:
-		if is_hovered:
-			is_hovered = false
-			cursor.hide()
+	elif is_hovered:
+		is_hovered = false
+		ui.hide_cursor()
+
 
 func send_mouse_move(pos: Vector2) -> void:
 	var ev := InputEventMouseMotion.new()
 	ev.position = pos
 	ev.global_position = pos
 	viewport.push_input(ev)
+
 
 func _input(event: InputEvent) -> void:
 	if not is_hovered:

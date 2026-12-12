@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d1sk1lhuiflvv"]
+
+[ext_resource type="PackedScene" uid="uid://blmuafxu7xmm5" path="res://Entitys/ennemy_turret.tscn" id="1_ymaff"]
+[ext_resource type="Script" uid="uid://c5m6i04hpnqt2" path="res://ennemy_sniper.gd" id="2_q6l3g"]
+
+[node name="ennemy_sniper" unique_id=1695463619 instance=ExtResource("1_ymaff")]
+script = ExtResource("2_q6l3g")

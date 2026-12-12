@@ -112,6 +112,52 @@ func build_controls_ui(list: VBoxContainer) -> void:
 	sens_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sens_lbl.add_theme_font_size_override("font_size", 20)
 
+	# Переключатель PS1 ретро-фильтра
+	var ps1_row = HBoxContainer.new()
+	var ps1_lbl = Label.new()
+	ps1_lbl.text = "PS1 Retro Filter"
+	ps1_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ps1_lbl.add_theme_font_size_override("font_size", 20)
+
+	var ps1_btn = Button.new()
+	ps1_btn.custom_minimum_size.x = 220
+	ps1_btn.add_theme_font_size_override("font_size", 18)
+	ps1_btn.text = "ON" if SaveData.ps1_filter_enabled else "OFF"
+	ps1_btn.pressed.connect(func():
+		SaveData.ps1_filter_enabled = not SaveData.ps1_filter_enabled
+		SaveData.save_data()
+		ps1_btn.text = "ON" if SaveData.ps1_filter_enabled else "OFF"
+		var p = get_tree().get_first_node_in_group("player")
+		if p and p.has_method("apply_user_settings"):
+			p.apply_user_settings()
+	)
+	ps1_row.add_child(ps1_lbl)
+	ps1_row.add_child(ps1_btn)
+	list.add_child(ps1_row)
+
+	# Переключатель тряски камеры
+	var shake_row = HBoxContainer.new()
+	var shake_lbl = Label.new()
+	shake_lbl.text = "Camera Shake"
+	shake_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	shake_lbl.add_theme_font_size_override("font_size", 20)
+
+	var shake_btn = Button.new()
+	shake_btn.custom_minimum_size.x = 220
+	shake_btn.add_theme_font_size_override("font_size", 18)
+	shake_btn.text = "ON" if SaveData.screen_shake_enabled else "OFF"
+	shake_btn.pressed.connect(func():
+		SaveData.screen_shake_enabled = not SaveData.screen_shake_enabled
+		SaveData.save_data()
+		shake_btn.text = "ON" if SaveData.screen_shake_enabled else "OFF"
+		var p = get_tree().get_first_node_in_group("player")
+		if p and p.has_method("apply_user_settings"):
+			p.apply_user_settings()
+	)
+	shake_row.add_child(shake_lbl)
+	shake_row.add_child(shake_btn)
+	list.add_child(shake_row)
+
 	var sens_slider = HSlider.new()
 	sens_slider.min_value = 0.05
 	sens_slider.max_value = 2.0

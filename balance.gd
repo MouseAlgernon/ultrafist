@@ -45,27 +45,34 @@ var slide_friction: float = 45.0												# скорость замедлен�
 var slam_min_height: float = 3.4												# высота (~2 головы), выше которой срабатывает слэм
 var slam_dive_speed: float = 38.0												# скорость пикирования вниз
 var slam_radius: float = 5.0													# радиус ударной волны (5 метров)
-var slam_damage: int = 45														# урон от приземления
+var slam_damage: int = 40 # урон от приземления
+var slam_enemy_launch: float = 12.0
+
+# --- БАЛАНС ОТХИЛА ОТ КРОВИ (ОБРАТНО ПРОПОРЦИОНАЛЬНО HP) ---
+var blood_heal_min: int = 3 # Отхил при почти полном HP (90-100%)
+var blood_heal_max: int = 11 # Максимальный отхил при критическом HP (< 15%)
+var blood_heal_curve: float = 1.50 # Крутизна кривой (> 1.0 = сильнее бустит только на низком HP)
+var trauma_duration: float = 0.90 # Длительность штрафа к лечению после получения урона (сек)
+var trauma_heal_mult: float = 0.35 # Множитель отхила во время штрафа (35% от нормы — лезть в размен невыгодно!)
 
 
 # --- ИГРОК: ДВИЖЕНИЕ ---
-var player_walk_speed: float = 10.0
-var player_sprint_speed: float = 18.0
+var player_walk_speed: float = 10.00 
+var player_sprint_speed: float = 16.00 
 var player_jump_force: float = 10.0
 var player_gravity: float = 20.0
-
 # --- ИГРОК: БОЙ И ХП ---
-var player_max_hp: int = 100
-var punch_damage: int = 25
-var punch_delay: float = 0.20
+var player_max_hp: int = 100 
+var punch_damage: int = 20 
+var punch_delay: float = 0.20 
 var punch_anim_speed: float = 2.8
-var block_melee_mult: float = 0.2												# множитель урона в блок в ближнем бою
+var block_melee_mult: float = 0.30 # множитель урона в блок в ближнем бою
 var blood_heal_amount: int = 10													# лечение от крови в упор
 var blood_heal_range: float = 4.5
 
 # --- ЩИТ И ПАРИРОВАНИЕ ---
-var shield_max_pressure: float = 5.0											# максимум давления щита
-var shield_recovery_rate: float = 2.5											# восстановление давления в сек
+var shield_max_pressure: float = 5.00 # максимум давления щита
+var shield_recovery_rate: float = 2.50 # восстановление давления в сек
 var parry_window: float = 0.22													# окно идеального парирования (сек)
 var parry_boss_damage: int = 100												# урон парированием по боссу
 var parry_speed_mult: float = 2.2												# ускорение отраженного снаряда
@@ -78,8 +85,8 @@ var ult_wall_slam_mult: float = 1.0												# 1x урон руки при у�
 
 # --- НАСТРОЙКИ СНАРЯДОВ ПО ТИПАМ ВРАГОВ ---
 var turret_bullet_speed: float = 32.0
-var turret_bullet_damage: int = 21
-var turret_bullet_pressure: float = 1.5
+var turret_bullet_damage: int = 20 
+var turret_bullet_pressure: float = 1.50 
 var turret_head_color: Color = Color(1.0, 0.9, 0.4)								# светло-желтый нос
 var turret_tail_color: Color = Color(1.0, 0.15, 0.0)							# красный хвост
 
@@ -108,10 +115,10 @@ var overdrive_per_parry: float = 25.0
 var overdrive_speed_bonus: float = 1.45
 
 # --- ВРАГИ И СНАРЯДЫ ---
-var runner_hp: int = 50
-var runner_speed: float = 9.5
-var runner_melee_damage: int = 15
-var turret_hp: int = 75
+var runner_hp: int = 60 
+var runner_speed: float = 13.50 
+var runner_melee_damage: int = 15 
+var turret_hp: int = 75 
 var bullet_speed: float = 32.0
 var bullet_damage: int = 21
 var bullet_pressure: float = 1.5
@@ -131,3 +138,6 @@ func reset_defaults() -> void:
 	for prop in get_debug_properties():
 		set(prop.name, fresh.get(prop.name))
 	fresh.free()
+
+var wind_base_damage: int = 10
+var wind_wall_damage: int = 20

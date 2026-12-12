@@ -1,0 +1,251 @@
+[gd_scene format=3 uid="uid://cmg3i78tjllg"]
+
+[ext_resource type="Script" uid="uid://2iaovwxk7g78" path="res://terminal_ui.gd" id="1_script"]
+
+[node name="TerminalUI" type="Control" unique_id=592990623]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1695805129]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.11513015, 0.006762235, 0.07657213, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=108420569]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="MainVBox" type="VBoxContainer" parent="Margin" unique_id=1064508500]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="TabBar" type="HBoxContainer" parent="Margin/MainVBox" unique_id=1065268582]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TabProsthesis" type="Button" parent="Margin/MainVBox/TabBar" unique_id=1084746848]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0.03529412, 1)
+theme_override_font_sizes/font_size = 30
+text = "[ PROSTHESIS ]"
+
+[node name="TabCoins" type="Button" parent="Margin/MainVBox/TabBar" unique_id=1098338357]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "[ COINS (0/5) ]"
+
+[node name="ContentCenter" type="CenterContainer" parent="Margin/MainVBox" unique_id=2053953148]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PageProsthesis" type="VBoxContainer" parent="Margin/MainVBox/ContentCenter" unique_id=1304068196]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Margin/MainVBox/ContentCenter/PageProsthesis" unique_id=274306491]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23921569, 0.4745098, 0.26666668, 1)
+theme_override_font_sizes/font_size = 40
+text = "PROSTHESIS MODULE"
+horizontal_alignment = 1
+
+[node name="BtnCombat" type="Button" parent="Margin/MainVBox/ContentCenter/PageProsthesis" unique_id=967409363]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(580, 84)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.96862745, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "WIND BLAST (COMBAT)"
+
+[node name="BtnJump" type="Button" parent="Margin/MainVBox/ContentCenter/PageProsthesis" unique_id=1487588526]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(580, 84)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "SKY THRUSTER (JUMP)"
+
+[node name="StatusLabel" type="Label" parent="Margin/MainVBox/ContentCenter/PageProsthesis" unique_id=1796894488]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="PageCoins" type="VBoxContainer" parent="Margin/MainVBox/ContentCenter" unique_id=2139636035]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="CoinsHeader" type="Label" parent="Margin/MainVBox/ContentCenter/PageCoins" unique_id=823499852]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.15, 1)
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="RowStrength" type="HBoxContainer" parent="Margin/MainVBox/ContentCenter/PageCoins" unique_id=127024903]
+custom_minimum_size = Vector2(520, 46)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Margin/MainVBox/ContentCenter/PageCoins/RowStrength" unique_id=1102111662]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "PUNCH STRENGTH"
+
+[node name="BtnMinus" type="Button" parent="Margin/MainVBox/ContentCenter/PageCoins/RowStrength" unique_id=2087889721]
+custom_minimum_size = Vector2(54, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = " - "
+
+[node name="Value" type="Label" parent="Margin/MainVBox/ContentCenter/PageCoins/RowStrength" unique_id=1442697301]
+custom_minimum_size = Vector2(70, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnPlus" type="Button" parent="Margin/MainVBox/ContentCenter/PageCoins/RowStrength" unique_id=166627600]
+custom_minimum_size = Vector2(54, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.8745098, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = " + "
+
+[node name="RowSpeed" type="HBoxContainer" parent="Margin/MainVBox/ContentCenter/PageCoins" unique_id=173613636]
+custom_minimum_size = Vector2(520, 46)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Margin/MainVBox/ContentCenter/PageCoins/RowSpeed" unique_id=1690386558]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "MOVE SPEED"
+
+[node name="BtnMinus" type="Button" parent="Margin/MainVBox/ContentCenter/PageCoins/RowSpeed" unique_id=55253070]
+custom_minimum_size = Vector2(54, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = " - "
+
+[node name="Value" type="Label" parent="Margin/MainVBox/ContentCenter/PageCoins/RowSpeed" unique_id=1560542168]
+custom_minimum_size = Vector2(70, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnPlus" type="Button" parent="Margin/MainVBox/ContentCenter/PageCoins/RowSpeed" unique_id=1931861695]
+custom_minimum_size = Vector2(54, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.8745098, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = " + "
+
+[node name="RowAtkSpeed" type="HBoxContainer" parent="Margin/MainVBox/ContentCenter/PageCoins" unique_id=563967597]
+custom_minimum_size = Vector2(520, 46)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Margin/MainVBox/ContentCenter/PageCoins/RowAtkSpeed" unique_id=1828397237]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "ATTACK SPEED"
+
+[node name="BtnMinus" type="Button" parent="Margin/MainVBox/ContentCenter/PageCoins/RowAtkSpeed" unique_id=892053981]
+custom_minimum_size = Vector2(54, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = " - "
+
+[node name="Value" type="Label" parent="Margin/MainVBox/ContentCenter/PageCoins/RowAtkSpeed" unique_id=736701179]
+custom_minimum_size = Vector2(70, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnPlus" type="Button" parent="Margin/MainVBox/ContentCenter/PageCoins/RowAtkSpeed" unique_id=1535105395]
+custom_minimum_size = Vector2(54, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = " + "
+
+[node name="BtnParry" type="Button" parent="Margin/MainVBox/ContentCenter/PageCoins" unique_id=1867861242]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="BtnMirror" type="Button" parent="Margin/MainVBox/ContentCenter/PageCoins" unique_id=1422034263]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="BtnReset" type="Button" parent="Margin/MainVBox/ContentCenter/PageCoins" unique_id=1732332264]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "REFUND ALL COINS"
+
+[node name="Cursor" type="ColorRect" parent="." unique_id=106714980]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 1)

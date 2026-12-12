@@ -70,6 +70,7 @@ func _physics_process(delta: float) -> void:
 
 	global_position = next_pos
 	if direction.length() > 0.01:
+		
 		look_at(global_position + direction, Vector3.UP)
 
 

@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Balance="*uid://dtr7gcekj0vmq"
 SceneTransition="*uid://cn02k6k83do7q"
+SaveData="*uid://dr8awfqiyroie"
 
 [display]
 
@@ -27,7 +28,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/ridiculous_coding/plugin.cfg")
+enabled=PackedStringArray("res://addons/poibuilder/plugin.cfg")
 
 [global_group]
 

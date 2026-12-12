@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ctcxo0od1vlp7"]
+
+[ext_resource type="PackedScene" uid="uid://brdpu2vglshtc" path="res://Entitys/ennemy_runner.tscn" id="1_xs1gt"]
+[ext_resource type="Script" uid="uid://dh3xgx4rwuxiy" path="res://Entitys/ennemy_officer.gd" id="2_w1wpc"]
+
+[node name="ennemy_officer" unique_id=1695463619 instance=ExtResource("1_xs1gt")]
+script = ExtResource("2_w1wpc")

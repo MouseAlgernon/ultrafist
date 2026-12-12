@@ -3,6 +3,7 @@ extends CharacterBody3D
 const WIND_SCENE = preload("res://Entitys/wind_gust.tscn")
 
 # УЗЛЫ
+@onready var ps1_filter_mesh: MeshInstance3D = $Camera3D.find_child("MeshInstance3D", true, false)
 @onready var anim: AnimationPlayer = $Camera3D/Sketchfab_Scene/AnimationPlayer
 @onready var attack_area: Area3D = get_node_or_null("Camera3D/AttackArea")
 @onready var shield_area: Area3D = get_node_or_null("Camera3D/ShieldArea")
@@ -27,8 +28,7 @@ var slam_direction: Vector3 = Vector3.DOWN
 var default_cam_y: float = 0.0
 var bob_timer: float = 0.0
 var coyote_timer: float = 0.0
-
-
+var trauma_timer: float = 0.0
 
 # СОСТОЯНИЯ ЩИТА И ЗДОРОВЬЯ
 var hp: int = 100
@@ -37,7 +37,6 @@ var parry_timer: float = 0.0
 var shield_broken: bool = false
 var caught_bullets: Array = []
 
-
 # УЗЛЫ ИНТЕРФЕЙСА
 var hp_bar: ProgressBar
 var trail_bar: ProgressBar
@@ -45,10 +44,17 @@ var shield_bar: ProgressBar
 var hp_label: Label
 var flash_rect: ColorRect
 
+
+# УЛУЧШЕНИЧ И ОЧЕНЬ СМЕШНЫЕ ШУТКИ
+var parry_indicator: MeshInstance3D
+var mirror_panel: PanelContainer
+var mirror_cam: Camera3D
+
 func _ready() -> void:
+	
 	default_cam_y = $Camera3D.position.y
 	add_to_group("player")
-	Engine.time_scale = 1.0														# гарантия, что время не застрянет после рестарта!
+	Engine.time_scale = 1.0
 	hp = Balance.player_max_hp
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	anim.animation_finished.connect(_on_animation_finished)
@@ -58,12 +64,21 @@ func _ready() -> void:
 	if pause_menu:
 		pause_menu.hide()
 	setup_ultrakill_hud()
+	apply_user_settings()
 
-func _input(event: InputEvent) -> void:											# пауза по Tab (вместо Esc)
+func apply_user_settings() -> void:
+	if is_instance_valid(ps1_filter_mesh):
+		ps1_filter_mesh.visible = SaveData.ps1_filter_enabled
+	if not SaveData.screen_shake_enabled:
+		shake_strength = 0.0
+		$Camera3D.h_offset = 0.0
+		$Camera3D.v_offset = 0.0
+
+func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
 		if pause_menu and pause_menu.has_method("toggle_pause"):
 			pause_menu.toggle_pause()
-			get_viewport().set_input_as_handled()	
+			get_viewport().set_input_as_handled()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -91,7 +106,7 @@ func start_block() -> void:
 	parry_timer = Balance.parry_window
 	anim.play("rig|Block_Start", 0.0, 8.0)
 	anim.seek(0.08, true)
-	add_camera_shake(Balance.shake_block)										# легкая тряска при поднятии блока
+	add_camera_shake(Balance.shake_block)
 	if shield_shape:
 		shield_shape.disabled = false
 
@@ -106,7 +121,6 @@ func play_punch() -> void:
 	is_punching = true
 	punch_timer = Balance.punch_delay
 
-	# Мягкий наклон на 4.5° и легкий доворот на 1.8° от бьющей руки
 	var dir_sign: float = 1.0 if punch_right else -1.0
 	punch_roll_offset = 4.5 * dir_sign
 	punch_yaw_offset = 1.8 * dir_sign
@@ -121,7 +135,6 @@ func play_punch() -> void:
 	if is_punching and not is_blocking and not is_ulting:
 		check_hit()
 
-		
 func handle_step_up(direction: Vector3) -> void:
 	if direction == Vector3.ZERO or is_slamming or velocity.y > 1.0:
 		return
@@ -130,17 +143,14 @@ func handle_step_up(direction: Vector3) -> void:
 	var max_step_height: float = 1.05
 	var step_forward: float = 0.25
 
-	# 1. Проверяем, упирается ли реальная капсула игрока в препятствие впереди
 	if not test_move(global_transform, step_dir * step_forward):
 		return
 
-	# 2. Проверяем, свободно ли место на высоте 1.05 м над текущей позицией
 	var up_transform := global_transform
 	up_transform.origin.y += max_step_height
 	if test_move(up_transform, step_dir * step_forward):
 		return
 
-	# 3. Опускаем тестовую капсулу вниз на ступеньку, чтобы узнать точную высоту подъема
 	var forward_transform := up_transform
 	forward_transform.origin += step_dir * step_forward
 	var collision := KinematicCollision3D.new()
@@ -151,9 +161,7 @@ func handle_step_up(direction: Vector3) -> void:
 			global_position += step_dir * 0.12
 			velocity.y = 0.0
 
-
-
-func check_hit() -> void:														# удар на пике амплитуды
+func check_hit() -> void:
 	if not attack_area:
 		return
 	var hit_anyone = false
@@ -161,10 +169,10 @@ func check_hit() -> void:														# удар на пике амплитуд
 		if body != self and body.has_method("take_damage"):
 			body.take_damage(Balance.punch_damage)
 			hit_anyone = true
-			
+
 	if hit_anyone:
 		add_camera_shake(Balance.shake_punch_hit)
-		trigger_hitstop(Balance.hitstop_duration)	
+		trigger_hitstop(Balance.hitstop_duration)
 
 func _on_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "rig|Punch_R" or anim_name == "rig|Punch_L":
@@ -180,6 +188,23 @@ func _on_animation_finished(anim_name: StringName) -> void:
 		anim.speed_scale = 1.0
 		is_ulting = false
 
+func heal_from_blood() -> void:
+	var max_h: float = float(Balance.player_max_hp) if Balance.player_max_hp > 0 else 100.0
+	var hp_ratio: float = clampf(float(hp) / max_h, 0.0, 1.0)
+
+	var min_h: float = float(Balance.get("blood_heal_min")) if Balance.get("blood_heal_min") != null else 3.0
+	var max_heal_val: float = float(Balance.get("blood_heal_max")) if Balance.get("blood_heal_max") != null else 20.0
+	var curve: float = float(Balance.get("blood_heal_curve")) if Balance.get("blood_heal_curve") != null else 1.6
+	var trauma_mult: float = float(Balance.get("trauma_heal_mult")) if Balance.get("trauma_heal_mult") != null else 0.35
+
+	var missing_factor: float = pow(1.0 - hp_ratio, curve)
+	var raw_heal: float = lerpf(min_h, max_heal_val, missing_factor)
+
+	if trauma_timer > 0.0:
+		raw_heal *= trauma_mult
+
+	var final_heal: int = maxi(1, int(round(raw_heal)))
+	heal(final_heal)
 func _physics_process(delta: float) -> void:
 	if shake_strength > 0.0:
 		shake_strength = move_toward(shake_strength, 0.0, shake_decay * 0.016)
@@ -189,12 +214,13 @@ func _physics_process(delta: float) -> void:
 		$Camera3D.h_offset = 0.0
 		$Camera3D.v_offset = 0.0
 
+	if trauma_timer > 0.0:
+		trauma_timer -= delta
 	if punch_timer > 0.0:
 		punch_timer -= delta
 	if parry_timer > 0.0:
 		parry_timer -= delta
 
-	# Плавный возврат камеры после импульса тяжелого удара
 	punch_roll_offset = lerp(punch_roll_offset, 0.0, 9.0 * delta)
 	punch_yaw_offset = lerp(punch_yaw_offset, 0.0, 9.0 * delta)
 
@@ -231,20 +257,15 @@ func _physics_process(delta: float) -> void:
 			if punch_timer <= 0.0 and not is_looking_at_terminal():
 				play_punch()
 
-
-				
-
 	var inputDirection2D = Input.get_vector("Mv_left", "Mv_right", "Mv_forward", "Mv_backward")
 	var inputDirection3D = Vector3(inputDirection2D.x, 0.0, inputDirection2D.y)
 	var direction = (transform.basis * inputDirection3D).normalized()
 	var is_sprinting = Input.is_action_pressed("Md_run") and direction != Vector3.ZERO
 
-	# Наклон камеры (стрейф + 10° от удара) и легкий доворот по Y от удара
 	var target_tilt: float = -inputDirection2D.x * Balance.cam_tilt_angle + punch_roll_offset
 	$Camera3D.rotation_degrees.z = lerp($Camera3D.rotation_degrees.z, target_tilt, Balance.cam_tilt_speed * delta)
 	$Camera3D.rotation_degrees.y = punch_yaw_offset
 
-	# Покачивание камеры при ходьбе/беге на полу
 	var base_cam_y: float = default_cam_y - 0.75 if is_sliding else default_cam_y
 	if is_on_floor() and direction != Vector3.ZERO and not is_sliding and not is_slamming:
 		var bob_mult: float = 1.35 if is_sprinting else 1.0
@@ -256,6 +277,14 @@ func _physics_process(delta: float) -> void:
 		$Camera3D.position.y = move_toward($Camera3D.position.y, base_cam_y, 8.0 * delta)
 
 	var current_speed = Balance.player_sprint_speed if is_sprinting else Balance.player_walk_speed
+	
+	if is_instance_valid(parry_indicator):
+		parry_indicator.visible = SaveData.perk_parry_glow and is_blocking and (parry_timer > 0.0)
+
+	if is_instance_valid(mirror_cam) and is_instance_valid(mirror_panel) and mirror_panel.visible:
+		mirror_cam.global_position = $Camera3D.global_position + Vector3.UP * 0.1
+		mirror_cam.global_rotation = Vector3(0.0, rotation.y + PI, 0.0)
+
 
 	if is_sliding:
 		velocity.x = slide_velocity.x
@@ -306,11 +335,6 @@ func _physics_process(delta: float) -> void:
 
 	was_on_floor = on_floor
 
-
-
-
-
-
 func spawn_wind_gust() -> void:
 	var gust = WIND_SCENE.instantiate()
 	if Balance.ult_mode == 1:
@@ -330,23 +354,20 @@ func spawn_wind_gust() -> void:
 		velocity.z += horiz_dir.z * Balance.ult_jump_forward_force
 		add_camera_shake(Balance.shake_block)
 
-
-
-
 # --- ЛОГИКА ЩИТА ---
 func on_shield_hit_bullet(bullet: Node3D, shield: Area3D) -> void:
 	if parry_timer > 0.0:
 		bullet.parry(-$Camera3D.global_transform.basis.z.normalized())
 		update_hud(Color(1.0, 0.9, 0.2, 0.25))
-		add_camera_shake(Balance.shake_punch_hit * 1.3)							# мощная тряска при идеальном парировании
-		trigger_hitstop(Balance.hitstop_duration * 1.5)							# чуть более долгий хитстоп при парировании
+		add_camera_shake(Balance.shake_punch_hit * 1.3)
+		trigger_hitstop(Balance.hitstop_duration * 1.5)
 		return
 
-	add_camera_shake(Balance.shake_block)										# тряска от попадания пули в щит
+	add_camera_shake(Balance.shake_block)
 	shield_pressure += bullet.pressure_cost
 	if shield_pressure > Balance.shield_max_pressure:
 		shield_broken = true
-		add_camera_shake(Balance.shake_damage)									# сильная тряска при пробитии щита!
+		add_camera_shake(Balance.shake_damage)
 		bullet.release_from_shield()
 		stop_block()
 	else:
@@ -358,7 +379,6 @@ func release_caught_bullets() -> void:
 		if is_instance_valid(b):
 			b.release_from_shield()
 	caught_bullets.clear()
-
 # --- ЗДОРОВЬЕ И HUD В СТИЛЕ ULTRAKILL ---
 func setup_ultrakill_hud() -> void:
 	var canvas = get_node_or_null("CanvasLayer")
@@ -423,14 +443,15 @@ func setup_ultrakill_hud() -> void:
 	hp_label.text = "+ " + str(hp)
 	hp_label.add_theme_font_size_override("font_size", 32)
 	panel.add_child(hp_label)
-	
 
 func take_damage(amount: int) -> void:
 	if is_blocking:
 		amount = int(amount * Balance.block_melee_mult)
 		add_camera_shake(Balance.shake_block)
 	else:
-		add_camera_shake(Balance.shake_damage)									# сильная тряска при получении урона
+		add_camera_shake(Balance.shake_damage)
+		var t_dur: float = float(Balance.get("trauma_duration")) if Balance.get("trauma_duration") != null else 2.5
+		trauma_timer = t_dur
 	hp = clamp(hp - amount, 0, Balance.player_max_hp)
 	update_hud(Color(1.0, 0.0, 0.0, 0.35))
 	if hp <= 0:
@@ -439,8 +460,6 @@ func take_damage(amount: int) -> void:
 			level.on_player_died()
 			return
 		get_tree().reload_current_scene()
-
-
 
 func heal(amount: int) -> void:
 	if hp >= Balance.player_max_hp:
@@ -462,30 +481,35 @@ func update_hud(flash_col: Color) -> void:
 		flash_rect.color = flash_col
 		var f_tween = create_tween()
 		f_tween.tween_property(flash_rect, "color:a", 0.0, 0.25)
-		
-func add_camera_shake(amount: float) -> void:									# запуск тряски
+
+func add_camera_shake(amount: float) -> void:
+	if not SaveData.screen_shake_enabled:
+		return
+	shake_decay = 2.5
 	shake_strength = max(shake_strength, amount)
+
 
 func trigger_hitstop(duration: float) -> void:
 	if Engine.time_scale == 0.0:
 		return
-		
+
 	Engine.time_scale = 0.0
 	if anim and is_punching:
 		anim.pause()
-		
+
 	await get_tree().create_timer(duration, true, false, true).timeout
-	
-	# Если игрок еще на сцене — всегда возвращаем нормальный ход времени
+
 	if is_inside_tree():
 		Engine.time_scale = 1.0
 		if anim and is_punching:
 			anim.play()
+
 func revive() -> void:
 	hp = Balance.player_max_hp if Balance.player_max_hp > 0 else 100
 	velocity = Vector3.ZERO
 	shield_pressure = 0.0
 	shield_broken = false
+	trauma_timer = 0.0
 	if hp_bar:
 		hp_bar.value = hp
 	if hp_label:
@@ -507,7 +531,6 @@ func start_slide_or_slam() -> void:
 	if is_slamming or is_sliding:
 		return
 
-	# 1. Если на земле — мега-дэш в подкате
 	if is_on_floor():
 		is_sliding = true
 		var input_dir := Input.get_vector("Mv_left", "Mv_right", "Mv_forward", "Mv_backward")
@@ -518,11 +541,9 @@ func start_slide_or_slam() -> void:
 		add_camera_shake(Balance.shake_block)
 		return
 
-	# 2. Если в воздухе выше 2 голов — пикирование в точку взгляда (в пределах конуса)
 	if get_height_above_floor() >= Balance.slam_min_height:
 		is_slamming = true
 		var cam_dir: Vector3 = -$Camera3D.global_transform.basis.z.normalized()
-		# 22° от вертикали = полный конус 44° (если хочется лететь дальше вперёд — поставьте 35.0 или 44.0)
 		var max_angle: float = deg_to_rad(22.0)
 		var angle_to_down: float = cam_dir.angle_to(Vector3.DOWN)
 
@@ -536,27 +557,30 @@ func start_slide_or_slam() -> void:
 				horiz = horiz.normalized()
 				slam_direction = (Vector3.DOWN * cos(max_angle) + horiz * sin(max_angle)).normalized()
 
-
-			
 func trigger_slam_impact() -> void:
 	is_slamming = false
-	add_camera_shake(Balance.shake_damage * 1.4)
+	if SaveData.screen_shake_enabled:
+		shake_strength = 0.35
+		shake_decay = 1.2
 
-	# Ищем всех врагов на земле в радиусе 5 метров
-	for enemy in get_tree().get_nodes_in_group("enemy"):
-		if not is_instance_valid(enemy) or ("is_dead" in enemy and enemy.is_dead):
+	var launch_force: float = Balance.get("slam_enemy_launch") if Balance.get("slam_enemy_launch") != null else 12.0
+
+	for body in get_tree().get_nodes_in_group("enemy"):
+		if not is_instance_valid(body) or not (body is CharacterBody3D):
 			continue
-		var dist := global_position.distance_to(enemy.global_position)
+		var dist := global_position.distance_to(body.global_position)
 		if dist <= Balance.slam_radius:
-			# Проверяем, что враг касается поверхности (на полу)
-			var on_ground: bool = enemy.is_on_floor() if enemy.has_method("is_on_floor") else true
-			if on_ground:
-				if enemy.has_method("take_damage"):
-					enemy.take_damage(Balance.slam_damage)
-				# Подбрасываем от поверхности на ~1 метр вверх (v = sqrt(2 * g * h) ≈ 6.7 при g=22)
-				if "velocity" in enemy:
-					enemy.velocity.y = 6.8
-					
+			var diff := Vector3(body.global_position.x - global_position.x, 0.0, body.global_position.z - global_position.z)
+			var push_dir := diff.normalized() if diff.length_squared() > 0.01 else Vector3(1.0, 0.0, 0.0)
+
+			if "velocity" in body:
+				body.velocity.x = push_dir.x * 6.0
+				body.velocity.y = launch_force
+				body.velocity.z = push_dir.z * 6.0
+
+			if body.has_method("take_damage"):
+				body.take_damage(Balance.slam_damage)
+
 func is_looking_at_terminal() -> bool:
 	var space := get_world_3d().direct_space_state
 	var from: Vector3 = $Camera3D.global_position
@@ -566,3 +590,76 @@ func is_looking_at_terminal() -> bool:
 	query.collide_with_bodies = false
 	var hit := space.intersect_ray(query)
 	return hit and hit.collider.name == "ScreenArea"
+
+	
+	
+func apply_coin_upgrades() -> void:
+	# 1. Настраиваем жёлтый индикатор окна парирования на руке
+	if not parry_indicator:
+		parry_indicator = MeshInstance3D.new()
+		var sphere := SphereMesh.new()
+		sphere.radius = 0.06
+		sphere.height = 0.12
+		parry_indicator.mesh = sphere
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.albedo_color = Color(1.0, 0.9, 0.1)
+		parry_indicator.material_override = mat
+		$Camera3D.add_child(parry_indicator)
+		parry_indicator.position = Vector3(-0.35, -0.22, -0.55)
+	parry_indicator.visible = false
+
+	# 2. Настраиваем «зеркала от мотоцикла» (камера заднего вида)
+	if SaveData.perk_mirror:
+		_setup_motorcycle_mirror()
+	elif is_instance_valid(mirror_panel):
+		mirror_panel.hide()
+
+func _setup_motorcycle_mirror() -> void:
+	if is_instance_valid(mirror_panel):
+		mirror_panel.show()
+		return
+
+	var canvas := get_node_or_null("CanvasLayer")
+	if not canvas:
+		return
+
+	mirror_panel = PanelContainer.new()
+	mirror_panel.position = Vector2(25, 25)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.12, 0.12, 0.14, 0.95)
+	style.border_width_left = 4
+	style.border_width_right = 4
+	style.border_width_top = 4
+	style.border_width_bottom = 4
+	style.border_color = Color(0.75, 0.78, 0.82) # Хромированная рамка зеркала!
+	style.corner_radius_top_left = 18
+	style.corner_radius_top_right = 18
+	style.corner_radius_bottom_left = 10
+	style.corner_radius_bottom_right = 10
+	mirror_panel.add_theme_stylebox_override("panel", style)
+	canvas.add_child(mirror_panel)
+
+	var vbox := VBoxContainer.new()
+	mirror_panel.add_child(vbox)
+
+	var svp_container := SubViewportContainer.new()
+	svp_container.custom_minimum_size = Vector2(220, 110)
+	svp_container.stretch = true
+	vbox.add_child(svp_container)
+
+	var svp := SubViewport.new()
+	svp.size = Vector2i(220, 110)
+	svp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	svp_container.add_child(svp)
+
+	mirror_cam = Camera3D.new()
+	mirror_cam.fov = 85.0
+	svp.add_child(mirror_cam)
+
+	var lbl := Label.new()
+	lbl.text = "OBJECTS IN MIRROR ARE CLOSER"
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_size_override("font_size", 9)
+	lbl.add_theme_color_override("font_color", Color(0.8, 0.8, 0.8))
+	vbox.add_child(lbl)

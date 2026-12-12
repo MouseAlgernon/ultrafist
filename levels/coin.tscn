@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://usg42e48eam1"]
+
+[ext_resource type="Script" uid="uid://b8nj2saf6q1nf" path="res://levels/coin.gd" id="1_jd61m"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_n1uqt"]
+radius = 0.8
+
+[node name="coin_collectible" type="Area3D" unique_id=1934862755]
+script = ExtResource("1_jd61m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1642634139]
+shape = SubResource("SphereShape3D_n1uqt")

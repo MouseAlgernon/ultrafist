@@ -50,6 +50,7 @@ func change_level(scene_path: String, level_title: String = "LOADING NEXT AREA..
 	if is_transitioning or scene_path == "":
 		return
 	is_transitioning = true
+	SaveData.mark_level_1_completed()
 	Engine.time_scale = 1.0
 	get_tree().paused = false
 	show()

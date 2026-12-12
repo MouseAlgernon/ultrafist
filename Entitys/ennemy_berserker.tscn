@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bhlscnat4eb62"]
+
+[ext_resource type="PackedScene" uid="uid://brdpu2vglshtc" path="res://Entitys/ennemy_runner.tscn" id="1_ms33l"]
+[ext_resource type="Script" uid="uid://cp1b37upwnf30" path="res://ennemy_berserker.gd" id="2_hg62m"]
+
+[node name="ennemy_berserker" unique_id=1695463619 instance=ExtResource("1_ms33l")]
+script = ExtResource("2_hg62m")
+custom_run_anim = "cwarlings"
+
+[node name="ennemy_model" parent="." index="1" unique_id=256294886]
+transform = Transform3D(-0.9857036, 0.0002940692, 0.16848907, 0, 0.99999845, -0.0017453283, -0.16848935, -0.0017203762, -0.9857019, -0.14437103, -0.72306645, 0.19392961)

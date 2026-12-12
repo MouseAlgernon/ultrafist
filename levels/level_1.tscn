@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://gwe28c1rgykh" path="res://level_exit.tscn" id="5_gwceb"]
 [ext_resource type="Texture2D" uid="uid://ceg2r2ivd68hi" path="res://Asset/sniper-297661_1280.webp" id="7_gwceb"]
 [ext_resource type="PackedScene" uid="uid://dyln3p11evflq" path="res://КАТУШКА.tscn" id="9_08mmt"]
+[ext_resource type="PackedScene" uid="uid://cppussh1h74db" path="res://LAMP_IDICATOR.tscn" id="10_08mmt"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_n1uqt"]
 height = 1.275
@@ -75,11 +76,11 @@ size = Vector3(9, 5, 14)
 script = ExtResource("1_n46q3")
 projector_screen = NodePath("ProjectorWindow")
 room_lamps = [NodePath("OmniLight3D"), NodePath("OmniLight3D2"), NodePath("OmniLight3D3"), NodePath("OmniLight3D4"), NodePath("OmniLight3D5"), NodePath("OmniLight3D6"), NodePath("OmniLight3D7")]
-lamp_meshes = [NodePath("MeshInstance3D"), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath("")]
+lamp_meshes = [NodePath("MeshInstance3D"), NodePath("MeshInstance3D2"), NodePath("MeshInstance3D3"), NodePath("MeshInstance3D4"), NodePath("MeshInstance3D5"), NodePath("MeshInstance3D6"), NodePath("MeshInstance3D7"), NodePath("MeshInstance3D8"), NodePath("MeshInstance3D9")]
 dummy_spawns_3 = [NodePath("Marker3D"), NodePath("Marker3D2"), NodePath("Marker3D3")]
 firing_squad_spawns = [NodePath("Fina;"), NodePath("Fina;2"), NodePath("Fina;3"), NodePath("Fina;4"), NodePath("Fina;5"), NodePath("Fina;6")]
 firing_squad_zone = NodePath("Area3D2")
-bullet_spawn_point = NodePath("")
+bullet_spawn_point = NodePath("CSGBakedMeshInstance3D/пули")
 exit_portal = NodePath("levelExir")
 exit_target_pos = NodePath("Area3D")
 
@@ -104,6 +105,9 @@ environment = SubResource("Environment_n46q3")
 
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="." unique_id=627906026]
 mesh = SubResource("ArrayMesh_3sk1a")
+
+[node name="пули" type="Marker3D" parent="CSGBakedMeshInstance3D" unique_id=318617756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 3.1, -3.8)
 
 [node name="geometry2" parent="." unique_id=154899379 instance=ExtResource("3_3sk1a")]
 transform = Transform3D(1.364225e-07, 0, -0.90000004, 0, 0.9, 0, 0.90000004, 0, 1.364225e-07, 10.035697, 2.5, 1.5095526)
@@ -138,8 +142,8 @@ shape = SubResource("BoxShape3D_n1uqt")
 
 [node name="levelExir" parent="." unique_id=746149896 instance=ExtResource("5_gwceb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, 3)
-next_level_path = "uid://bwb8j2ho7hwji"
-loading_title = "AREANA // OVERDRIVE"
+next_level_path = "uid://d1tt126lsp7ls"
+loading_title = "Tutorial part 2 "
 
 [node name="Fina;" type="Marker3D" parent="." unique_id=1627459252]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, 0)
@@ -161,31 +165,55 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, -1)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=746381282]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 5.3, -4)
-light_energy = 0.0
+light_energy = 12.0
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=128126662]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 5.3, -4)
-light_energy = 0.0
+light_energy = 12.0
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1628364063]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 5.3, 8)
-light_energy = 0.0
+light_energy = 12.0
 
 [node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=1744252255]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 5.3, 8)
-light_energy = 0.0
+light_energy = 12.0
 
 [node name="OmniLight3D5" type="OmniLight3D" parent="." unique_id=848498799]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.984345, 5.2, 6)
-light_energy = 0.0
+light_energy = 12.0
 
 [node name="OmniLight3D6" type="OmniLight3D" parent="." unique_id=1397758880]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.984345, 5.2, 1)
-light_energy = 0.0
+light_energy = 12.0
 
 [node name="OmniLight3D7" type="OmniLight3D" parent="." unique_id=1552535051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.984345, 5.2, -4)
-light_energy = 0.0
+light_energy = 12.0
 
 [node name="Node3D" parent="." unique_id=2010544329 instance=ExtResource("9_08mmt")]
 transform = Transform3D(1, 0, 0, 0, 0.5, 0.86602545, 0, -0.86602545, 0.5, -10, 0.9, 7.1)
+
+[node name="MeshInstance3D2" parent="." unique_id=1001458831 instance=ExtResource("10_08mmt")]
+transform = Transform3D(-0.2, -1.7484556e-08, 0, 1.7484556e-08, -0.2, 0, 0, 0, 0.2, 1, 5.4, -4)
+
+[node name="MeshInstance3D3" parent="." unique_id=1063451865 instance=ExtResource("10_08mmt")]
+transform = Transform3D(-0.2, -1.7484556e-08, 0, 1.7484556e-08, -0.2, 0, 0, 0, 0.2, 9, 5.4, -4)
+
+[node name="MeshInstance3D4" parent="." unique_id=520491800 instance=ExtResource("10_08mmt")]
+transform = Transform3D(-0.2, -1.7484556e-08, 0, 1.7484556e-08, -0.2, 0, 0, 0, 0.2, 9, 5.4, 8)
+
+[node name="MeshInstance3D5" parent="." unique_id=1045772296 instance=ExtResource("10_08mmt")]
+transform = Transform3D(-0.2, -1.7484556e-08, 0, 1.7484556e-08, -0.2, 0, 0, 0, 0.2, 1, 5.4, 8)
+
+[node name="MeshInstance3D6" parent="." unique_id=1226675143 instance=ExtResource("10_08mmt")]
+transform = Transform3D(-0.2, -1.7484556e-08, 0, 1.7484556e-08, -0.2, 0, 0, 0, 0.2, -10, 5.4, 6)
+
+[node name="MeshInstance3D7" parent="." unique_id=22687646 instance=ExtResource("10_08mmt")]
+transform = Transform3D(-0.2, -1.7484556e-08, 0, 1.7484556e-08, -0.2, 0, 0, 0, 0.2, -10, 5.4, 1)
+
+[node name="MeshInstance3D8" parent="." unique_id=91869953 instance=ExtResource("10_08mmt")]
+transform = Transform3D(-0.2, -1.7484556e-08, 0, 1.7484556e-08, -0.2, 0, 0, 0, 0.2, -10, 5.4, -4)
+
+[node name="MeshInstance3D9" parent="." unique_id=129247948 instance=ExtResource("10_08mmt")]
+transform = Transform3D(-0.2, -1.7484556e-08, 0, 1.7484556e-08, -0.2, 0, 0, 0, 0.2, -10, 5.4, -4)

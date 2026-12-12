@@ -9,6 +9,7 @@ height = 2.7338867
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_n1uqt"]
 
 [node name="ennemy_turret" type="CharacterBody3D" unique_id=1695463619]
+platform_floor_layers = 2
 script = ExtResource("1_5uxub")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1298001510]
