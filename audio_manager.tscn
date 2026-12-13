@@ -1,12 +1,40 @@
 [gd_scene format=3 uid="uid://db0rugelckwqh"]
 
 [ext_resource type="Script" uid="uid://bsipdv0f11cjy" path="res://audio_manager.gd" id="1_jisk1"]
+[ext_resource type="AudioStream" uid="uid://dkqxsmugedw48" path="res://Asset/freesound_community-fist-punch-or-kick-7171.mp3" id="2_7fh0q"]
+[ext_resource type="AudioStream" uid="uid://cbllmc7tfo4k3" path="res://Asset/town.wav" id="2_8sgsp"]
 [ext_resource type="AudioStream" uid="uid://dmm2poxmnd32m" path="res://Asset/step0.ogg" id="2_l2k84"]
 [ext_resource type="AudioStream" uid="uid://dkmev3m35jpsx" path="res://Asset/Cat_Meow.wav" id="3_5olve"]
-[ext_resource type="AudioStream" uid="uid://dih808v80kdx6" path="res://Asset/step1.ogg" id="3_l55mp"]
+[ext_resource type="AudioStream" uid="uid://jlxln4wupe4h" path="res://Asset/universfield-punch-140236.mp3" id="3_op7ad"]
+[ext_resource type="AudioStream" uid="uid://co6ag6qqcwqlf" path="res://Asset/DavidKBD - InterstellarPack - 01 - Interstellar.ogg" id="3_rfos7"]
+[ext_resource type="AudioStream" uid="uid://bs36168cbkkol" path="res://Asset/DavidKBD - InterstellarPack - 02 - Plasma Storm.ogg" id="4_o2ba0"]
 [ext_resource type="AudioStream" uid="uid://bj5s5tcyx2ho1" path="res://Asset/step2.ogg" id="4_v0gdi"]
+[ext_resource type="AudioStream" uid="uid://bxhrgt83rr4cy" path="res://Asset/universfield-power-punch-192118.mp3" id="4_wby2p"]
+[ext_resource type="AudioStream" uid="uid://dyrtcfpas610j" path="res://Asset/step4.ogg" id="5_7fh0q"]
+[ext_resource type="AudioStream" uid="uid://b6281dhfy2bao" path="res://Asset/DavidKBD - InterstellarPack - 03 - Temple of Madness.ogg" id="5_e4pva"]
+[ext_resource type="AudioStream" uid="uid://cq1c6wwg3omsn" path="res://Asset/DavidKBD - InterstellarPack - 04 - Horsehead Nebula.ogg" id="6_hbb3y"]
+[ext_resource type="AudioStream" uid="uid://y5g5ur0iymib" path="res://Asset/DavidKBD - InterstellarPack - 05 - Forgotten Station.ogg" id="7_wxfw7"]
+[ext_resource type="AudioStream" uid="uid://cjdhe6dpon6g0" path="res://Asset/DavidKBD - InterstellarPack - 06 - Hope on the Horizon.ogg" id="8_7l730"]
+[ext_resource type="AudioStream" uid="uid://d2hd5sdop87py" path="res://Asset/freesound_community-block-6839.mp3" id="9_14skr"]
+[ext_resource type="AudioStream" uid="uid://dxl5i14t4t6hv" path="res://Asset/DavidKBD - InterstellarPack - 07 - Electric Firework.ogg" id="9_nkxx2"]
+[ext_resource type="AudioStream" uid="uid://bqwlix2fbb1c5" path="res://Asset/DavidKBD - InterstellarPack - 08 - Synth Kobra.ogg" id="10_8bpql"]
+[ext_resource type="AudioStream" uid="uid://ch22ds66ylht6" path="res://Asset/slam.ogg" id="11_14skr"]
+[ext_resource type="AudioStream" uid="uid://0jhh0l5wfiei" path="res://Asset/DavidKBD - InterstellarPack - 09 - Spiral of Plasma.ogg" id="11_rginq"]
+[ext_resource type="AudioStream" uid="uid://cmibylx6a4645" path="res://Asset/universfield-punch-impact-hit-567196.mp3" id="12_86pii"]
+[ext_resource type="AudioStream" uid="uid://kcww3cii2244" path="res://Asset/freesound_community-086398_game-die-81356.mp3" id="13_mfnxe"]
+[ext_resource type="AudioStream" uid="uid://c0wke3k4oyexo" path="res://Asset/koiroylers-fireball-impact-351961.mp3" id="14_astvc"]
 
 [node name="AudioManager" type="Node" unique_id=791022690]
 script = ExtResource("1_jisk1")
-sfx_steps = Array[AudioStream]([ExtResource("2_l2k84"), ExtResource("3_l55mp"), ExtResource("4_v0gdi")])
+bgm_menu_list = Array[AudioStream]([ExtResource("2_8sgsp")])
+bgm_combat_list = Array[AudioStream]([ExtResource("3_rfos7"), ExtResource("4_o2ba0"), ExtResource("5_e4pva"), ExtResource("6_hbb3y"), ExtResource("7_wxfw7"), ExtResource("8_7l730"), ExtResource("9_nkxx2"), ExtResource("10_8bpql"), ExtResource("11_rginq")])
+sfx_punch_swing = ExtResource("2_7fh0q")
+sfx_punch_hit = ExtResource("3_op7ad")
+sfx_player_hurt = ExtResource("4_wby2p")
+sfx_steps = Array[AudioStream]([ExtResource("2_l2k84"), ExtResource("4_v0gdi"), ExtResource("2_l2k84"), ExtResource("5_7fh0q"), ExtResource("4_v0gdi")])
 sfx_parry = ExtResource("3_5olve")
+sfx_block = ExtResource("9_14skr")
+sfx_slam = ExtResource("11_14skr")
+sfx_enemy_hit = ExtResource("12_86pii")
+sfx_enemy_die = ExtResource("13_mfnxe")
+sfx_shoot = ExtResource("14_astvc")

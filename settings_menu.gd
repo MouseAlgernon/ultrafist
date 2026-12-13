@@ -62,7 +62,7 @@ func _ready() -> void:
 	balance_list = VBoxContainer.new()
 	balance_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	balance_scroll.add_child(balance_list)
-	build_debug_balance_ui()
+
 
 	# Вкладка 3: Уровни
 	var levels_scroll = ScrollContainer.new()
@@ -71,7 +71,7 @@ func _ready() -> void:
 	var levels_list = VBoxContainer.new()
 	levels_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	levels_scroll.add_child(levels_list)
-	build_levels_ui(levels_list)
+
 
 	var back_btn = Button.new()
 	back_btn.text = "Back"
@@ -220,7 +220,7 @@ func build_debug_balance_ui() -> void:
 	reset_btn.add_theme_font_size_override("font_size", 20)
 	reset_btn.pressed.connect(func():
 		Balance.reset_defaults()
-		build_debug_balance_ui()
+
 	)
 	balance_list.add_child(reset_btn)
 

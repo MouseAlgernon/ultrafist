@@ -450,13 +450,6 @@ mesh = SubResource("QuadMesh_n1uqt")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=764056548]
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=705186709]
-offset_left = 59.0
-offset_top = 501.0
-offset_right = 339.0
-offset_bottom = 573.0
-text = "ось такая хуйня малята"
-
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1055048620 instance=ExtResource("3_kne1u")]
 
 [editable path="Camera3D/Sketchfab_Scene"]

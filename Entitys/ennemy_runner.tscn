@@ -7,6 +7,8 @@
 height = 2.6064453
 
 [node name="ennemy_runner" type="CharacterBody3D" unique_id=1695463619]
+collision_layer = 7
+collision_mask = 7
 floor_max_angle = 0.87266463
 platform_floor_layers = 2
 safe_margin = 0.08

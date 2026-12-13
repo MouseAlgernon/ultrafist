@@ -33,7 +33,7 @@ func _ready() -> void:
 
 	# Название игры
 	var title = Label.new()
-	title.text = "ULTRAFIST"
+	title.text = "UBERFIST"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 56)
 	title.add_theme_color_override("font_color", Color(0.95, 0.2, 0.2))
@@ -98,13 +98,14 @@ func build_credits_ui(parent_center: CenterContainer) -> void:
 	vbox.add_child(header)
 
 	var text = Label.new()
-	text.text = "Developement ans game design: Pinok and his own pure SCHIZOPHRENIA\n" + \
-		"Движок: Godot Engine 4\n" + \
-		"3D-Assets: (укажите авторов со Sketchfab)\n" + \
-		"Textures: (укажите источники ассетов)\n" + \
-		"Animations: \n" + \
-		"Sounds:\n" + \
+	text.text = "Development, Design & Level Building: PINOK & his pure SCHIZOPHRENIA\n" + \
+		"Engine: Godot Engine 4\n" + \
+		"3D Models: Enemies - arcorcao, Prosthesis Arm - 1Matzh\n" + \
+		"Animations: Adobe Mixamo, Prosthesis Arm - 1Matzh\n" + \
+		"Music & SFX: Main Battle Music - DavidKBD, Steps & Parry - Coffeevalenbat, Menu - ChajaMakesMusic\n" + \
+		"Textures & Fonts: Marble - tempisq, Others - Screaming Brain Studios\n" + \
 		"Humor: Pinok"
+
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD
 	text.add_theme_font_size_override("font_size", 20)
 	vbox.add_child(text)

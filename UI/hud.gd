@@ -201,11 +201,11 @@ func update_arena_wave(wave: int, alive: int, total: int, alive_nodes: Array, pl
 	if wave >= 11:
 		enemies_bar.max_value = 100.0
 		enemies_bar.value = 100.0
-		enemies_label.text = "ВОЛНА %d / 10  |  УБИТО НА ВОЛНЕ: %d" % [wave, SaveData.arena_kills]
+		enemies_label.text = "wave %d / 10  | ELIMINATED: %d" % [wave, SaveData.arena_kills]
 	else:
 		enemies_bar.max_value = maxf(float(total), 1.0)
 		enemies_bar.value = float(alive)
-		enemies_label.text = "ВОЛНА %d / 10  |  ВРАГОВ: %d / %d" % [wave, alive, total]
+		enemies_label.text = "wave %d / 10  |  KILLED: %d / %d" % [wave, alive, total]
 
 	for c in markers_container.get_children():
 		c.queue_free()
@@ -247,7 +247,7 @@ func show_lava_countdown(seconds_left: int) -> void:
 		return
 	warning_label.show()
 	warning_label.set_anchors_preset(Control.PRESET_CENTER)
-	warning_label.text = "ПОЛ ЗАЛЬЁТ ЛАВОЙ!\nНА ПЛАТФОРМУ: %d" % seconds_left
+	warning_label.text = "Lava is approaching!\nRun to the terminal!: %d" % seconds_left
 	warning_shake_time = 0.95
 
 func hide_lava_countdown() -> void:

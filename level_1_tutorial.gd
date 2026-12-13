@@ -122,7 +122,7 @@ func _ready() -> void:
 		exit_portal.hide()
 		exit_portal.monitoring = false
 		if "prompt_text" in exit_portal:
-			exit_portal.prompt_text = "Нажмите [F], чтобы выйти с уровня"
+			exit_portal.prompt_text = "Press [F] to exit the level"
 
 	if prewarm_on_start:
 		await warm_up()
@@ -418,7 +418,7 @@ func _process(delta: float) -> void:
 			return
 		var alive_cnt = get_alive_count()
 		if alive_cnt > 0 and alive_cnt < 3:
-			show_hint("Нужно убить всех троих одним порывом об стену!", ["E"], Color(1.0, 0.4, 0.4))
+			show_hint("You need to kill all three of them in one go by slamming them against the wall.!", ["E"], Color(1.0, 0.4, 0.4))
 			spawn_dummies_at(dummy_spawns_3, int(Balance.punch_damage * 1.5))
 		elif alive_cnt == 0:
 			complete_step(Step.WATCH_VID_2)
@@ -430,42 +430,42 @@ func advance_to(next_step: Step) -> void:
 	current_step = next_step
 	match current_step:
 		Step.LOOK:
-			show_hint("Осмотреться", ["MOUSE"])
+			show_hint("Look around", ["MOUSE"])
 		Step.MOVE:
-			show_hint("Двигаться", ["W", "A", "S", "D"])
+			show_hint("Move", ["W", "A", "S", "D"])
 		Step.JUMP:
-			show_hint("Прыжок", ["SPACE"])
+			show_hint("jump", ["SPACE"])
 		Step.SPRINT:
-			show_hint("Ускориться (удерживать)", ["SHIFT"])
+			show_hint("Accelerate (hold)", ["SHIFT"])
 		Step.PUNCH:
-			show_hint("Удар кулаком", ["LMB"])
+			show_hint("Punch", ["LMB"])
 		Step.BLOCK:
-			show_hint("Щит (удерживать)", ["RMB"])
+			show_hint("Shield (hold)", ["RMB"])
 		Step.ULT:
-			show_hint("Порыв ветра", ["E"])
+			show_hint("gust of wind", ["E"])
 		Step.WATCH_VID_1, Step.WATCH_VID_2, Step.WATCH_VID_3:
 			show_hint("Посмотрите на экран проектора")
 		Step.PLAYING_VID_1, Step.PLAYING_VID_2, Step.PLAYING_VID_3:
 			hide_hint(0.3)
 		Step.KILL_FREE:
-			show_hint("Уничтожьте 3 манекена любым способом")
+			show_hint("Destroy 3 mannequins using any method")
 			await get_tree().process_frame
 			if current_step == Step.KILL_FREE:
 				spawn_dummies_at(dummy_spawns_3, Balance.punch_damage * 2)
 		Step.KILL_WALL_SLAM:
-			show_hint("Сметите всех троих одним порывом об стену", ["E"], Color(1.0, 0.85, 0.2))
+			show_hint("Sweep all three of them against the wall in one swift motion.", ["E"], Color(1.0, 0.85, 0.2))
 			await get_tree().process_frame
 			if current_step == Step.KILL_WALL_SLAM:
 				spawn_dummies_at(dummy_spawns_3, int(Balance.punch_damage * 1.5))
 		Step.PARRY_SINGLE:
 			parries_done = 0
 			single_shoot_timer = 9999.0
-			await run_countdown_3_2_1("Приготовьтесь парировать", ["RMB"])
-			show_hint("Парируйте снаряд, когда лампы станут жёлтыми (0/3)", ["RMB"], Color(1.0, 0.9, 0.2))
+			await run_countdown_3_2_1("Get ready to parry", ["RMB"])
+			show_hint("Parry the projectile when the lights turn yellow. (0/3)", ["RMB"], Color(1.0, 0.9, 0.2))
 			single_shoot_timer = 0.2
 		Step.FIRING_SQUAD_POS:
 			spawn_turrets_at(firing_squad_spawns)
-			show_hint("Встаньте в отмеченную зону на полу", [], Color(1.0, 0.85, 0.2))
+			show_hint("Stand in the marked area on the floor", [], Color(1.0, 0.85, 0.2))
 			if firing_squad_zone:
 				firing_squad_zone.show()
 				firing_squad_zone.monitoring = true
@@ -475,7 +475,7 @@ func advance_to(next_step: Step) -> void:
 				_start_squad_combat()
 		Step.DONE:
 			set_lamps_parry_state(false)
-			show_hint("Тренировка завершена")
+			show_hint("FINE")
 			lower_exit_portal()
 
 
@@ -495,7 +495,7 @@ func _start_squad_combat() -> void:
 	if firing_squad_zone:
 		firing_squad_zone.hide()
 		firing_squad_zone.set_deferred("monitoring", false)
-	show_hint("Отразите залп турелей по сигналу ламп!", ["RMB"], Color(1.0, 0.35, 0.3))
+	show_hint("Repel the turret volley upon the signal from the lights.!", ["RMB"], Color(1.0, 0.35, 0.3))
 	start_firing_squad_loop()
 
 

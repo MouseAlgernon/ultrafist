@@ -1,4 +1,4 @@
-class_name EnemyBattlemage
+class_name EnemyOfficer
 extends EnemyBase
 
 @export_group("ИИ Дистанции Мага")

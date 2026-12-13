@@ -43,7 +43,7 @@ func _physics_process(delta: float) -> void:
 	var next_pos = global_position + direction * speed * delta
 	var space = get_world_3d().direct_space_state
 	var query = PhysicsRayQueryParameters3D.create(global_position, next_pos)
-	query.collision_mask = 1
+	query.collision_mask = 3
 	query.exclude = [self]
 	query.collide_with_areas = (state == State.FLYING)
 	query.collide_with_bodies = true

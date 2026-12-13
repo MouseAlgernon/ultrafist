@@ -37,9 +37,7 @@ var current_state: State = State.COMBAT
 var wave_number: int = 0
 var total_wave_enemies: int = 0
 var lava_dmg_timer: float = 0.0
-var is_baking_nav: bool = false
 
-# Переменные для 11-й бесконечной волны
 var wave_11_kills: int = 0
 var wave_11_spawn_timer: float = 0.0
 var wave_11_last_alive_count: int = 0
@@ -55,16 +53,10 @@ func _ready() -> void:
 	if lava_body:
 		lava_body.position = Vector3(0.0, lava_low_y, 0.0)
 
-	if nav_region:
-		nav_region.bake_finished.connect(_on_nav_bake_finished)
-
 	rebuild_arena_tiles()
-	await get_tree().process_frame
+	await get_tree().physics_frame
 	if nav_region and nav_region.navigation_mesh:
-		is_baking_nav = true
-		nav_region.bake_navigation_mesh(true)
-		while is_baking_nav:
-			await get_tree().process_frame
+		nav_region.bake_navigation_mesh(false)
 
 	start_next_wave()
 
@@ -108,14 +100,12 @@ func _process(delta: float) -> void:
 			var cam := get_viewport().get_camera_3d()
 			player.hud.update_arena_wave(wave_number, alive_list.size(), total_wave_enemies, alive_list, cam)
 
-		# кранк ту 11
 		if wave_number >= 11:
 			if alive_list.size() < wave_11_last_alive_count:
 				wave_11_kills += (wave_11_last_alive_count - alive_list.size())
 			wave_11_last_alive_count = alive_list.size()
 
 			wave_11_spawn_timer -= delta
-			# сложность только растет
 			var max_concurrent := mini(8 + int(wave_11_kills / 4), 22)
 			if wave_11_spawn_timer <= 0.0 and alive_list.size() < max_concurrent:
 				var batch_size := mini(1 + int(wave_11_kills / 6), 4)
@@ -125,8 +115,8 @@ func _process(delta: float) -> void:
 		else:
 			if wave_number > 0 and alive_list.is_empty():
 				begin_wave_transition()
+
 func begin_wave_transition() -> void:
-	AudioManager.play("lava", 0.05)
 	if current_state != State.COMBAT:
 		return
 	current_state = State.LAVA_RISING
@@ -144,6 +134,8 @@ func begin_wave_transition() -> void:
 				player.hud.show_lava_countdown(sec_left)
 			if player.has_method("add_camera_shake"):
 				player.add_camera_shake(0.32)
+		if AudioManager:
+			AudioManager.play("lava", 0.05)
 		await get_tree().create_timer(1.0).timeout
 
 	if player and is_instance_valid(player.get("hud")):
@@ -156,16 +148,13 @@ func begin_wave_transition() -> void:
 	t_rise.tween_property(lava_body, "position:y", lava_high_y, 5.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t_rise.tween_property(rescue_raft, "position:y", platform_float_y, 5.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await t_rise.finished
-
 	current_state = State.REBUILDING
 	cleanup_debris_and_bullets()
 	rebuild_arena_tiles()
+	await get_tree().physics_frame
 
 	if nav_region and nav_region.navigation_mesh:
-		is_baking_nav = true
-		nav_region.bake_navigation_mesh(true)
-		while is_baking_nav:
-			await get_tree().process_frame
+		nav_region.bake_navigation_mesh(false)
 
 	await get_tree().create_timer(0.4).timeout
 
@@ -229,6 +218,20 @@ func rebuild_arena_tiles() -> void:
 			tile.position = Vector3(gx * tile_size, 0.0, gz * tile_size)
 			tile.rotation_degrees.y = rot_angles.pick_random()
 			apply_wave_material_to_tile(tile)
+			_ensure_tile_collision(tile)
+
+func _ensure_tile_collision(tile: Node3D) -> void:
+	for node in tile.find_children("*", "MeshInstance3D", true, false):
+		var mesh_inst := node as MeshInstance3D
+		if not mesh_inst or not mesh_inst.mesh:
+			continue
+		var has_body := false
+		for child in mesh_inst.get_children():
+			if child is StaticBody3D:
+				has_body = true
+				break
+		if not has_body:
+			mesh_inst.create_trimesh_collision()
 
 func get_current_wave_material_pool() -> Array[Material]:
 	if wave_number >= 4 and not materials_late_waves.is_empty():
@@ -246,9 +249,6 @@ func apply_wave_material_to_tile(tile: Node3D) -> void:
 		var mesh_inst := node as MeshInstance3D
 		if mesh_inst:
 			mesh_inst.material_override = chosen_mat
-
-func _on_nav_bake_finished() -> void:
-	is_baking_nav = false
 
 func _get_floor_spawn_points() -> Array[Vector3]:
 	var pts: Array[Vector3] = []
@@ -279,7 +279,6 @@ func start_next_wave() -> void:
 		if wave_number >= 2 and berserker_scene: pool.append(berserker_scene)
 		if wave_number >= 2 and mage_scene: pool.append(mage_scene)
 		if wave_number >= 3 and juggernaut_scene: pool.append(juggernaut_scene)
-		# теперь снайперы почти как в ффв
 		enemies_to_spawn.append(pool.pick_random())
 
 	for i in enemies_to_spawn.size():
@@ -290,12 +289,12 @@ func start_next_wave() -> void:
 		enemies_container.add_child(enemy)
 		var pt := spawn_points[i % spawn_points.size()]
 		enemy.global_position = pt + Vector3(randf_range(-0.6, 0.6), 0.2, randf_range(-0.6, 0.6))
+
 	var balcony_snipers_count := 0
 	if wave_number >= 6 and sniper_scene and enemies_container:
 		var balcony_markers := get_tree().get_nodes_in_group("sniper_balcony")
 		if not balcony_markers.is_empty():
 			balcony_markers.shuffle()
-			# С каждой волной после 6-й снайперов на балконах становится больше (от 2 до всех балконов)
 			balcony_snipers_count = mini(2 + (wave_number - 6), balcony_markers.size())
 			for b_idx in balcony_snipers_count:
 				var m := balcony_markers[b_idx] as Node3D
@@ -314,7 +313,6 @@ func spawn_wave_11_reinforcements(amount: int) -> void:
 	var spawn_points := _get_floor_spawn_points()
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 
-	# Сортировка точек спавна
 	if is_instance_valid(player):
 		var p_pos := player.global_position
 		spawn_points.sort_custom(func(a: Vector3, b: Vector3): return a.distance_squared_to(p_pos) > b.distance_squared_to(p_pos))

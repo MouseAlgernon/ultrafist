@@ -10,6 +10,8 @@ height = 2.6020508
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_n1uqt"]
 
 [node name="ennemy" type="CharacterBody3D" unique_id=1695463619]
+collision_layer = 7
+collision_mask = 7
 script = ExtResource("1_12j10")
 
 [node name="ennemy_model" parent="." unique_id=256294886 instance=ExtResource("2_8ryxd")]

@@ -6,6 +6,8 @@
 
 [node name="dummy" unique_id=1695463619 instance=ExtResource("1_ysfc3")]
 transform = Transform3D(-0.1788623, 0, 0.9838741, 0, 1, 0, -0.9838741, 0, -0.1788623, 0, 0, 0)
+collision_layer = 3
+collision_mask = 3
 script = ExtResource("1_jnamf")
 hologram_color = Color(0.15, 0.75, 1, 0.55)
 enemy_type = 0
@@ -19,3 +21,16 @@ melee_cooldown = 1.0
 shoot_cooldown = 1.5
 aggro_range = 35.0
 bullet_scene = ExtResource("3_tn6rw")
+hp_multiplier = 1.0
+speed_multiplier = 1.0
+damage_multiplier = 1.0
+bullet_speed_multiplier = 1.0
+visual_scale = Vector3(1, 1, 1)
+custom_run_anim = ""
+run_anim_speed_scale = 1.0
+body_tint = Color(1, 1, 1, 1)
+glow_color = Color(0, 0, 0, 1)
+glow_energy = 0.0
+metallic_val = 0.0
+roughness_val = 0.5
+use_laser_sight = false

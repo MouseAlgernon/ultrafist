@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://dh3xgx4rwuxiy" path="res://Entitys/ennemy_officer.gd" id="2_w1wpc"]
 
 [node name="ennemy_officer" unique_id=1695463619 instance=ExtResource("1_xs1gt")]
+collision_layer = 7
+collision_mask = 7
 script = ExtResource("2_w1wpc")
 retreat_distance = 8.5
 preferred_min_dist = 10.0

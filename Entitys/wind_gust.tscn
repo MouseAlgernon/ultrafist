@@ -25,6 +25,8 @@ size = Vector3(1.12, 0.04, 0.04)
 
 [node name="WindGust" type="Area3D" unique_id=1601862540]
 transform = Transform3D(-4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 3.821371e-15, 0, 8.742278e-08, -1, 0, 0, 0)
+collision_layer = 4294967295
+collision_mask = 4294967295
 script = ExtResource("1_nsatl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=138703247]

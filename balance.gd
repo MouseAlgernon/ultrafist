@@ -119,10 +119,10 @@ var parry_head_color: Color = Color("ffffffff")
 var parry_tail_color: Color = Color("000000ff")
 
 
-var shake_block: float = 0.08													# слабая тряска при блоке
-var shake_punch_hit: float = 0.22												# жесткая тряска при попадании ударом
-var shake_damage: float = 0.35													# тряска при получении урона
-var hitstop_duration: float = 0.1												# микро-пауза при попадании по врагу (сек)
+var shake_block: float = 0.08						
+var shake_punch_hit: float = 0.22										
+var shake_damage: float = 0.35												
+var hitstop_duration: float = 0.1												
 
 
 

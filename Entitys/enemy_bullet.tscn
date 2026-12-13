@@ -14,6 +14,8 @@ shader_parameter/head_color = Color(0, 0, 0, 1)
 radius = 0.1844815
 
 [node name="EnemyBullet" type="Area3D" unique_id=217026318]
+collision_layer = 4294967295
+collision_mask = 4294967295
 script = ExtResource("1_fd74q")
 
 [node name="projectile_model" parent="." unique_id=1872111947 instance=ExtResource("1_a4lbe")]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cjdhe6dpon6g0"
+path="res://.godot/imported/DavidKBD - InterstellarPack - 06 - Hope on the Horizon.ogg-7248ac7cf9568885ab2dbe2b5eee19f8.oggvorbisstr"
+
+[deps]
+
+source_file="res://Asset/DavidKBD - InterstellarPack - 06 - Hope on the Horizon.ogg"
+dest_files=["res://.godot/imported/DavidKBD - InterstellarPack - 06 - Hope on the Horizon.ogg-7248ac7cf9568885ab2dbe2b5eee19f8.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
