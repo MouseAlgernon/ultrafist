@@ -6,12 +6,12 @@ extends MeshInstance3D
 		if value:
 			generate_spiral()
 
-@export var turns: float = 3.0				# количество витков
-@export var height: float = 6.0				# общая высота спирали
-@export var spiral_radius: float = 2.0		# радиус самой спирали
-@export var tube_radius: float = 0.25		# толщина трубы/прута
-@export var steps_per_turn: int = 32		# плавность по длине
-@export var radial_segments: int = 12		# количество граней сечения
+@export var turns: float = 3.0	
+@export var height: float = 6.0				
+@export var spiral_radius: float = 2.0		
+@export var tube_radius: float = 0.25		
+@export var steps_per_turn: int = 32	
+@export var radial_segments: int = 12		
 
 func _ready() -> void:
 	if not mesh:
@@ -29,7 +29,7 @@ func generate_spiral() -> void:
 		var angle := t * turns * TAU
 		var center := Vector3(cos(angle) * spiral_radius, t * height, sin(angle) * spiral_radius)
 
-		# Касательная вдоль спирали
+
 		var tangent := Vector3(-sin(angle) * spiral_radius, height / (turns * TAU), cos(angle) * spiral_radius).normalized()
 		var normal := Vector3(cos(angle), 0.0, sin(angle)).normalized()
 		var binormal := tangent.cross(normal).normalized()

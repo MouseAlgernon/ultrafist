@@ -14,7 +14,6 @@ func _ready() -> void:
 	collision_mask = 1 | 2 | 4
 	body_entered.connect(_on_body_entered)
 
-	# Создаём золотой диск монетки процедурно
 	mesh_inst = MeshInstance3D.new()
 	var cyl := CylinderMesh.new()
 	cyl.top_radius = 0.35
@@ -42,6 +41,7 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
 		SaveData.collect_coin(coin_id)
+		AudioManager.play("coin", 0.05)
 		if body.has_method("update_hud"):
 			body.update_hud(Color(1.0, 0.85, 0.1, 0.35))
 		queue_free()

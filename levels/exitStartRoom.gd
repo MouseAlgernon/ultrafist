@@ -1,14 +1,13 @@
 extends Area3D
 
 @export var door_body: StaticBody3D
-@export var closed_offset: Vector3 = Vector3(0, -3.5, 0) # Куда сдвинется дверь при закрытии (например, вниз)
-@export var close_speed: float = 0.25 # Время захлопывания в секундах
+@export var closed_offset: Vector3 = Vector3(0, -3.5, 0) 
+@export var close_speed: float = 0.25 
 
 var is_triggered: bool = false
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
-	# На старте уровня усыпляем всех врагов, чтобы они не видели игрока сквозь проём
 	get_tree().call_group("enemy", "set_blind_mode", true)
 
 func _on_body_entered(body: Node3D) -> void:
@@ -16,9 +15,8 @@ func _on_body_entered(body: Node3D) -> void:
 		return
 	
 	is_triggered = true
-	set_deferred("monitoring", false) # Отключаем триггер навсегда
+	set_deferred("monitoring", false) 
 	
-	# 1. Намертво захлопываем дверь
 	if door_body:
 		var col = door_body.find_child("CollisionShape3D", true, false)
 		if col:

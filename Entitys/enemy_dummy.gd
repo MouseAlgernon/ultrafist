@@ -1,7 +1,7 @@
 class_name EnemyDummy
 extends EnemyBase
 
-@export var hologram_color: Color = Color(0.15, 0.75, 1.0, 0.55)				# полупрозрачный голубой цвет
+@export var hologram_color: Color = Color(0.15, 0.75, 1.0, 0.55)
 
 func _ready() -> void:
 	can_move = false
@@ -10,7 +10,7 @@ func _ready() -> void:
 	super._ready()
 	apply_hologram_material()
 
-func apply_hologram_material() -> void:											# красим все меши манекена в прозрачный голубой
+func apply_hologram_material() -> void:								
 	var holo_mat = StandardMaterial3D.new()
 	holo_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	holo_mat.albedo_color = hologram_color

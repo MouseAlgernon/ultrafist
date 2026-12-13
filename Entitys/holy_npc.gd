@@ -44,7 +44,6 @@ func _ready() -> void:
 		ev.physical_keycode = KEY_F
 		InputMap.action_add_event("interact_f", ev)
 
-	# Создаём 3D-плеер для голоса прямо на NPC
 	voice_player = AudioStreamPlayer3D.new()
 	voice_player.max_distance = 18.0
 	add_child(voice_player)
@@ -208,14 +207,10 @@ func advance_dialogue() -> void:
 
 func show_current_line() -> void:
 	text_label.text = dialogue_lines[current_line]
-
-	# Проигрываем голосовой файл для текущей реплики
 	voice_player.stop()
 	if current_line < voice_clips.size() and voice_clips[current_line] != null:
 		voice_player.stream = voice_clips[current_line]
 		voice_player.play()
-
-	# Включаем бесконечную анимацию для этой реплики
 	if current_line < line_animations.size() and line_animations[current_line] != "":
 		play_looped_anim(line_animations[current_line])
 

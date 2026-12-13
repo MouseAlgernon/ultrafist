@@ -27,7 +27,6 @@
 [ext_resource type="PackedScene" uid="uid://d1sk1lhuiflvv" path="res://Entitys/ennemy_sniper.tscn" id="15_v3ujw"]
 [ext_resource type="Material" uid="uid://c11u5kxy8x3vp" path="res://Entitys/new_standard_material_3d.tres" id="16_y1h2f"]
 [ext_resource type="Material" uid="uid://4i5re6gvltnv" path="res://Entitys/column.tres" id="17_2356s"]
-[ext_resource type="Material" uid="uid://ctucv2y74vktu" path="res://Entitys/святость.tres" id="18_lx10w"]
 [ext_resource type="Shader" uid="uid://7sqtmveme6rv" path="res://levels/megacoolshader.gdshader" id="19_rovp3"]
 [ext_resource type="Texture2D" uid="uid://dv8qh4l7y6dli" path="res://Asset/128x128/Texture_128x128_4.png" id="20_3av86"]
 [ext_resource type="Texture2D" uid="uid://chirrh042wv3h" path="res://Asset/128x128/Texture_128x128_13.png" id="21_64gfv"]
@@ -114,7 +113,40 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AADIwQAA8MAAAMjBAADAwQAA8MAAAMBBAADAwQAA8MAAAMDBAADIwQAA8MAAAMjBAADIwQAA8EAAAMjBAADIwQAA8MAAAMhBAADAwQAA8MAAAMBBAADAwQAA8EAAAMDBAADAwQAA8MAAAMDBAADIwQAA8MAAAMjBAADAwQAA8MAAAMDBAADAQQAA8MAAAMDBAADIwQAA8MAAAMjBAADIQQAA8MAAAMjBAADIwQAA8EAAAMjBAADAQQAA8MAAAMDBAADAwQAA8MAAAMDBAADAwQAA8EAAAMDBAADIwQAA8MAAAMjBAADIwQAA8MAAAMhBAADAwQAA8MAAAMBBAADIwQAA8MAAAMhBAADIQQAA8MAAAMhBAADAwQAA8MAAAMBBAADIwQAA8EAAAMjBAADAwQAA8EAAAMDBAADIwQAA8EAAAMhBAADIwQAA8EAAAMjBAADIQQAA8EAAAMjBAADAwQAA8EAAAMDBAADIwQAA8MAAAMhBAADIwQAA8EAAAMjBAADIwQAA8EAAAMhBAADAwQAA8EAAAMDBAADAwQAA8MAAAMBBAADAwQAA8EAAAMBBAADIwQAA8EAAAMhBAADAwQAA8EAAAMDBAADAwQAA8EAAAMBBAADAwQAA8EAAAMBBAADAwQAA8MAAAMBBAADAQQAA8EAAAMBBAADIwQAA8MAAAMhBAADIwQAA8EAAAMhBAADIQQAA8EAAAMhBAADIwQAA8EAAAMhBAADAwQAA8EAAAMBBAADAQQAA8EAAAMBBAADIwQAA8MAAAMjBAADAQQAA8MAAAMDBAADIQQAA8MAAAMjBAADIQQAA8MAAAMjBAADAQQAA8MAAAMDBAADIQQAA8MAAAMhBAADIQQAA8MAAAMhBAADAQQAA8MAAAMBBAADAwQAA8MAAAMBBAADAQQAA8EAAAMBBAADAwQAA8MAAAMBBAADAQQAA8MAAAMBBAADIwQAA8MAAAMhBAADIQQAA8EAAAMhBAADIQQAA8MAAAMhBAADIQQAA8MAAAMhBAADAQQAA8MAAAMDBAADAQQAA8MAAAMBBAADAQQAA8MAAAMDBAADAQQAA8EAAAMBBAADAQQAA8MAAAMBBAADIQQAA8MAAAMjBAADIQQAA8MAAAMhBAADIQQAA8EAAAMhBAADIwQAA8EAAAMjBAADIQQAA8MAAAMjBAADIQQAA8EAAAMjBAADAQQAA8MAAAMDBAADAwQAA8EAAAMDBAADAQQAA8EAAAMDBAADIQQAA8EAAAMjBAADAQQAA8EAAAMDBAADAwQAA8EAAAMDBAADAQQAA8EAAAMBBAADAQQAA8MAAAMDBAADAQQAA8EAAAMDBAADIQQAA8MAAAMjBAADIQQAA8EAAAMhBAADIQQAA8EAAAMjBAADIQQAA8EAAAMjBAADAQQAA8EAAAMBBAADAQQAA8EAAAMDBAADIwQAA8EAAAMhBAADAQQAA8EAAAMBBAADIQQAA8EAAAMhBAADIQQAA8EAAAMjBAADIQQAA8EAAAMhBAADAQQAA8EAAAMBB/38AAAAAAAD/fwAAAAAAAP9/AAAAAAAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5/////f/9/AID///9//38AgP///3//fwCA/38AAAAAAAD/fwAAAAAAAP9/AAAAAAAA/////wAA/z//////AAD/P/////8AAP8//3//fwAA/7//f/9/AAD/v/9//38AAP+//38AAAAAAAD/fwAA//8AAP9/AAAAAAAA/38AAP//AAD/fwAAAAAAAP9/AAAAAAAA/3///wAAAAD/f///AAAAAP9//////wAA/3///wAAAAD/f/////8AAP9///8AAAAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5/////f/9/AID///9//38AgP///3//fwCA/3//////AAD/f///AAAAAP9//////wAA/////wAA/7//////AAD/v/////8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/38AAAAAAAD/fwAAAAAAAP9/AAD//wAA/38AAP//AAD/fwAAAAAAAP9/AAAAAAAA/38AAAAAAAD/fwAAAAAAAP9/AAAAAAAA/////wAA/7//////AAD/v/////8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//38AAAAAAAD/fwAAAAAAAP9/AAAAAAAAAAD/f/9/AIAAAP9//38AgAAA/3//fwCA////f/9//n////9//3/+f////3//f/5//////wAA/z//////AAD/P/////8AAP8//3//fwAA/7//f/9/AAD/v/9//38AAP+//3//////AAD/f/////8AAP9///8AAAAAAAD/f/9/AIAAAP9//38AgAAA/3//fwCA////f/9//n////9//3/+f////3//f/5//3//////AAD/f/////8AAP9//////wAA/3//////AAD/f/////8AAP9//////wAA/3//////AAD/f/////8AAP9//////wAA")
 }]
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_oolhu"]
+[sub_resource type="NavigationMesh" id="NavigationMesh_n1uqt"]
+geometry_parsed_geometry_type = 1
+agent_radius = 0.55
+agent_max_slope = 50.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_esqij"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wrkws"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_esqij")
+seamless = true
+seamless_blend_skirt = 0.777
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oolhu"]
+render_priority = 0
+shader = ExtResource("38_wrkws")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_wrkws")
+shader_parameter/color_crust = Color(0.18, 0.03, 0.01, 1)
+shader_parameter/color_lava = Color(0.95, 0.22, 0.02, 1)
+shader_parameter/color_bright = Color(1, 0.55, 0.05, 1)
+shader_parameter/tiling = 6.0
+shader_parameter/speed = 0.6
+
+[sub_resource type="QuadMesh" id="QuadMesh_n1uqt"]
+lightmap_size_hint = Vector2i(602, 602)
+material = SubResource("ShaderMaterial_oolhu")
+size = Vector2(120, 120)
+orientation = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p758o"]
+size = Vector3(120, 54.875244, 120)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_wrkws"]
 _surfaces = [{
 "aabb": AABB(-2.6, -0.7, -3.2175, 5.2, 0.39999998, 6.435),
 "attribute_data": PackedByteArray("ZmYmQAAAAAAAAAAAAAAAAGZmpr8zufq/mZl5QDO5+r8AAAAAvOQiQGZmJkC85CJAmZl5QKsgkEBmZqa/qyCQQAAAAAAAAAAAAAAAAGZmJkBMGa6/XI+QQEwZrr+kcPW/qAofQGZmJkCoCh9AAAAAAE4XdkCkcPW/Thd2QFyPkEBmZqa/pHD1v2Zmpr9cj5BAmZl5QFyPkECZmXlApHD1vwAAAABmZiZAAAAAAAAAAABmZiZAAAAAAGZmJkBmZiZA"),
@@ -216,48 +248,17 @@ size = Vector3(1, 12, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_n1uqt"]
 size = Vector3(1, 12, 1)
 
-[sub_resource type="NavigationMesh" id="NavigationMesh_n1uqt"]
-geometry_parsed_geometry_type = 1
-agent_radius = 0.55
-agent_max_slope = 50.0
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_esqij"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wrkws"]
-width = 64
-height = 64
-noise = SubResource("FastNoiseLite_esqij")
-seamless = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_oolhu"]
-render_priority = 0
-shader = ExtResource("38_wrkws")
-shader_parameter/noise_tex = SubResource("NoiseTexture2D_wrkws")
-shader_parameter/color_crust = Color(0.18, 0.03, 0.01, 1)
-shader_parameter/color_lava = Color(0.95, 0.22, 0.02, 1)
-shader_parameter/color_bright = Color(1, 0.55, 0.05, 1)
-shader_parameter/tiling = 6.0
-shader_parameter/speed = 0.6
-
-[sub_resource type="QuadMesh" id="QuadMesh_n1uqt"]
-material = SubResource("ShaderMaterial_oolhu")
-size = Vector2(120, 120)
-orientation = 1
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_p758o"]
-size = Vector3(120, 54.875244, 120)
-
 [node name="Arena" type="Node3D" unique_id=1278823756]
 script = ExtResource("1_7tkjc")
 tile_scenes = Array[PackedScene]([ExtResource("2_bj08y"), ExtResource("3_fii5o"), ExtResource("4_iekam"), ExtResource("5_mt18m"), ExtResource("6_v83uo"), ExtResource("7_aj5vq"), ExtResource("8_ib381"), ExtResource("9_rwcrb"), ExtResource("10_c246c"), ExtResource("11_mxo75")])
 materials_early_waves = Array[Material]([ExtResource("12_plyvs"), ExtResource("13_oolhu"), ExtResource("14_wrkws"), ExtResource("15_esqij")])
-materials_mid_waves = Array[Material]([ExtResource("15_esqij"), ExtResource("14_wrkws"), ExtResource("16_y1h2f"), ExtResource("17_2356s"), ExtResource("18_lx10w")])
-materials_late_waves = Array[Material]([ExtResource("18_lx10w"), ExtResource("14_wrkws"), ExtResource("12_plyvs"), ExtResource("15_esqij"), SubResource("ShaderMaterial_hlwrn"), SubResource("StandardMaterial3D_oolhu"), SubResource("StandardMaterial3D_wrkws"), SubResource("StandardMaterial3D_esqij"), SubResource("StandardMaterial3D_e1sxw"), SubResource("StandardMaterial3D_y1h2f"), SubResource("StandardMaterial3D_2356s"), SubResource("StandardMaterial3D_lx10w")])
+materials_mid_waves = Array[Material]([ExtResource("15_esqij"), ExtResource("14_wrkws"), ExtResource("16_y1h2f"), ExtResource("17_2356s")])
+materials_late_waves = Array[Material]([ExtResource("14_wrkws"), ExtResource("12_plyvs"), ExtResource("15_esqij"), SubResource("ShaderMaterial_hlwrn"), SubResource("StandardMaterial3D_oolhu"), SubResource("StandardMaterial3D_wrkws"), SubResource("StandardMaterial3D_esqij"), SubResource("StandardMaterial3D_e1sxw"), SubResource("StandardMaterial3D_y1h2f"), SubResource("StandardMaterial3D_2356s"), SubResource("StandardMaterial3D_lx10w")])
 berserker_scene = ExtResource("13_047k2")
 mage_scene = ExtResource("14_qxqcu")
 sniper_scene = ExtResource("15_v3ujw")
-platform_base_y = -15.0
-platform_float_y = 0.0
+platform_base_y = -10.0
+platform_float_y = 3.0
 lava_high_y = 16.0
 lava_damage_per_sec = 20
 
@@ -277,32 +278,113 @@ shape = SubResource("ConcavePolygonShape3D_svdcn")
 transform = Transform3D(1.043, 0, 0, 0, 1.043, 0, 0, 0, 1.043, 0, 7, 0)
 mesh = SubResource("ArrayMesh_rm8pd")
 
-[node name="RescueRaft" type="AnimatableBody3D" parent="Borders" unique_id=620699232]
-transform = Transform3D(0.9587728, 0, 0, 0, 0.9587728, 0, 0, 0, 0.9587728, 0, -15, 0)
+[node name="Borderscol2" type="StaticBody3D" parent="." unique_id=210829656]
+transform = Transform3D(1.043, 0, 0, 0, 1.043, 0, 0, 0, 1.043, 0, 22.5, 0)
 
-[node name="Shape_Cube" type="MeshInstance3D" parent="Borders/RescueRaft" unique_id=53597722]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 11.700001, 0)
-mesh = SubResource("ArrayMesh_oolhu")
-script = ExtResource("2_7tkjc")
-pb_mesh_data = SubResource("Resource_c246c")
-metadata/_pb_pick_mesh_id = -9223370149854104643
-metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Borderscol2" unique_id=934239118]
+shape = SubResource("ConcavePolygonShape3D_svdcn")
 
-metadata/_pb_pick_tris = 12
+[node name="Borders2" type="MeshInstance3D" parent="." unique_id=983856475]
+transform = Transform3D(1.043, 0, 0, 0, 1.043, 0, 0, 0, 1.043, 0, 22.5, 0)
+mesh = SubResource("ArrayMesh_rm8pd")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Borders/RescueRaft" unique_id=139756724]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
-shape = SubResource("BoxShape3D_n1uqt")
+[node name="CSGBox3D" type="CSGBox3D" parent="Borders2" unique_id=1171913761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0.5)
+size = Vector3(1, 1, 2)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Borders/RescueRaft" unique_id=2127495225]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
-mesh = SubResource("BoxMesh_n1uqt")
+[node name="Marker3D" type="Marker3D" parent="Borders2/CSGBox3D" unique_id=2127463130 groups=["sniper_balcony"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6749667, 0)
 
-[node name="VendingMachine" parent="Borders/RescueRaft" unique_id=1865873517 instance=ExtResource("7_1kmof")]
-transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.3, 12, -2.4)
+[node name="Marker3D2" type="Marker3D" parent="Borders2/CSGBox3D" unique_id=1989254237 groups=["sniper_balcony"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6749667, 15)
 
-[node name="CharacterBody3D" parent="Borders/RescueRaft" unique_id=1048860239 instance=ExtResource("7_65vf4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 13, 0.4)
+[node name="Marker3D3" type="Marker3D" parent="Borders2/CSGBox3D" unique_id=1946881793 groups=["sniper_balcony"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 1.6749667, 23.2)
+
+[node name="Marker3D4" type="Marker3D" parent="Borders2/CSGBox3D" unique_id=1771904425 groups=["sniper_balcony"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 1.6749667, 23)
+
+[node name="Marker3D5" type="Marker3D" parent="Borders2/CSGBox3D" unique_id=617413320 groups=["sniper_balcony"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 1.6749667, 23)
+
+[node name="Marker3D6" type="Marker3D" parent="Borders2/CSGBox3D" unique_id=1680195210 groups=["sniper_balcony"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.8, 1.6749667, 14.2)
+
+[node name="Marker3D7" type="Marker3D" parent="Borders2/CSGBox3D" unique_id=1060218670 groups=["sniper_balcony"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.8, 1.6749667, 0.19999981)
+
+[node name="Marker3D8" type="Marker3D" parent="Borders2/CSGBox3D" unique_id=28891734 groups=["sniper_balcony"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.8, 1.6749667, -11.8)
+
+[node name="Marker3D9" type="Marker3D" parent="Borders2/CSGBox3D" unique_id=570552764 groups=["sniper_balcony"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.8, 1.6749667, -24.3)
+
+[node name="Marker3D10" type="Marker3D" parent="Borders2/CSGBox3D" unique_id=1409404073 groups=["sniper_balcony"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.8, 1.6749667, -24.3)
+
+[node name="Marker3D11" type="Marker3D" parent="Borders2/CSGBox3D" unique_id=1280626860 groups=["sniper_balcony"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.799999, 1.6749667, -24.3)
+
+[node name="Marker3D12" type="Marker3D" parent="Borders2/CSGBox3D" unique_id=1275243373 groups=["sniper_balcony"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09999895, 1.6749667, -16.3)
+
+[node name="Marker3D13" type="Marker3D" parent="Borders2/CSGBox3D" unique_id=319366774 groups=["sniper_balcony"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09999895, 1.6749667, -16.3)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Borders2" unique_id=1239266888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 15.5)
+size = Vector3(1, 1, 2)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Borders2" unique_id=256868751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -15.5)
+size = Vector3(1, 1, 2)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Borders2" unique_id=412969173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 0.5)
+size = Vector3(1, 1, 2)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Borders2" unique_id=999741196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -11.5)
+size = Vector3(1, 1, 2)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Borders2" unique_id=854111990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 14.5)
+size = Vector3(1, 1, 2)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Borders2" unique_id=131372891]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.41012195, 0, -24)
+size = Vector3(1, 1, 2)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Borders2" unique_id=16743652]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.589878, 0, -24)
+size = Vector3(1, 1, 2)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Borders2" unique_id=1523042680]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.410122, 0, -23.999998)
+size = Vector3(1, 1, 2)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Borders2" unique_id=862677784]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.41011986, 0, 24)
+size = Vector3(1, 1, 2)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Borders2" unique_id=42717758]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.41012, 0, 24)
+size = Vector3(1, 1, 2)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Borders2" unique_id=1297090448]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.58988, 0, 24)
+size = Vector3(1, 1, 2)
+
+[node name="Borderscol3" type="StaticBody3D" parent="." unique_id=309434166]
+transform = Transform3D(1.043, 0, 0, 0, 1.043, 0, 0, 0, 1.043, 0, 37.97644, 0)
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Borderscol3" unique_id=821106368]
+shape = SubResource("ConcavePolygonShape3D_svdcn")
+
+[node name="Borders3" type="MeshInstance3D" parent="." unique_id=2129672628]
+transform = Transform3D(1.043, 0, 0, 0, 1.043, 0, 0, 0, 1.043, 0, 37.97644, 0)
+visible = false
+mesh = SubResource("ArrayMesh_rm8pd")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=135928292]
 navigation_mesh = SubResource("NavigationMesh_n1uqt")
@@ -322,3 +404,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -29.937622, 0)
 shape = SubResource("BoxShape3D_p758o")
 
 [node name="Node3D" parent="." unique_id=1627267415 instance=ExtResource("10_c246c")]
+
+[node name="Node3D2" parent="." unique_id=1119331163 instance=ExtResource("10_c246c")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -1.2, 0)
+
+[node name="RescueRaft" type="AnimatableBody3D" parent="." unique_id=620699232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.6449995, 0)
+
+[node name="Shape_Cube" type="MeshInstance3D" parent="RescueRaft" unique_id=53597722]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 11.700001, 0)
+mesh = SubResource("ArrayMesh_wrkws")
+script = ExtResource("2_7tkjc")
+pb_mesh_data = SubResource("Resource_c246c")
+metadata/_pb_pick_mesh_id = -9223370203188874147
+metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
+
+metadata/_pb_pick_tris = 12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RescueRaft" unique_id=139756724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("BoxShape3D_n1uqt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RescueRaft" unique_id=2127495225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+mesh = SubResource("BoxMesh_n1uqt")
+
+[node name="VendingMachine" parent="RescueRaft" unique_id=1865873517 instance=ExtResource("7_1kmof")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.3, 12, -2.4)
+
+[node name="CharacterBody3D" parent="RescueRaft" unique_id=1048860239 instance=ExtResource("7_65vf4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 13, 0.4)

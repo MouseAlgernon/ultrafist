@@ -1,0 +1,57 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://UI/death_screen.gd" id="1_death"]
+
+[node name="DeathScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+script = ExtResource("1_death")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.12, 0, 0, 0.78)
+
+[node name="Center" type="CenterContainer" parent="Dim"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Dim/Center"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Dim/Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.12, 0.12, 1)
+theme_override_font_sizes/font_size = 96
+text = "YOU DIED"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Dim/Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 20
+text = "R — начать заново"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="Dim/Center/VBox"]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Заново"
+
+[node name="MenuButton" type="Button" parent="Dim/Center/VBox"]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "В меню"

@@ -79,6 +79,10 @@ var locked_aim_target: Vector3 = Vector3.ZERO
 var laser_locked: bool = false
 
 func _ready() -> void:
+	collision_layer = 2 
+	collision_mask = 3  
+
+
 	add_to_group("enemy")
 	player = get_tree().get_first_node_in_group("player")
 	is_boss = (enemy_type == EnemyType.BOSS)
@@ -88,7 +92,7 @@ func _ready() -> void:
 	var base_hp: int = r_hp if enemy_type == EnemyType.RUNNER else t_hp
 	hp = maxi(1, int(round(base_hp * hp_multiplier)))
 
-	# 8% шанс стать пьяным
+
 	is_drunk = randf() < 0.08
 	chosen_idle = ANIMS["drunk_idle"] if is_drunk else ANIMS["idle"]
 
@@ -430,7 +434,7 @@ func shoot_at_player() -> void:
 	if is_dead or is_wind_launched or not is_instance_valid(player):
 		is_busy = false
 		return
-
+	AudioManager.play("shoot", 0.12, -3.0)
 	spawn_bullet()
 	shoot_timer = shoot_cooldown
 	is_busy = false
@@ -497,12 +501,15 @@ func apply_wind_push(dir: Vector3, force: float, base_dmg: int, wall_dmg: int) -
 			velocity = flat_dir * force + Vector3.UP * 6.5
 
 func die() -> void:
+	AudioManager.play("enemy_die", 0.15)
 	if is_dead:
 		return
 	is_dead = true
+	SaveData.arena_kills += 1
 	is_aiming = false
 	collision_layer = 0
 	collision_mask = 1
+	
 
 	if anim:
 		var death_anim: String = str(ANIMS["death"].pick_random())

@@ -1,9 +1,13 @@
 extends Node3D
 
 @export_group("Видео для этапов (опционально .ogv)")
+@export_group("Видео для этапов (опционально .ogv)")
 @export var video_1: VideoStream
+@export var voice_1: AudioStream
 @export var video_2: VideoStream
+@export var voice_2: AudioStream
 @export var video_3: VideoStream
+@export var voice_3: AudioStream
 
 @export_group("Узлы комнаты")
 @export var projector_screen: Node3D
@@ -498,23 +502,24 @@ func _start_squad_combat() -> void:
 func trigger_video_step() -> void:
 	if current_step == Step.WATCH_VID_1:
 		advance_to(Step.PLAYING_VID_1)
-		projector_screen.play_video(video_1)
+		projector_screen.play_video(video_1, voice_1)
 		await projector_screen.video_finished
 		advance_to(Step.KILL_FREE)
 
 	elif current_step == Step.WATCH_VID_2:
 		advance_to(Step.PLAYING_VID_2)
-		projector_screen.play_video(video_2)
+		projector_screen.play_video(video_2, voice_2)
 		await projector_screen.video_finished
 		advance_to(Step.PARRY_SINGLE)
 
 	elif current_step == Step.WATCH_VID_3:
 		advance_to(Step.PLAYING_VID_3)
-		projector_screen.play_video(video_3)
+		projector_screen.play_video(video_3, voice_3)
 		await projector_screen.video_finished
 		projector_screen.slide_open()
 		await projector_screen.door_opened
 		advance_to(Step.FIRING_SQUAD_POS)
+
 
 
 func set_lamps_parry_state(is_yellow: bool) -> void:

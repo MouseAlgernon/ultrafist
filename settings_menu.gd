@@ -85,7 +85,7 @@ func _ready() -> void:
 	main_vbox.add_child(back_btn)
 
 func build_controls_ui(list: VBoxContainer) -> void:
-	# Переключатель качества графики (High / Low)
+
 	var gfx_row = HBoxContainer.new()
 	var gfx_lbl = Label.new()
 	gfx_lbl.text = "Graphics Quality"
@@ -105,14 +105,30 @@ func build_controls_ui(list: VBoxContainer) -> void:
 	gfx_row.add_child(gfx_btn)
 	list.add_child(gfx_row)
 
-	# Чувствительность мыши
+	_add_volume_slider(list, "Master Volume", SaveData.vol_master, func(val: float):
+		SaveData.vol_master = val
+		SaveData.save_data()
+		AudioManager.apply_volumes()
+	)
+	_add_volume_slider(list, "Music Volume", SaveData.vol_music, func(val: float):
+		SaveData.vol_music = val
+		SaveData.save_data()
+		AudioManager.apply_volumes()
+	)
+	_add_volume_slider(list, "SFX Volume", SaveData.vol_sfx, func(val: float):
+		SaveData.vol_sfx = val
+		SaveData.save_data()
+		AudioManager.apply_volumes()
+	)
+
+
 	var sens_row = HBoxContainer.new()
 	var sens_lbl = Label.new()
 	sens_lbl.text = "Sensitivity: " + str(snapped(Balance.mouse_sensitivity, 0.05))
 	sens_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sens_lbl.add_theme_font_size_override("font_size", 20)
 
-	# Переключатель PS1 ретро-фильтра
+
 	var ps1_row = HBoxContainer.new()
 	var ps1_lbl = Label.new()
 	ps1_lbl.text = "PS1 Retro Filter"
@@ -135,7 +151,6 @@ func build_controls_ui(list: VBoxContainer) -> void:
 	ps1_row.add_child(ps1_btn)
 	list.add_child(ps1_row)
 
-	# Переключатель тряски камеры
 	var shake_row = HBoxContainer.new()
 	var shake_lbl = Label.new()
 	shake_lbl.text = "Camera Shake"
@@ -172,7 +187,7 @@ func build_controls_ui(list: VBoxContainer) -> void:
 	sens_row.add_child(sens_slider)
 	list.add_child(sens_row)
 
-	# Кнопки переназначения клавиш
+
 	for action in ACTIONS:
 		if not InputMap.has_action(action):
 			continue
@@ -264,3 +279,24 @@ func build_levels_ui(list: VBoxContainer) -> void:
 			)
 			list.add_child(btn)
 		file_name = dir.get_next()
+
+func _add_volume_slider(parent: VBoxContainer, title_txt: String, init_val: float, on_changed: Callable) -> void:
+	var row := HBoxContainer.new()
+	var lbl := Label.new()
+	lbl.text = title_txt
+	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lbl.add_theme_font_size_override("font_size", 20)
+
+	var slider := HSlider.new()
+	slider.min_value = 0.0
+	slider.max_value = 1.0
+	slider.step = 0.05
+	slider.value = init_val
+	slider.custom_minimum_size = Vector2(220, 32)
+	slider.value_changed.connect(func(v: float):
+		on_changed.call(v)
+	)
+
+	row.add_child(lbl)
+	row.add_child(slider)
+	parent.add_child(row)

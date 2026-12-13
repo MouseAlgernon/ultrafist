@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://ci3pg7lunhige"]
+
+[ext_resource type="Script" uid="uid://dxqvxk6nxu7l5" path="res://UI/hud.gd" id="1_hud"]
+[ext_resource type="Shader" uid="uid://che1v3mqy1prk" path="res://UI/hud.gdshader" id="2_bytes"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p758o"]
+shader = ExtResource("2_bytes")
+shader_parameter/fov_bend = -0.10000000242093002
+shader_parameter/edge_stretch = 0.88000002526686
+shader_parameter/chromatic_aberration = 0.0025
+
+[sub_resource type="StyleBoxFlat" id="panel_bg"]
+bg_color = Color(0.05, 0.05, 0.05, 0.75)
+border_width_left = 4
+border_color = Color(0.9, 0.1, 0.1, 1)
+
+[sub_resource type="StyleBoxFlat" id="trail_fill"]
+bg_color = Color(1, 0.85, 0.2, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="hp_empty"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="hp_fill"]
+bg_color = Color(0.95, 0.12, 0.12, 1)
+
+[sub_resource type="StyleBoxFlat" id="shield_fill"]
+bg_color = Color(0.2, 0.8, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="mirror_style"]
+bg_color = Color(0.12, 0.12, 0.14, 0.95)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.75, 0.78, 0.82, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="HUD" type="CanvasLayer" unique_id=1631120719]
+layer = 0
+script = ExtResource("1_hud")
+
+[node name="HudViewportContainer" type="SubViewportContainer" parent="." unique_id=723523444]
+material = SubResource("ShaderMaterial_p758o")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="HudViewport" type="SubViewport" parent="HudViewportContainer" unique_id=1125634019]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="FlashRect" type="ColorRect" parent="HudViewportContainer/HudViewport" unique_id=785293944]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 0)
+
+[node name="HealthPanel" type="Panel" parent="HudViewportContainer/HudViewport" unique_id=1697661571]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -125.0
+offset_right = 370.0
+offset_bottom = -30.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("panel_bg")
+
+[node name="TrailBar" type="ProgressBar" parent="HudViewportContainer/HudViewport/HealthPanel" unique_id=1877673195]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 45.0
+offset_right = 325.0
+offset_bottom = 67.0
+theme_override_styles/fill = SubResource("trail_fill")
+value = 100.0
+show_percentage = false
+
+[node name="HpBar" type="ProgressBar" parent="HudViewportContainer/HudViewport/HealthPanel" unique_id=643711727]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 45.0
+offset_right = 325.0
+offset_bottom = 67.0
+theme_override_styles/background = SubResource("hp_empty")
+theme_override_styles/fill = SubResource("hp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="ShieldBar" type="ProgressBar" parent="HudViewportContainer/HudViewport/HealthPanel" unique_id=752318582]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 73.0
+offset_right = 325.0
+offset_bottom = 83.0
+theme_override_styles/fill = SubResource("shield_fill")
+value = 100.0
+show_percentage = false
+
+[node name="HpLabel" type="Label" parent="HudViewportContainer/HudViewport/HealthPanel" unique_id=820599605]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 4.0
+offset_right = 115.0
+offset_bottom = 43.0
+theme_override_font_sizes/font_size = 32
+text = "HP 100"
+
+[node name="MirrorPanel" type="PanelContainer" parent="HudViewportContainer/HudViewport" unique_id=118984017]
+visible = false
+offset_left = 25.0
+offset_top = 25.0
+offset_right = 253.0
+offset_bottom = 160.0
+theme_override_styles/panel = SubResource("mirror_style")
+
+[node name="VBox" type="VBoxContainer" parent="HudViewportContainer/HudViewport/MirrorPanel" unique_id=1201209042]
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="HudViewportContainer/HudViewport/MirrorPanel/VBox" unique_id=267500399]
+custom_minimum_size = Vector2(220, 110)
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="HudViewportContainer/HudViewport/MirrorPanel/VBox/SubViewportContainer" unique_id=68640527]
+handle_input_locally = false
+size = Vector2i(220, 110)
+render_target_update_mode = 0
+
+[node name="MirrorCam" type="Camera3D" parent="HudViewportContainer/HudViewport/MirrorPanel/VBox/SubViewportContainer/SubViewport" unique_id=748000709]
+fov = 85.0
+
+[node name="Label" type="Label" parent="HudViewportContainer/HudViewport/MirrorPanel/VBox" unique_id=1279941416]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 9
+text = "OBJECTS IN MIRROR ARE CLOSER"
+horizontal_alignment = 1

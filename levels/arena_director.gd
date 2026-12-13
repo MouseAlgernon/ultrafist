@@ -19,10 +19,10 @@ extends Node3D
 @export var sniper_scene: PackedScene
 
 @export_group("Высоты Платформы и Лавы")
-@export var platform_base_y: float = 11.5   # Высота платформы во время боя (10-13 м, куда надо запрыгнуть)
-@export var platform_float_y: float = 14.5  # Насколько всплывает на волне лавы
-@export var lava_low_y: float = -5.0        # Лава спрятана под полом во время боя
-@export var lava_high_y: float = 10.8       # Максимальный подъём лавы (чуть ниже платформы 11.5 м!)
+@export var platform_base_y: float = 11.5
+@export var platform_float_y: float = 14.5
+@export var lava_low_y: float = -5.0
+@export var lava_high_y: float = 10.8
 @export var lava_damage_per_sec: int = 35
 
 @onready var nav_region: NavigationRegion3D = find_child("NavigationRegion3D", true, false)
@@ -35,10 +35,18 @@ enum State { COMBAT, LAVA_RISING, REBUILDING, DRAINING, LAUNCHING }
 var current_state: State = State.COMBAT
 
 var wave_number: int = 0
+var total_wave_enemies: int = 0
 var lava_dmg_timer: float = 0.0
 var is_baking_nav: bool = false
 
+# Переменные для 11-й бесконечной волны
+var wave_11_kills: int = 0
+var wave_11_spawn_timer: float = 0.0
+var wave_11_last_alive_count: int = 0
+
 func _ready() -> void:
+	SaveData.reset_arena_buffs()
+
 	if rescue_raft:
 		rescue_raft.position = Vector3(0.0, platform_base_y, 0.0)
 		rescue_raft.rotation_degrees = Vector3.ZERO
@@ -61,7 +69,6 @@ func _ready() -> void:
 	start_next_wave()
 
 func _ensure_column_pillar() -> void:
-	# Автоматически добавляем ножку-колонну вниз до пола, чтобы платформа никогда не висела в космосе
 	if rescue_raft.get_node_or_null("AutoPillar"):
 		return
 	var pillar_mesh := MeshInstance3D.new()
@@ -91,31 +98,65 @@ func _process(delta: float) -> void:
 					body.die()
 
 	if current_state == State.COMBAT and enemies_container:
-		var alive_enemies := 0
+		var alive_list: Array = []
 		for e in enemies_container.get_children():
 			if is_instance_valid(e) and not e.get("is_dead"):
-				alive_enemies += 1
+				alive_list.append(e)
 
-		if wave_number > 0 and alive_enemies == 0:
-			begin_wave_transition()
+		var player := get_tree().get_first_node_in_group("player")
+		if player and is_instance_valid(player.get("hud")):
+			var cam := get_viewport().get_camera_3d()
+			player.hud.update_arena_wave(wave_number, alive_list.size(), total_wave_enemies, alive_list, cam)
 
+		# кранк ту 11
+		if wave_number >= 11:
+			if alive_list.size() < wave_11_last_alive_count:
+				wave_11_kills += (wave_11_last_alive_count - alive_list.size())
+			wave_11_last_alive_count = alive_list.size()
+
+			wave_11_spawn_timer -= delta
+			# сложность только растет
+			var max_concurrent := mini(8 + int(wave_11_kills / 4), 22)
+			if wave_11_spawn_timer <= 0.0 and alive_list.size() < max_concurrent:
+				var batch_size := mini(1 + int(wave_11_kills / 6), 4)
+				spawn_wave_11_reinforcements(batch_size)
+				wave_11_last_alive_count += batch_size
+				wave_11_spawn_timer = maxf(1.4, 3.8 - float(wave_11_kills) * 0.08)
+		else:
+			if wave_number > 0 and alive_list.is_empty():
+				begin_wave_transition()
 func begin_wave_transition() -> void:
+	AudioManager.play("lava", 0.05)
 	if current_state != State.COMBAT:
 		return
 	current_state = State.LAVA_RISING
 
+	SaveData.arena_reward_points += 1
+	SaveData.curse_used_this_wave = false
+	_refresh_terminal_ui()
+
 	var player := get_tree().get_first_node_in_group("player") as CharacterBody3D
 
-	# 1. Лава поднимается до 10.8 м, и ОДНОВРЕМЕННО платформа всплывает до 14.5 м (не давая лаве себя затопить!)
+	for step in 3:
+		var sec_left := 3 - step
+		if player:
+			if is_instance_valid(player.get("hud")):
+				player.hud.show_lava_countdown(sec_left)
+			if player.has_method("add_camera_shake"):
+				player.add_camera_shake(0.32)
+		await get_tree().create_timer(1.0).timeout
+
+	if player and is_instance_valid(player.get("hud")):
+		player.hud.hide_lava_countdown()
+
 	if player and player.has_method("add_camera_shake"):
-		player.add_camera_shake(0.28)
+		player.add_camera_shake(0.25)
 
 	var t_rise := create_tween().set_parallel(true)
-	t_rise.tween_property(lava_body, "position:y", lava_high_y, 3.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	t_rise.tween_property(rescue_raft, "position:y", platform_float_y, 3.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t_rise.tween_property(lava_body, "position:y", lava_high_y, 5.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t_rise.tween_property(rescue_raft, "position:y", platform_float_y, 5.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await t_rise.finished
 
-	# 2. Лава на максимуме — перестраиваем тайлы под ней
 	current_state = State.REBUILDING
 	cleanup_debris_and_bullets()
 	rebuild_arena_tiles()
@@ -128,15 +169,13 @@ func begin_wave_transition() -> void:
 
 	await get_tree().create_timer(0.4).timeout
 
-	# 3. Сначала лава быстро уходит вниз (открывая новую карту), а платформа держит игрока наверху
 	current_state = State.DRAINING
 	var t_drain := create_tween()
-	t_drain.tween_property(lava_body, "position:y", lava_low_y, 1.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t_drain.tween_property(lava_body, "position:y", lava_low_y, 1.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await t_drain.finished
 
 	start_next_wave()
 
-	# 4. Платформа быстро опускается на базовые 11.5 м и сбрасывает игрока в бой
 	var t_drop := create_tween()
 	t_drop.tween_property(rescue_raft, "position:y", platform_base_y, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	await t_drop.finished
@@ -146,6 +185,11 @@ func begin_wave_transition() -> void:
 
 	await get_tree().create_timer(0.3).timeout
 	current_state = State.COMBAT
+
+func _refresh_terminal_ui() -> void:
+	for node in get_tree().current_scene.find_children("*", "Control", true, false):
+		if node.has_method("update_arena_tab_ui"):
+			node.update_arena_tab_ui()
 
 func launch_player_from_column() -> void:
 	var player := get_tree().get_first_node_in_group("player") as CharacterBody3D
@@ -206,20 +250,24 @@ func apply_wave_material_to_tile(tile: Node3D) -> void:
 func _on_nav_bake_finished() -> void:
 	is_baking_nav = false
 
-func start_next_wave() -> void:
-	wave_number += 1
-
-	var spawn_points: Array[Vector3] = []
+func _get_floor_spawn_points() -> Array[Vector3]:
+	var pts: Array[Vector3] = []
 	if tiles_container:
 		for marker in tiles_container.find_children("*", "Marker3D", true, false):
 			if marker.is_in_group("enemy_spawn"):
-				spawn_points.append(marker.global_position)
-
-	if spawn_points.is_empty():
+				pts.append(marker.global_position)
+	if pts.is_empty():
 		for i in 8:
 			var angle := (TAU / 8.0) * i
-			spawn_points.append(Vector3(cos(angle) * tile_size, 1.5, sin(angle) * tile_size))
+			pts.append(Vector3(cos(angle) * tile_size, 1.5, sin(angle) * tile_size))
+	return pts
 
+func start_next_wave() -> void:
+	wave_number += 1
+	wave_11_kills = 0
+	wave_11_spawn_timer = 2.5
+
+	var spawn_points := _get_floor_spawn_points()
 	spawn_points.shuffle()
 
 	var enemies_to_spawn: Array[PackedScene] = []
@@ -231,7 +279,7 @@ func start_next_wave() -> void:
 		if wave_number >= 2 and berserker_scene: pool.append(berserker_scene)
 		if wave_number >= 2 and mage_scene: pool.append(mage_scene)
 		if wave_number >= 3 and juggernaut_scene: pool.append(juggernaut_scene)
-		if wave_number >= 3 and sniper_scene: pool.append(sniper_scene)
+		# теперь снайперы почти как в ффв
 		enemies_to_spawn.append(pool.pick_random())
 
 	for i in enemies_to_spawn.size():
@@ -242,6 +290,51 @@ func start_next_wave() -> void:
 		enemies_container.add_child(enemy)
 		var pt := spawn_points[i % spawn_points.size()]
 		enemy.global_position = pt + Vector3(randf_range(-0.6, 0.6), 0.2, randf_range(-0.6, 0.6))
+	var balcony_snipers_count := 0
+	if wave_number >= 6 and sniper_scene and enemies_container:
+		var balcony_markers := get_tree().get_nodes_in_group("sniper_balcony")
+		if not balcony_markers.is_empty():
+			balcony_markers.shuffle()
+			# С каждой волной после 6-й снайперов на балконах становится больше (от 2 до всех балконов)
+			balcony_snipers_count = mini(2 + (wave_number - 6), balcony_markers.size())
+			for b_idx in balcony_snipers_count:
+				var m := balcony_markers[b_idx] as Node3D
+				if is_instance_valid(m):
+					var sniper := sniper_scene.instantiate() as Node3D
+					enemies_container.add_child(sniper)
+					sniper.global_position = m.global_position + Vector3(0.0, 0.2, 0.0)
+
+	total_wave_enemies = enemies_to_spawn.size() + balcony_snipers_count
+	wave_11_last_alive_count = total_wave_enemies
+
+func spawn_wave_11_reinforcements(amount: int) -> void:
+	if not enemies_container:
+		return
+
+	var spawn_points := _get_floor_spawn_points()
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+
+	# Сортировка точек спавна
+	if is_instance_valid(player):
+		var p_pos := player.global_position
+		spawn_points.sort_custom(func(a: Vector3, b: Vector3): return a.distance_squared_to(p_pos) > b.distance_squared_to(p_pos))
+
+	var far_points := spawn_points.slice(0, mini(3, spawn_points.size()))
+
+	var pool: Array[PackedScene] = [runner_scene]
+	if turret_scene: pool.append(turret_scene)
+	if berserker_scene: pool.append(berserker_scene)
+	if mage_scene: pool.append(mage_scene)
+	if juggernaut_scene: pool.append(juggernaut_scene)
+
+	for i in amount:
+		var scene: PackedScene = pool.pick_random()
+		if not scene:
+			continue
+		var enemy := scene.instantiate() as Node3D
+		enemies_container.add_child(enemy)
+		var pt: Vector3 = far_points[i % far_points.size()]
+		enemy.global_position = pt + Vector3(randf_range(-0.8, 0.8), 0.2, randf_range(-0.8, 0.8))
 
 func cleanup_debris_and_bullets() -> void:
 	for b in get_tree().get_nodes_in_group("bullet"):

@@ -1,28 +1,28 @@
 extends Control
 
-const FIRST_LEVEL = "res://levels/level_1.tscn"								# первый уровень (обучение)
-const ARENA_LEVEL = "res://levels/arena.tscn"								# укажите точный путь к сцене арены!
+const FIRST_LEVEL = "res://levels/level_1.tscn"					
+const ARENA_LEVEL = "res://levels/arena.tscn"							
 const SETTINGS_SCENE = preload("res://settings_menu.tscn")
 
 var main_box: VBoxContainer
 var credits_panel: PanelContainer
 
 func _ready() -> void:
+	AudioManager.play_music(false)
 	Engine.time_scale = 1.0
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-	# Оборачиваем в CanvasLayer — он сам растягивается на весь экран при любом размере корневого Control
 	var canvas = CanvasLayer.new()
 	add_child(canvas)
 
-	# 1. Фон на весь экран
+
 	var bg = ColorRect.new()
 	bg.color = Color(0.07, 0.07, 0.09, 1.0)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	canvas.add_child(bg)
 
-	# 2. Центрирующий контейнер на весь экран
+
 	var center = CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	canvas.add_child(center)
@@ -39,7 +39,6 @@ func _ready() -> void:
 	title.add_theme_color_override("font_color", Color(0.95, 0.2, 0.2))
 	main_box.add_child(title)
 
-	# Кнопка Играть (меняет назначение после прохождения 1-го уровня)
 	if SaveData.level_1_completed:
 		add_menu_button("PLAY (arena)", func():
 			get_tree().change_scene_to_file(ARENA_LEVEL)
@@ -52,7 +51,7 @@ func _ready() -> void:
 			get_tree().change_scene_to_file(FIRST_LEVEL)
 		)
 
-	# Кнопка Настройки
+
 	add_menu_button("Setttings", func():
 		main_box.hide()
 		var settings = SETTINGS_SCENE.instantiate()
@@ -60,7 +59,7 @@ func _ready() -> void:
 		settings.closed.connect(func(): main_box.show())
 	)
 
-	# Кнопка Авторы (Credits)
+
 	add_menu_button("Credits", func():
 		main_box.hide()
 		credits_panel.show()

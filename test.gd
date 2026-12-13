@@ -11,7 +11,6 @@ func _run() -> void:
 	var content := file.get_as_text()
 	file.close()
 
-	# Твои итоговые значения со скриншотов
 	var updates := {
 		"player_max_hp": 100,
 		"player_walk_speed": 10.0,

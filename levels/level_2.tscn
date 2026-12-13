@@ -8,7 +8,6 @@
 [ext_resource type="ArrayMesh" uid="uid://cavbjuvoavhn" path="res://levels/Level_2.res" id="6_itbe0"]
 [ext_resource type="Material" uid="uid://b031d7aeb2dgr" path="res://Entitys/staris.tres" id="7_xrja0"]
 [ext_resource type="PackedScene" uid="uid://cppussh1h74db" path="res://LAMP_IDICATOR.tscn" id="8_he6wg"]
-[ext_resource type="Texture2D" uid="uid://b2osto3u213gb" path="res://Asset/SBS - Horror Texture Pack 128x128/128x128/Floor/Horror_Floor_07-128x128.png" id="9_jqt73"]
 [ext_resource type="Script" uid="uid://bdw1qbja3lfaq" path="res://levels/exitStartRoom.gd" id="10_00pa0"]
 [ext_resource type="PackedScene" uid="uid://brdpu2vglshtc" path="res://Entitys/ennemy_runner.tscn" id="11_amxoe"]
 [ext_resource type="PackedScene" uid="uid://blmuafxu7xmm5" path="res://Entitys/ennemy_turret.tscn" id="12_cp3aq"]
@@ -81,8 +80,11 @@ size = Vector3(9, 0.5, 3.3914921)
 [sub_resource type="BoxMesh" id="BoxMesh_ysmlf"]
 size = Vector3(4, 5, 0.3)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k2aru"]
+load_path = "res://.godot/imported/Horror_Floor_07-128x128.png-314cfa6117041ef3c87d5e9daf7feb58.s3tc.ctex"
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nap4l"]
-albedo_texture = ExtResource("9_jqt73")
+albedo_texture = SubResource("CompressedTexture2D_k2aru")
 uv1_scale = Vector3(5, 5, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q5bw4"]
@@ -194,10 +196,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 28.4, -87.2704)
 omni_range = 16.0
 
 [node name="OmniLight3D8" type="OmniLight3D" parent="NavigationAgent3D" unique_id=1445105885]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 29.8, -71.6704)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 28.8, -70.6704)
 light_color = Color(1, 1, 0.9019608, 1)
 light_energy = 16.0
-omni_range = 4096.0
+omni_range = 70.0
+omni_attenuation = 1.42
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="NavigationAgent3D/OmniLight3D8" unique_id=1768502559]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 9, 56)
+light_energy = 0.8
+sky_mode = 1
 
 [node name="OmniLight3D6" type="OmniLight3D" parent="NavigationAgent3D" unique_id=1840720196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 28.4, -35.2704)
@@ -739,7 +747,8 @@ coin_id = "coin_5"
 
 [node name="levelExir" parent="." unique_id=746149896 instance=ExtResource("20_h351q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, -15, -104)
-next_level_path = "uid://b5p2fn2wcfy2s"
+next_level_path = "uid://6hngslqsixdc"
+loading_title = "ARENA // OVERDRIVE"
 
 [node name="pithole" type="Node3D" parent="." unique_id=2007526975]
 
@@ -819,5 +828,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 36, 15)
 
 [node name="ennemy_berserker5" parent="WAR" unique_id=1575617682 instance=ExtResource("15_4xp61")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 36, 18)
+
+[node name="ennemy_sniper3" parent="." unique_id=421753846 instance=ExtResource("13_wgvos")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.3, 24, -95)
 
 [editable path="ennemy_model"]

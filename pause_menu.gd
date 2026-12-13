@@ -24,7 +24,7 @@ func _ready() -> void:
 		arena_btn.add_theme_font_size_override("font_size", 22)
 		arena_btn.pressed.connect(_on_arena_pressed)
 		main_box.add_child(arena_btn)
-		main_box.move_child(arena_btn, 1) # Ставим сразу под кнопкой Resume
+		main_box.move_child(arena_btn, 1)
 func _on_arena_pressed() -> void:
 	Engine.time_scale = 1.0
 	get_tree().paused = false
@@ -33,7 +33,7 @@ func _on_arena_pressed() -> void:
 
 
 func toggle_pause() -> void:
-	Engine.time_scale = 1.0														# снимаем любой хитстоп при открытии/закрытии паузы!
+	Engine.time_scale = 1.0													
 	var is_paused = not get_tree().paused
 	get_tree().paused = is_paused
 	visible = is_paused
@@ -43,12 +43,12 @@ func toggle_pause() -> void:
 
 
 func _on_restart_pressed() -> void:
-	Engine.time_scale = 1.0														# сбрасываем хитстоп перед рестартом!
+	Engine.time_scale = 1.0														
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_tree().reload_current_scene()
 
-func _on_settings_pressed() -> void:											# открыть сцену настроек поверх паузы
+func _on_settings_pressed() -> void:									
 	main_box.hide()
 	var settings = SETTINGS_SCENE.instantiate()
 	add_child(settings)
@@ -57,7 +57,7 @@ func _on_settings_pressed() -> void:											# открыть сцену на�
 	)
 
 func _on_quit_pressed() -> void:
-	Engine.time_scale = 1.0														# сбрасываем хитстоп перед выходом в меню!
+	Engine.time_scale = 1.0												
 	var cfg = ConfigFile.new()
 	cfg.set_value("Settings", "sensitivity", Balance.mouse_sensitivity)
 	cfg.save("user://savegame.cfg")

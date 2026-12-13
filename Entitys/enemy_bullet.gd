@@ -86,27 +86,26 @@ func release_from_shield() -> void:
 	damage = max(1, int(damage * Balance.released_bullet_dmg_mult))
 	set_bullet_color(Color(1.0, 0.5, 0.1), Color(0.6, 0.2, 0.0))
 
-func parry(fallback_dir: Vector3) -> void:										# идеальное парирование в стрелка
+func parry(fallback_dir: Vector3) -> void:	
 	state = State.PARRIED
 	current_shield = null
 	speed *= Balance.parry_speed_mult
 	
-	# Если стрелок жив — летим прямо в него, иначе по направлению взгляда
+
 	if is_instance_valid(shooter):
 		direction = ((shooter.global_position + Vector3.UP * 1.0) - global_position).normalized()
 	else:
 		direction = fallback_dir
 		
-	set_bullet_color(Balance.parry_head_color, Balance.parry_tail_color)		# ярко-голубой/белый цвет
+	set_bullet_color(Balance.parry_head_color, Balance.parry_tail_color)		
 
-func set_bullet_color(head_col: Color, tail_col: Color) -> void:				# смена цвета для любого типа материала
+func set_bullet_color(head_col: Color, tail_col: Color) -> void:				
 	if not mesh:
-		# Если узел меша называется иначе — ищем первый MeshInstance3D внутри модели
 		mesh = find_child("*", true, false) as MeshInstance3D
 	if mesh:
 		var mat = mesh.get_active_material(0)
 		if mat:
-			mat = mat.duplicate()												# клонируем, чтобы не перекрасить все пули
+			mat = mat.duplicate()					
 			mesh.material_override = mat
 			if mat is ShaderMaterial:
 				mat.set_shader_parameter("head_color", head_col)

@@ -1,7 +1,6 @@
 extends Node3D
 
-## Сцена UI экрана (terminal_ui.tscn). Поправь путь, если файл лежит в другой папке,
-## либо назначь сцену в инспекторе.
+
 @export var ui_scene: PackedScene = preload("res://terminal_ui.tscn")
 
 @onready var screen_mesh: MeshInstance3D = find_child("ScreenMesh", true, false)

@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Balance="*uid://dtr7gcekj0vmq"
 SceneTransition="*uid://cn02k6k83do7q"
 SaveData="*uid://dr8awfqiyroie"
+AudioManager="*uid://db0rugelckwqh"
 
 [display]
 

@@ -26,7 +26,7 @@ var path_update_timer = 0.0
 var is_wind_launched = false
 var slam_damage = 0
 
-func _ready() -> void:															# поиск игрока
+func _ready() -> void:															
 	add_to_group("enemy")
 	player = get_tree().get_first_node_in_group("player")
 	if not player:
@@ -36,11 +36,11 @@ func _ready() -> void:															# поиск игрока
 		nav_agent.target_desired_distance = attack_range - 0.3
 
 func _physics_process(delta: float) -> void:
-	# ГРАВИТАЦИЯ
+
 	if not is_on_floor():
 		velocity.y -= 22.0 * delta
 
-	# 1. ПОЛЕТ ОТ УЛЬТЫ (ВЕТРА)
+
 	if is_wind_launched:
 		move_and_slide()
 		if is_on_wall():														# удар об стену до падения
@@ -50,14 +50,12 @@ func _physics_process(delta: float) -> void:
 			is_wind_launched = false
 		return
 
-	# 2. ДВИЖЕНИЕ И АТАКА
 	if player:
 		var dist_to_player = global_position.distance_to(player.global_position)
 
 		if dist_to_player > attack_range:										# бежит к игроку
 			var next_pos = player.global_position
 			
-			# Используем навигацию, только если путь реально построен
 			if nav_agent:
 				path_update_timer -= delta
 				if path_update_timer <= 0.0:
@@ -112,11 +110,10 @@ func shoot_at_player() -> void:													# выстрел снарядом
 	var aim_target = player.global_position + Vector3.UP * 1.0
 	bullet.direction = (aim_target - bullet.global_position).normalized()
 
-func take_damage(amount: int) -> void:											# получение урона
+func take_damage(amount: int) -> void:										
 	hp -= amount
 	flash_hit()
 	
-	# Лечение кровью в упор (как в ULTRAKILL)
 	if player and global_position.distance_to(player.global_position) < 4.5:
 		if player.has_method("heal"):
 			player.heal(10)
@@ -136,7 +133,7 @@ func apply_wind_push(dir: Vector3, force: float, base_dmg: int, wall_dmg: int) -
 		var flat_dir = Vector3(dir.x, 0.0, dir.z).normalized()
 		velocity = flat_dir * force + Vector3.UP * 6.5
 
-func flash_hit() -> void:														# белая вспышка при попадании
+func flash_hit() -> void:													
 	if mesh and mesh.get_active_material(0):
 		var mat = mesh.get_active_material(0)
 		var old_color = mat.albedo_color
@@ -145,7 +142,7 @@ func flash_hit() -> void:														# белая вспышка при поп
 		if is_instance_valid(self):
 			mat.albedo_color = old_color
 
-func die() -> void:																# смерть
+func die() -> void:									
 	if player and player.has_method("add_overdrive"):
 		player.add_overdrive(15.0)
 	queue_free()

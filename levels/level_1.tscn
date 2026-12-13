@@ -2,11 +2,17 @@
 
 [ext_resource type="Texture2D" uid="uid://c2pk8b2dbhixp" path="res://levels/checkboard.png" id="1_jirdo"]
 [ext_resource type="Script" uid="uid://ht5h768j6mi8" path="res://level_1_tutorial.gd" id="1_n46q3"]
+[ext_resource type="VideoStream" uid="uid://dirxot7ysheok" path="res://Asset/video1.ogv" id="2_5ot28"]
 [ext_resource type="PackedScene" uid="uid://bfo6q7nlhgvax" path="res://projector_window.tscn" id="2_bt44k"]
 [ext_resource type="PackedScene" uid="uid://ddag56cl0yppe" path="res://Projector.tscn" id="3_3sk1a"]
 [ext_resource type="Material" uid="uid://c11u5kxy8x3vp" path="res://Entitys/new_standard_material_3d.tres" id="3_08mmt"]
+[ext_resource type="AudioStream" uid="uid://pnnh3fqv30qt" path="res://Asset/audio1.wav" id="3_vjtdm"]
+[ext_resource type="AudioStream" uid="uid://dvwuuhfxskbp0" path="res://Asset/audio2.wav" id="4_bgw3c"]
 [ext_resource type="PackedScene" uid="uid://mts4iwi06jf2" path="res://Entitys/Player.tscn" id="4_btoec"]
+[ext_resource type="VideoStream" uid="uid://cnc02dhny3gjp" path="res://Asset/video2.ogv" id="4_lrvbd"]
 [ext_resource type="PackedScene" uid="uid://gwe28c1rgykh" path="res://level_exit.tscn" id="5_gwceb"]
+[ext_resource type="VideoStream" uid="uid://cbuuio781gpej" path="res://Asset/video3.ogv" id="6_7nvrk"]
+[ext_resource type="AudioStream" uid="uid://c4l8luae01xea" path="res://Asset/audio3.wav" id="6_oqlok"]
 [ext_resource type="Texture2D" uid="uid://ceg2r2ivd68hi" path="res://Asset/sniper-297661_1280.webp" id="7_gwceb"]
 [ext_resource type="PackedScene" uid="uid://dyln3p11evflq" path="res://КАТУШКА.tscn" id="9_08mmt"]
 [ext_resource type="PackedScene" uid="uid://cppussh1h74db" path="res://LAMP_IDICATOR.tscn" id="10_08mmt"]
@@ -74,6 +80,12 @@ size = Vector3(9, 5, 14)
 
 [node name="level_1" type="Node3D" unique_id=1742634513 node_paths=PackedStringArray("projector_screen", "room_lamps", "lamp_meshes", "dummy_spawns_3", "firing_squad_spawns", "firing_squad_zone", "bullet_spawn_point", "exit_portal", "exit_target_pos")]
 script = ExtResource("1_n46q3")
+video_1 = ExtResource("2_5ot28")
+voice_1 = ExtResource("3_vjtdm")
+video_2 = ExtResource("4_lrvbd")
+voice_2 = ExtResource("4_bgw3c")
+video_3 = ExtResource("6_7nvrk")
+voice_3 = ExtResource("6_oqlok")
 projector_screen = NodePath("ProjectorWindow")
 room_lamps = [NodePath("OmniLight3D"), NodePath("OmniLight3D2"), NodePath("OmniLight3D3"), NodePath("OmniLight3D4"), NodePath("OmniLight3D5"), NodePath("OmniLight3D6"), NodePath("OmniLight3D7")]
 lamp_meshes = [NodePath("MeshInstance3D"), NodePath("MeshInstance3D2"), NodePath("MeshInstance3D3"), NodePath("MeshInstance3D4"), NodePath("MeshInstance3D5"), NodePath("MeshInstance3D6"), NodePath("MeshInstance3D7"), NodePath("MeshInstance3D8"), NodePath("MeshInstance3D9")]

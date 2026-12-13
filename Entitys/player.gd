@@ -1,8 +1,12 @@
 extends CharacterBody3D
 
 const WIND_SCENE = preload("res://Entitys/wind_gust.tscn")
+const HUD_SCENE = preload("res://UI/hud.tscn")
+const DEATH_SCENE = preload("res://UI/death_screen.tscn")
+var is_dead: bool = false
 
-# УЗЛЫ
+
+
 @onready var ps1_filter_mesh: MeshInstance3D = $Camera3D.find_child("MeshInstance3D", true, false)
 @onready var anim: AnimationPlayer = $Camera3D/Sketchfab_Scene/AnimationPlayer
 @onready var attack_area: Area3D = get_node_or_null("Camera3D/AttackArea")
@@ -10,7 +14,12 @@ const WIND_SCENE = preload("res://Entitys/wind_gust.tscn")
 @onready var shield_shape: CollisionShape3D = get_node_or_null("Camera3D/ShieldArea/CollisionShape3D")
 @onready var pause_menu: Control = get_node_or_null("CanvasLayer/PauseMenu")
 
-# СОСТОЯНИЯ БОЯ И ДВИЖЕНИЯ
+
+const ULT_COOLDOWN: float = 5.0
+var ult_cd_timer: float = 0.0
+
+var step_sound_timer: float = 0.0
+
 var punch_roll_offset: float = 0.0
 var punch_yaw_offset: float = 0.0
 var punch_right = true
@@ -30,32 +39,21 @@ var bob_timer: float = 0.0
 var coyote_timer: float = 0.0
 var trauma_timer: float = 0.0
 
-# СОСТОЯНИЯ ЩИТА И ЗДОРОВЬЯ
 var hp: int = 100
 var shield_pressure: float = 0.0
 var parry_timer: float = 0.0
 var shield_broken: bool = false
 var caught_bullets: Array = []
 
-# УЗЛЫ ИНТЕРФЕЙСА
-var hp_bar: ProgressBar
-var trail_bar: ProgressBar
-var shield_bar: ProgressBar
-var hp_label: Label
-var flash_rect: ColorRect
-
-
-# УЛУЧШЕНИЧ И ОЧЕНЬ СМЕШНЫЕ ШУТКИ
+var hud: CanvasLayer
 var parry_indicator: MeshInstance3D
-var mirror_panel: PanelContainer
-var mirror_cam: Camera3D
 
 func _ready() -> void:
-	
+	AudioManager.play_music(true)
 	default_cam_y = $Camera3D.position.y
 	add_to_group("player")
 	Engine.time_scale = 1.0
-	hp = Balance.player_max_hp
+	hp = get_effective_max_hp()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	anim.animation_finished.connect(_on_animation_finished)
 	anim.play("rig|Idle")
@@ -63,8 +61,18 @@ func _ready() -> void:
 		shield_shape.disabled = true
 	if pause_menu:
 		pause_menu.hide()
-	setup_ultrakill_hud()
+
+	hud = HUD_SCENE.instantiate()
+	add_child(hud)
+	hud.setup(hp, get_effective_max_hp(), Balance.shield_max_pressure)
+
 	apply_user_settings()
+	apply_coin_upgrades()
+
+func get_effective_max_hp() -> int:
+	if SaveData.curse_glass_cannon:
+		return 40
+	return Balance.player_max_hp + SaveData.arena_bonus_max_hp
 
 func apply_user_settings() -> void:
 	if is_instance_valid(ps1_filter_mesh):
@@ -90,10 +98,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func use_ult() -> void:
-	if is_ulting:
+	if is_ulting or ult_cd_timer > 0.0:
 		return
 	is_ulting = true
 	is_punching = false
+	ult_cd_timer = ULT_COOLDOWN
 	if is_blocking:
 		stop_block()
 	anim.play("rig|Equip", 0.0, -4.0, true)
@@ -118,20 +127,22 @@ func stop_block() -> void:
 	release_caught_bullets()
 
 func play_punch() -> void:
+	AudioManager.play("swing", 0.15)
 	is_punching = true
-	punch_timer = Balance.punch_delay
+	var atk_mult: float = 1.0 + SaveData.lvl_atk_speed * 0.15 + SaveData.arena_bonus_atk_spd
+	punch_timer = Balance.punch_delay / atk_mult
 
 	var dir_sign: float = 1.0 if punch_right else -1.0
 	punch_roll_offset = 4.5 * dir_sign
 	punch_yaw_offset = 1.8 * dir_sign
 
 	var anim_name = "rig|Punch_R" if punch_right else "rig|Punch_L"
-	anim.play(anim_name, 0.0, Balance.punch_anim_speed)
+	anim.play(anim_name, 0.0, Balance.punch_anim_speed * atk_mult)
 	anim.seek(0.12, true)
 
 	punch_right = not punch_right
 
-	await get_tree().create_timer(0.05).timeout
+	await get_tree().create_timer(0.05 / atk_mult).timeout
 	if is_punching and not is_blocking and not is_ulting:
 		check_hit()
 
@@ -164,13 +175,15 @@ func handle_step_up(direction: Vector3) -> void:
 func check_hit() -> void:
 	if not attack_area:
 		return
+	var total_dmg: int = Balance.punch_damage + SaveData.lvl_strength * 5 + SaveData.arena_bonus_dmg
 	var hit_anyone = false
 	for body in attack_area.get_overlapping_bodies():
 		if body != self and body.has_method("take_damage"):
-			body.take_damage(Balance.punch_damage)
+			body.take_damage(total_dmg)
 			hit_anyone = true
 
 	if hit_anyone:
+		AudioManager.play("hit", 0.12)
 		add_camera_shake(Balance.shake_punch_hit)
 		trigger_hitstop(Balance.hitstop_duration)
 
@@ -184,17 +197,22 @@ func _on_animation_finished(anim_name: StringName) -> void:
 		anim.seek(0.5, true)
 		anim.speed_scale = -1.5
 		spawn_wind_gust()
+		if SaveData.arena_double_ult_chance > 0.0 and randf() < SaveData.arena_double_ult_chance:
+			await get_tree().create_timer(0.18).timeout
+			if is_inside_tree():
+				spawn_wind_gust()
+				update_hud(Color(0.85, 0.4, 1.0, 0.25))
 		await get_tree().create_timer(0.5 / 1.5).timeout
 		anim.speed_scale = 1.0
 		is_ulting = false
 
 func heal_from_blood() -> void:
-	var max_h: float = float(Balance.player_max_hp) if Balance.player_max_hp > 0 else 100.0
-	var hp_ratio: float = clampf(float(hp) / max_h, 0.0, 1.0)
+	var max_h: float = float(get_effective_max_hp())
+	var hp_ratio: float = clampf(float(hp) / maxf(max_h, 1.0), 0.0, 1.0)
 
 	var min_h: float = float(Balance.get("blood_heal_min")) if Balance.get("blood_heal_min") != null else 3.0
-	var max_heal_val: float = float(Balance.get("blood_heal_max")) if Balance.get("blood_heal_max") != null else 20.0
-	var curve: float = float(Balance.get("blood_heal_curve")) if Balance.get("blood_heal_curve") != null else 1.6
+	var max_heal_val: float = float(Balance.get("blood_heal_max")) if Balance.get("blood_heal_max") != null else 11.0
+	var curve: float = float(Balance.get("blood_heal_curve")) if Balance.get("blood_heal_curve") != null else 1.5
 	var trauma_mult: float = float(Balance.get("trauma_heal_mult")) if Balance.get("trauma_heal_mult") != null else 0.35
 
 	var missing_factor: float = pow(1.0 - hp_ratio, curve)
@@ -205,7 +223,12 @@ func heal_from_blood() -> void:
 
 	var final_heal: int = maxi(1, int(round(raw_heal)))
 	heal(final_heal)
+
+
 func _physics_process(delta: float) -> void:
+	if not velocity.is_finite():
+		velocity = Vector3.ZERO
+
 	if shake_strength > 0.0:
 		shake_strength = move_toward(shake_strength, 0.0, shake_decay * 0.016)
 		$Camera3D.h_offset = randf_range(-shake_strength, shake_strength)
@@ -220,6 +243,10 @@ func _physics_process(delta: float) -> void:
 		punch_timer -= delta
 	if parry_timer > 0.0:
 		parry_timer -= delta
+	if ult_cd_timer > 0.0:
+		ult_cd_timer = maxf(0.0, ult_cd_timer - delta)
+	if is_instance_valid(hud) and hud.has_method("update_ult_cooldown"):
+		hud.update_ult_cooldown(ult_cd_timer, ULT_COOLDOWN, Balance.ult_mode)
 
 	punch_roll_offset = lerp(punch_roll_offset, 0.0, 9.0 * delta)
 	punch_yaw_offset = lerp(punch_yaw_offset, 0.0, 9.0 * delta)
@@ -239,9 +266,8 @@ func _physics_process(delta: float) -> void:
 		shield_pressure = move_toward(shield_pressure, 0.0, Balance.shield_recovery_rate * delta)
 		if shield_pressure <= 0.0:
 			shield_broken = false
-	if shield_bar:
-		shield_bar.max_value = Balance.shield_max_pressure
-		shield_bar.value = Balance.shield_max_pressure - shield_pressure
+	if is_instance_valid(hud):
+		hud.update_shield(shield_pressure, Balance.shield_max_pressure)
 
 	if Input.is_action_just_pressed("Ab_ult") and not is_ulting:
 		use_ult()
@@ -272,19 +298,23 @@ func _physics_process(delta: float) -> void:
 		bob_timer += delta * Balance.cam_bob_freq * bob_mult
 		var bob_offset: float = sin(bob_timer) * Balance.cam_bob_amp * bob_mult
 		$Camera3D.position.y = lerp($Camera3D.position.y, base_cam_y + bob_offset, 14.0 * delta)
+		step_sound_timer -= delta * (1.3 if is_sprinting else 1.0)
+		if step_sound_timer <= 0.0:
+			step_sound_timer = 0.42
+			AudioManager.play("step", 0.14, -8.0)
 	else:
 		bob_timer = 0.0
+		step_sound_timer = 0.06
 		$Camera3D.position.y = move_toward($Camera3D.position.y, base_cam_y, 8.0 * delta)
 
-	var current_speed = Balance.player_sprint_speed if is_sprinting else Balance.player_walk_speed
-	
+	var current_speed: float = (Balance.player_sprint_speed if is_sprinting else Balance.player_walk_speed) + SaveData.lvl_speed * 1.5 + SaveData.arena_bonus_speed
+
 	if is_instance_valid(parry_indicator):
 		parry_indicator.visible = SaveData.perk_parry_glow and is_blocking and (parry_timer > 0.0)
 
-	if is_instance_valid(mirror_cam) and is_instance_valid(mirror_panel) and mirror_panel.visible:
-		mirror_cam.global_position = $Camera3D.global_position + Vector3.UP * 0.1
-		mirror_cam.global_rotation = Vector3(0.0, rotation.y + PI, 0.0)
-
+	if is_instance_valid(hud) and hud.is_mirror_active():
+		var back_offset := transform.basis.z * 0.45 + Vector3.UP * 0.15
+		hud.update_mirror($Camera3D.global_position + back_offset, rotation.y)
 
 	if is_sliding:
 		velocity.x = slide_velocity.x
@@ -292,6 +322,9 @@ func _physics_process(delta: float) -> void:
 		slide_velocity = slide_velocity.move_toward(Vector3.ZERO, Balance.slide_friction * delta)
 		if slide_velocity.length() <= Balance.player_walk_speed:
 			is_sliding = false
+	elif SaveData.curse_ice_feet:
+		velocity.x = move_toward(velocity.x, direction.x * current_speed, 14.0 * delta)
+		velocity.z = move_toward(velocity.z, direction.z * current_speed, 14.0 * delta)
 	else:
 		velocity.x = direction.x * current_speed
 		velocity.z = direction.z * current_speed
@@ -308,6 +341,14 @@ func _physics_process(delta: float) -> void:
 		velocity.y = Balance.player_jump_force
 	elif Input.is_action_just_released("Ab_jump") and velocity.y > 0:
 		velocity.y = -1
+
+	# Отскок от головы врага при падении (как в ULTRAKILL)
+	if not is_on_floor() and velocity.y < -2.0 and not is_slamming:
+		for e in get_tree().get_nodes_in_group("enemy"):
+			if is_instance_valid(e) and not e.get("is_dead"):
+				if global_position.distance_to(e.global_position) < 1.35 and global_position.y > e.global_position.y + 0.5:
+					velocity.y = Balance.player_jump_force * 0.85
+					break
 
 	handle_step_up(direction)
 	move_and_slide()
@@ -336,6 +377,7 @@ func _physics_process(delta: float) -> void:
 	was_on_floor = on_floor
 
 func spawn_wind_gust() -> void:
+	AudioManager.play("ult", 0.08)
 	var gust = WIND_SCENE.instantiate()
 	if Balance.ult_mode == 1:
 		gust.is_jump_mode = true
@@ -354,9 +396,9 @@ func spawn_wind_gust() -> void:
 		velocity.z += horiz_dir.z * Balance.ult_jump_forward_force
 		add_camera_shake(Balance.shake_block)
 
-# --- ЛОГИКА ЩИТА ---
 func on_shield_hit_bullet(bullet: Node3D, shield: Area3D) -> void:
 	if parry_timer > 0.0:
+		AudioManager.play("parry", 0.05)
 		bullet.parry(-$Camera3D.global_transform.basis.z.normalized())
 		update_hud(Color(1.0, 0.9, 0.2, 0.25))
 		add_camera_shake(Balance.shake_punch_hit * 1.3)
@@ -364,7 +406,11 @@ func on_shield_hit_bullet(bullet: Node3D, shield: Area3D) -> void:
 		return
 
 	add_camera_shake(Balance.shake_block)
-	shield_pressure += bullet.pressure_cost
+	if SaveData.curse_no_shield:
+		shield_pressure = Balance.shield_max_pressure + 10.0
+	else:
+		shield_pressure += bullet.pressure_cost
+
 	if shield_pressure > Balance.shield_max_pressure:
 		shield_broken = true
 		add_camera_shake(Balance.shake_damage)
@@ -379,115 +425,50 @@ func release_caught_bullets() -> void:
 		if is_instance_valid(b):
 			b.release_from_shield()
 	caught_bullets.clear()
-# --- ЗДОРОВЬЕ И HUD В СТИЛЕ ULTRAKILL ---
-func setup_ultrakill_hud() -> void:
-	var canvas = get_node_or_null("CanvasLayer")
-	if not canvas:
-		canvas = CanvasLayer.new()
-		add_child(canvas)
-
-	flash_rect = ColorRect.new()
-	flash_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	flash_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	flash_rect.color = Color(1, 0, 0, 0)
-	canvas.add_child(flash_rect)
-
-	var panel = Panel.new()
-	panel.position = Vector2(30, get_viewport().get_visible_rect().size.y - 125)
-	panel.size = Vector2(340, 95)
-	var bg = StyleBoxFlat.new()
-	bg.bg_color = Color(0.05, 0.05, 0.05, 0.75)
-	bg.border_width_left = 4
-	bg.border_color = Color(0.9, 0.1, 0.1, 1.0)
-	panel.add_theme_stylebox_override("panel", bg)
-	canvas.add_child(panel)
-
-	trail_bar = ProgressBar.new()
-	trail_bar.position = Vector2(15, 45)
-	trail_bar.size = Vector2(310, 22)
-	trail_bar.max_value = Balance.player_max_hp
-	trail_bar.value = hp
-	trail_bar.show_percentage = false
-	var trail_style = StyleBoxFlat.new()
-	trail_style.bg_color = Color(1.0, 0.85, 0.2, 0.9)
-	trail_bar.add_theme_stylebox_override("fill", trail_style)
-	panel.add_child(trail_bar)
-
-	hp_bar = ProgressBar.new()
-	hp_bar.position = Vector2(15, 45)
-	hp_bar.size = Vector2(310, 22)
-	hp_bar.max_value = Balance.player_max_hp
-	hp_bar.value = hp
-	hp_bar.show_percentage = false
-	var empty_style = StyleBoxFlat.new()
-	empty_style.bg_color = Color(0, 0, 0, 0)
-	var fill_style = StyleBoxFlat.new()
-	fill_style.bg_color = Color(0.95, 0.12, 0.12, 1.0)
-	hp_bar.add_theme_stylebox_override("background", empty_style)
-	hp_bar.add_theme_stylebox_override("fill", fill_style)
-	panel.add_child(hp_bar)
-
-	shield_bar = ProgressBar.new()
-	shield_bar.position = Vector2(15, 73)
-	shield_bar.size = Vector2(310, 10)
-	shield_bar.max_value = Balance.shield_max_pressure
-	shield_bar.value = Balance.shield_max_pressure
-	shield_bar.show_percentage = false
-	var sh_style = StyleBoxFlat.new()
-	sh_style.bg_color = Color(0.2, 0.8, 1.0, 1.0)
-	shield_bar.add_theme_stylebox_override("fill", sh_style)
-	panel.add_child(shield_bar)
-
-	hp_label = Label.new()
-	hp_label.position = Vector2(15, 4)
-	hp_label.text = "+ " + str(hp)
-	hp_label.add_theme_font_size_override("font_size", 32)
-	panel.add_child(hp_label)
 
 func take_damage(amount: int) -> void:
+	amount = int(round(amount * SaveData.curse_damage_taken_mult))
 	if is_blocking:
 		amount = int(amount * Balance.block_melee_mult)
+		AudioManager.play("block", 0.1)
 		add_camera_shake(Balance.shake_block)
 	else:
+		AudioManager.play("hurt", 0.1)
 		add_camera_shake(Balance.shake_damage)
-		var t_dur: float = float(Balance.get("trauma_duration")) if Balance.get("trauma_duration") != null else 2.5
+		var t_dur: float = float(Balance.get("trauma_duration")) if Balance.get("trauma_duration") != null else 0.9
 		trauma_timer = t_dur
-	hp = clamp(hp - amount, 0, Balance.player_max_hp)
+	var max_h := get_effective_max_hp()
+	hp = clamp(hp - amount, 0, max_h)
 	update_hud(Color(1.0, 0.0, 0.0, 0.35))
-	if hp <= 0:
+	if hp <= 0 and not is_dead:
 		var level := get_tree().current_scene
 		if level and level.has_method("on_player_died"):
 			level.on_player_died()
 			return
-		get_tree().reload_current_scene()
+
+		is_dead = true
+		var death_ui := DEATH_SCENE.instantiate()
+		get_tree().current_scene.add_child(death_ui)
+
+
+
 
 func heal(amount: int) -> void:
-	if hp >= Balance.player_max_hp:
+	var max_h := get_effective_max_hp()
+	if hp >= max_h:
 		return
-	hp = clamp(hp + amount, 0, Balance.player_max_hp)
+	hp = clamp(hp + amount, 0, max_h)
 	update_hud(Color(0.2, 1.0, 0.3, 0.2))
 
 func update_hud(flash_col: Color) -> void:
-	if hp_label:
-		hp_label.text = "+ " + str(hp)
-	if hp_bar:
-		hp_bar.max_value = Balance.player_max_hp
-		hp_bar.value = hp
-	if trail_bar:
-		trail_bar.max_value = Balance.player_max_hp
-		var tween = create_tween()
-		tween.tween_property(trail_bar, "value", float(hp), 0.45)
-	if flash_rect:
-		flash_rect.color = flash_col
-		var f_tween = create_tween()
-		f_tween.tween_property(flash_rect, "color:a", 0.0, 0.25)
+	if is_instance_valid(hud):
+		hud.update_health(hp, get_effective_max_hp(), flash_col)
 
 func add_camera_shake(amount: float) -> void:
 	if not SaveData.screen_shake_enabled:
 		return
 	shake_decay = 2.5
 	shake_strength = max(shake_strength, amount)
-
 
 func trigger_hitstop(duration: float) -> void:
 	if Engine.time_scale == 0.0:
@@ -505,17 +486,12 @@ func trigger_hitstop(duration: float) -> void:
 			anim.play()
 
 func revive() -> void:
-	hp = Balance.player_max_hp if Balance.player_max_hp > 0 else 100
+	hp = get_effective_max_hp()
 	velocity = Vector3.ZERO
 	shield_pressure = 0.0
 	shield_broken = false
 	trauma_timer = 0.0
-	if hp_bar:
-		hp_bar.value = hp
-	if hp_label:
-		hp_label.text = str(hp)
-	if has_method("update_hud"):
-		update_hud(Color(0.2, 1.0, 0.4, 0.2))
+	update_hud(Color(0.2, 1.0, 0.4, 0.2))
 
 func get_height_above_floor() -> float:
 	var space := get_world_3d().direct_space_state
@@ -558,11 +534,13 @@ func start_slide_or_slam() -> void:
 				slam_direction = (Vector3.DOWN * cos(max_angle) + horiz * sin(max_angle)).normalized()
 
 func trigger_slam_impact() -> void:
+	
 	is_slamming = false
 	if SaveData.screen_shake_enabled:
+		AudioManager.play("slam", 0.1)
 		shake_strength = 0.35
 		shake_decay = 1.2
-
+	
 	var launch_force: float = Balance.get("slam_enemy_launch") if Balance.get("slam_enemy_launch") != null else 12.0
 
 	for body in get_tree().get_nodes_in_group("enemy"):
@@ -591,10 +569,7 @@ func is_looking_at_terminal() -> bool:
 	var hit := space.intersect_ray(query)
 	return hit and hit.collider.name == "ScreenArea"
 
-	
-	
 func apply_coin_upgrades() -> void:
-	# 1. Настраиваем жёлтый индикатор окна парирования на руке
 	if not parry_indicator:
 		parry_indicator = MeshInstance3D.new()
 		var sphere := SphereMesh.new()
@@ -609,57 +584,5 @@ func apply_coin_upgrades() -> void:
 		parry_indicator.position = Vector3(-0.35, -0.22, -0.55)
 	parry_indicator.visible = false
 
-	# 2. Настраиваем «зеркала от мотоцикла» (камера заднего вида)
-	if SaveData.perk_mirror:
-		_setup_motorcycle_mirror()
-	elif is_instance_valid(mirror_panel):
-		mirror_panel.hide()
-
-func _setup_motorcycle_mirror() -> void:
-	if is_instance_valid(mirror_panel):
-		mirror_panel.show()
-		return
-
-	var canvas := get_node_or_null("CanvasLayer")
-	if not canvas:
-		return
-
-	mirror_panel = PanelContainer.new()
-	mirror_panel.position = Vector2(25, 25)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.12, 0.12, 0.14, 0.95)
-	style.border_width_left = 4
-	style.border_width_right = 4
-	style.border_width_top = 4
-	style.border_width_bottom = 4
-	style.border_color = Color(0.75, 0.78, 0.82) # Хромированная рамка зеркала!
-	style.corner_radius_top_left = 18
-	style.corner_radius_top_right = 18
-	style.corner_radius_bottom_left = 10
-	style.corner_radius_bottom_right = 10
-	mirror_panel.add_theme_stylebox_override("panel", style)
-	canvas.add_child(mirror_panel)
-
-	var vbox := VBoxContainer.new()
-	mirror_panel.add_child(vbox)
-
-	var svp_container := SubViewportContainer.new()
-	svp_container.custom_minimum_size = Vector2(220, 110)
-	svp_container.stretch = true
-	vbox.add_child(svp_container)
-
-	var svp := SubViewport.new()
-	svp.size = Vector2i(220, 110)
-	svp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	svp_container.add_child(svp)
-
-	mirror_cam = Camera3D.new()
-	mirror_cam.fov = 85.0
-	svp.add_child(mirror_cam)
-
-	var lbl := Label.new()
-	lbl.text = "OBJECTS IN MIRROR ARE CLOSER"
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", 9)
-	lbl.add_theme_color_override("font_color", Color(0.8, 0.8, 0.8))
-	vbox.add_child(lbl)
+	if is_instance_valid(hud):
+		hud.set_mirror_enabled(SaveData.perk_mirror)

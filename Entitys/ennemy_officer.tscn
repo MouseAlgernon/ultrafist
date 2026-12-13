@@ -5,3 +5,7 @@
 
 [node name="ennemy_officer" unique_id=1695463619 instance=ExtResource("1_xs1gt")]
 script = ExtResource("2_w1wpc")
+retreat_distance = 8.5
+preferred_min_dist = 10.0
+preferred_max_dist = 16.0
+strafe_speed_mult = 0.75
