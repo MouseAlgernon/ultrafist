@@ -58,6 +58,8 @@ var next_punch_right: bool = true
 var chosen_idle: String = "IDLE "
 var is_blind: bool = false
 
+var is_winding_up: bool = false
+
 # Пьяное состояние
 var is_drunk: bool = false
 var drunk_rare_timer: float = 0.0
@@ -374,7 +376,7 @@ func update_combat(dist: float) -> void:
 		return
 
 	if can_melee and dist <= melee_range and melee_timer <= 0.0:
-		perform_melee()
+		perform_melee_attack(player)
 		melee_timer = melee_cooldown
 		return
 
@@ -566,3 +568,41 @@ func has_line_of_sight() -> bool:
 func _exit_tree() -> void:
 	if is_instance_valid(laser_beam):
 		laser_beam.queue_free()
+
+func perform_melee_attack(target: Node3D) -> void:
+	if is_winding_up or is_dead:
+		return
+	is_winding_up = true
+	is_busy = true
+	melee_timer = melee_cooldown
+
+
+	var punch_list: Array = ANIMS["punch_r"] if next_punch_right else ANIMS["punch_l"]
+	next_punch_right = not next_punch_right
+	var chosen_punch: String = punch_list.pick_random()
+
+	if anim:
+		var clean_target := chosen_punch.strip_edges().to_lower()
+		for a_name in anim.get_animation_list():
+			if str(a_name).strip_edges().to_lower() == clean_target:
+				anim.play(a_name, 0.08, 1.1)
+				break
+
+
+	await get_tree().create_timer(0.5).timeout
+
+	is_winding_up = false
+	is_busy = false
+
+
+	if not is_inside_tree() or is_dead or not is_instance_valid(target):
+		return
+	if not is_on_floor():
+		return
+
+	var hit_range: float = melee_range + 0.7
+	if global_position.distance_to(target.global_position) <= hit_range:
+		if target.has_method("take_damage"):
+			var base_dmg: float = float(Balance.get("runner_damage")) if Balance.get("runner_damage") != null else (float(Balance.get("melee_damage")) if Balance.get("melee_damage") != null else 15.0)
+			var dmg := int(round(base_dmg * damage_multiplier))
+			target.take_damage(dmg)

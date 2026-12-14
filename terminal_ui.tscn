@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://cmg3i78tjllg"]
 
 [ext_resource type="Script" uid="uid://2iaovwxk7g78" path="res://terminal_ui.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://chrextaw2rxtp" path="res://Asset/heal.png" id="2_5ms5d"]
+[ext_resource type="Texture2D" uid="uid://dq2yr0w5hwy1u" path="res://Asset/attack speed.png" id="3_kkqlm"]
+[ext_resource type="Texture2D" uid="uid://bkyokk5t7xnvt" path="res://Asset/moredmg.png" id="4_5wv7a"]
+[ext_resource type="Texture2D" uid="uid://ccdsyn8updru7" path="res://Asset/max hp.png" id="5_v87yu"]
+[ext_resource type="Texture2D" uid="uid://b4216ymrw0fwy" path="res://Asset/faster.png" id="6_j3v62"]
+[ext_resource type="Texture2D" uid="uid://g2bfk7sdr2tj" path="res://Asset/1⁄3.png" id="7_40ok4"]
+[ext_resource type="Texture2D" uid="uid://dg5xrtviq1rml" path="res://Asset/wind.png" id="8_35c8w"]
+[ext_resource type="Texture2D" uid="uid://bh74egralard4" path="res://Asset/jump.png" id="9_ki15r"]
 
 [node name="TerminalUI" type="Control" unique_id=592990623]
 layout_mode = 3
@@ -10,6 +18,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
+icon_heal = ExtResource("2_5ms5d")
+icon_atk_spd = ExtResource("3_kkqlm")
+icon_dmg = ExtResource("4_5wv7a")
+icon_max_hp = ExtResource("5_v87yu")
+icon_speed = ExtResource("6_j3v62")
+icon_double_ult = ExtResource("7_40ok4")
+icon_wind = ExtResource("8_35c8w")
+icon_jump = ExtResource("9_ki15r")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1695805129]
 layout_mode = 1

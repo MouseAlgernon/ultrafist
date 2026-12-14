@@ -15,7 +15,7 @@ var is_dead: bool = false
 @onready var pause_menu: Control = get_node_or_null("CanvasLayer/PauseMenu")
 
 
-const ULT_COOLDOWN: float = 5.0
+const ULT_COOLDOWN: float = 4.0
 var ult_cd_timer: float = 0.0
 
 var step_sound_timer: float = 0.0

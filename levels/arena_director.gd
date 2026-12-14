@@ -238,7 +238,7 @@ func get_current_wave_material_pool() -> Array[Material]:
 		return materials_late_waves
 	elif wave_number >= 2 and not materials_mid_waves.is_empty():
 		return materials_mid_waves
-	return materials_early_waves
+	return materials_mid_waves
 
 func apply_wave_material_to_tile(tile: Node3D) -> void:
 	var pool := get_current_wave_material_pool()

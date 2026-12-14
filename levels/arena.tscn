@@ -349,8 +349,8 @@ size = Vector3(1, 12, 1)
 [node name="Arena" type="Node3D" unique_id=1278823756]
 script = ExtResource("1_7tkjc")
 tile_scenes = Array[PackedScene]([ExtResource("2_bj08y"), ExtResource("3_fii5o"), ExtResource("4_iekam"), ExtResource("5_mt18m"), ExtResource("6_v83uo"), ExtResource("7_aj5vq"), ExtResource("8_ib381"), ExtResource("9_rwcrb"), ExtResource("10_c246c"), ExtResource("11_mxo75")])
-materials_early_waves = Array[Material]([ExtResource("12_plyvs"), ExtResource("13_oolhu"), ExtResource("14_wrkws"), ExtResource("15_esqij")])
-materials_mid_waves = Array[Material]([ExtResource("15_esqij"), ExtResource("14_wrkws"), ExtResource("16_y1h2f"), ExtResource("17_2356s")])
+materials_early_waves = Array[Material]([ExtResource("15_esqij")])
+materials_mid_waves = Array[Material]([ExtResource("15_esqij"), ExtResource("14_wrkws"), ExtResource("16_y1h2f"), ExtResource("17_2356s"), ExtResource("12_plyvs"), ExtResource("13_oolhu")])
 materials_late_waves = Array[Material]([ExtResource("14_wrkws"), ExtResource("12_plyvs"), ExtResource("15_esqij"), SubResource("ShaderMaterial_hlwrn"), SubResource("StandardMaterial3D_oolhu"), SubResource("StandardMaterial3D_wrkws"), SubResource("StandardMaterial3D_esqij"), SubResource("StandardMaterial3D_e1sxw"), SubResource("StandardMaterial3D_y1h2f"), SubResource("StandardMaterial3D_2356s"), SubResource("StandardMaterial3D_lx10w")])
 berserker_scene = ExtResource("13_047k2")
 mage_scene = ExtResource("14_qxqcu")
@@ -387,8 +387,10 @@ transform = Transform3D(1.043, 0, 0, 0, 1.043, 0, 0, 0, 1.043, 0, 22.5, 0)
 mesh = SubResource("ArrayMesh_rm8pd")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Borders2" unique_id=1171913761]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0.5)
-size = Vector3(1, 1, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.391342, 0, 0.5)
+use_collision = true
+collision_layer = 7
+size = Vector3(1.3574219, 1, 2)
 
 [node name="Marker3D" type="Marker3D" parent="Borders2/CSGBox3D" unique_id=2127463130 groups=["sniper_balcony"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6749667, 0)
@@ -431,47 +433,122 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09999895, 1.6749667, -16.3
 
 [node name="CSGBox3D9" type="CSGBox3D" parent="Borders2" unique_id=1239266888]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 15.5)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
 size = Vector3(1, 1, 2)
 
 [node name="CSGBox3D10" type="CSGBox3D" parent="Borders2" unique_id=256868751]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -15.5)
-size = Vector3(1, 1, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8728, 0, -15.5)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.2543945, 1, 2)
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="Borders2" unique_id=412969173]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 0.5)
-size = Vector3(1, 1, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.841309, 0, 0.5)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.3173828, 1, 2)
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="Borders2" unique_id=999741196]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -11.5)
-size = Vector3(1, 1, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.892517, 0, -11.5)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.2149658, 1, 2)
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="Borders2" unique_id=854111990]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 14.5)
-size = Vector3(1, 1, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.518494, 0, 14.5)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.9630127, 1, 2)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="Borders2" unique_id=131372891]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.41012195, 0, -24)
-size = Vector3(1, 1, 2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.41012195, 0, -23.792725)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.4145508, 1, 2)
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="Borders2" unique_id=16743652]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.589878, 0, -24)
-size = Vector3(1, 1, 2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.589878, 0, -23.89209)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.2158203, 1, 2)
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="Borders2" unique_id=1523042680]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.410122, 0, -23.999998)
-size = Vector3(1, 1, 2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.410122, 0, -23.922361)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.1552734, 1, 2)
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="Borders2" unique_id=862677784]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.41011986, 0, 24)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.41011986, 0, 23.660114)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
 size = Vector3(1, 1, 2)
 
 [node name="CSGBox3D12" type="CSGBox3D" parent="Borders2" unique_id=42717758]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.41012, 0, 24)
-size = Vector3(1, 1, 2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.41012, 0, 23.715271)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.569458, 1, 2)
 
 [node name="CSGBox3D11" type="CSGBox3D" parent="Borders2" unique_id=1297090448]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.58988, 0, 24)
-size = Vector3(1, 1, 2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.58988, 0, 23.863342)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.2733154, 1, 2)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Borders2" unique_id=1213148067]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.291778, -8.068926, 23.863342)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.2733154, 1, 2)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Borders2" unique_id=1058794713]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.594002, -8.068926, 23.863342)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.2733154, 1, 2)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Borders2" unique_id=1858966043]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.594004, -8.068926, -23.377028)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.2733154, 1, 2)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Borders2" unique_id=429873338]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.346037, -8.068926, -23.377028)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.2733154, 1, 2)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Borders2" unique_id=824967599]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -23.573729, -8.068926, -4.9257092)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.2733154, 1, 2)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="Borders2" unique_id=1618636960]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -23.573729, -15.078781, 10.280615)
+use_collision = true
+collision_layer = 7
+collision_mask = 7
+size = Vector3(1.2733154, 1, 2)
 
 [node name="Borderscol3" type="StaticBody3D" parent="." unique_id=309434166]
 transform = Transform3D(1.043, 0, 0, 0, 1.043, 0, 0, 0, 1.043, 0, 37.97644, 0)
@@ -512,7 +589,7 @@ transform = Transform3D(0, 0, 1, 0, 0.33873487, 0, -1, 0, 0, 0, 0.1, 0)
 mesh = SubResource("ArrayMesh_oolhu")
 script = ExtResource("2_7tkjc")
 pb_mesh_data = SubResource("Resource_e1sxw")
-metadata/_pb_pick_mesh_id = -9223337377911414728
+metadata/_pb_pick_mesh_id = -9223370122876339621
 metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
 
 metadata/_pb_pick_tris = 12
@@ -526,7 +603,7 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 11.700001, 0)
 mesh = SubResource("ArrayMesh_wrkws")
 script = ExtResource("2_7tkjc")
 pb_mesh_data = SubResource("Resource_c246c")
-metadata/_pb_pick_mesh_id = -9223337377844305945
+metadata/_pb_pick_mesh_id = -9223370122205250952
 metadata/_pb_pick_tmesh = Object(TriangleMesh,"script":null)
 
 metadata/_pb_pick_tris = 12

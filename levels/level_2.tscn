@@ -680,6 +680,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 31, -29)
 [node name="HolyNPC2" parent="." unique_id=661563131 instance=ExtResource("14_m4706")]
 transform = Transform3D(-0.9659258, 0, -0.25881913, 0, 1, 0, 0.25881913, 0, -0.9659258, -2, 33.5, -42.4)
 npc_name = "##@fds*&8sdf"
+dialogue_lines = Array[String](["Well, look at that-have they figured out a way to train you without killing you?", "No? Is it just that it’s cheaper to resuscitate you now?", "No? Are they just cutting costs at your expense even more? No way.", "I wonder how they teach things that aren't part of the basic prosthesis.", "Alright, good luck, take care."])
 voice_clips = Array[AudioStream]([null])
 
 [node name="HolyLight" parent="HolyNPC2" index="1" unique_id=176863368]

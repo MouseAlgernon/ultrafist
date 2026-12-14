@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://ci3pg7lunhige"]
 
 [ext_resource type="Script" uid="uid://dxqvxk6nxu7l5" path="res://UI/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://dg5xrtviq1rml" path="res://Asset/wind.png" id="2_b1lf8"]
 [ext_resource type="Shader" uid="uid://che1v3mqy1prk" path="res://UI/hud.gdshader" id="2_bytes"]
+[ext_resource type="Texture2D" uid="uid://bh74egralard4" path="res://Asset/jump.png" id="3_rnl6m"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p758o"]
 shader = ExtResource("2_bytes")
@@ -41,6 +43,8 @@ corner_radius_bottom_left = 10
 [node name="HUD" type="CanvasLayer" unique_id=1631120719]
 layer = 0
 script = ExtResource("1_hud")
+icon_wind_blast = ExtResource("2_b1lf8")
+icon_sky_thruster = ExtResource("3_rnl6m")
 
 [node name="HudViewportContainer" type="SubViewportContainer" parent="." unique_id=723523444]
 material = SubResource("ShaderMaterial_p758o")

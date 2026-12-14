@@ -13,7 +13,7 @@ func _ready() -> void:
 	shoot_cooldown = 3.0
 	hp_multiplier = 0.01
 	bullet_speed_multiplier = 2.4 
-	damage_multiplier = 2.6
+	damage_multiplier = 2.0
 
 
 	body_tint = Color(0.25, 0.1, 0.45)

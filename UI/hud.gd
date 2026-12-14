@@ -201,11 +201,11 @@ func update_arena_wave(wave: int, alive: int, total: int, alive_nodes: Array, pl
 	if wave >= 11:
 		enemies_bar.max_value = 100.0
 		enemies_bar.value = 100.0
-		enemies_label.text = "wave %d / 10  | ELIMINATED: %d" % [wave, SaveData.arena_kills]
+		enemies_label.text = "wave %d / 10  | KILLED: %d" % [wave, SaveData.arena_kills]
 	else:
 		enemies_bar.max_value = maxf(float(total), 1.0)
 		enemies_bar.value = float(alive)
-		enemies_label.text = "wave %d / 10  |  KILLED: %d / %d" % [wave, alive, total]
+		enemies_label.text = "wave %d/ 10  |  ELIMINATED: %d / %d" % [wave, alive, total]
 
 	for c in markers_container.get_children():
 		c.queue_free()
